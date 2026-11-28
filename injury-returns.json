@@ -229,6 +229,17 @@
       "flag": "uncertain",
       "note": "Consensus: matches audit; uncertain (audit tiebreak wk 6)."
     },
+    "7002": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        12
+      ],
+      "weeks": 1,
+      "checked": "2026-11-28",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
+    },
     "7525": {
       "kind": "report",
       "weeks": 1,
@@ -329,8 +340,8 @@
       ],
       "weeks": 1,
       "checked": "2026-11-26",
-      "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "flag": "uncertain",
+      "note": "Consensus: matches audit; uncertain (audit tiebreak wk 12)."
     },
     "8155": {
       "kind": "report",
@@ -356,6 +367,17 @@
       "checked": "2026-11-12",
       "flag": "consensus",
       "note": "Consensus: matches audit; consensus."
+    },
+    "8183": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        12
+      ],
+      "weeks": 1,
+      "checked": "2026-11-28",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
     },
     "8205": {
       "kind": "report",
@@ -390,6 +412,17 @@
       ],
       "weeks": 1,
       "checked": "2026-11-21",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
+    },
+    "9487": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        12
+      ],
+      "weeks": 1,
+      "checked": "2026-11-28",
       "flag": "consensus",
       "note": "Consensus: changed from audit []; consensus."
     },
@@ -639,6 +672,17 @@
       "flag": "consensus",
       "note": "Consensus: matches audit; consensus."
     },
+    "12490": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        12
+      ],
+      "weeks": 1,
+      "checked": "2026-11-28",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
+    },
     "12495": {
       "kind": "report",
       "weeks": 0,
@@ -723,12 +767,12 @@
       "kind": "report",
       "source": "consensus.mjs",
       "weeks_list": [
-        11
+        12
       ],
       "weeks": 1,
-      "checked": "2026-11-21",
-      "flag": "uncertain",
-      "note": "Consensus: matches audit; uncertain (audit tiebreak wk 12)."
+      "checked": "2026-11-28",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
     },
     "13279": {
       "kind": "report",
