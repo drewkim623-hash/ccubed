@@ -1285,6 +1285,30 @@
   .ppv .pp-hh{padding:12px 14px 4px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
   .ppv .pp-empty{padding:14px 16px;color:var(--ink-2);font-size:13px}
   .ppv .pp-note{font-size:12px;color:var(--muted);margin:26px 0 0;line-height:1.55;max-width:110ch}
+  /* magic-number chips: Magic N, Needs help (Can still escape on the bowl), Long shot */
+  .ppv .pp-mg{display:inline-block;font:700 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;background:linear-gradient(#e66767,#b83b3b);border-radius:4px;padding:0 5px;margin-left:6px;
+    white-space:nowrap;vertical-align:1px;box-shadow:0 0 8px rgba(230,103,103,.35)}
+  .ppv .pp-mg b{font-weight:800}
+  .ppv .pp-mg.help{color:var(--gold);background:rgba(var(--a-rgb),.10);box-shadow:inset 0 0 0 1px rgba(var(--a-rgb),.45)}
+  .ppv .pp-mg.long{color:var(--muted);background:rgba(140,150,170,.10);box-shadow:inset 0 0 0 1px rgba(140,150,170,.40)}
+  .ppv .pp-mgh{font-size:12px;color:var(--ink-2);margin:-4px 0 12px;line-height:1.45}
+  .ppv .pp-mgh .pp-mg{margin:0 4px 0 0}
+  .ppv .pp-mgc{font-size:12px;color:var(--ink-2);margin:-6px 0 12px;line-height:1.45}
+  .ppv .pp-mgc summary{cursor:pointer;color:var(--gold);font-weight:700}
+  .ppv .pp-mgc p{margin:6px 0}
+  .ppv .pp-mgc ul{margin:4px 0 0;padding-left:18px}
+  .ppv .pp-mgc li{margin:2px 0;overflow-wrap:anywhere}
+  /* the Toilet Bowl tab: the Playoff Picture board, run backwards */
+  #toiletHost .ppv .pp-nm{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+  #toiletHost .ppv .pp-mt.byeg{border-color:rgba(230,103,103,.45)}
+  #toiletHost .ppv .pp-cut.byl span{color:#ffb3b3;border-color:rgba(230,103,103,.6)}
+  .tb-safe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:12.5px}
+  .tb-safe-h{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  .tb-safe-i{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+  #toiletHost .ppv .pp-tn,#toiletHost .ppv .pp-hn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* three bars a row here (bottom, bowl, last), so they get narrower and may wrap on a phone */
+  @media(max-width:520px){#toiletHost .ppv .pp-li .pp-bars{flex-wrap:wrap;gap:8px 12px}#toiletHost .ppv .pp-li .pp-pb{width:80px}}
   @media(min-width:900px){
     .ppv .pp-heros{grid-template-columns:1fr 1fr}
     .ppv .pp-lay{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
@@ -2228,6 +2252,7 @@ const TABS = [
   { id: "standings", label: "Standings" },
   { id: "tiebreakers", label: "Tiebreakers" },
   { id: "picture", label: "Playoff Picture" },
+  { id: "toilet", label: "Toilet Bowl" },
   { id: "draft", label: "Draft" },
   { id: "trades", label: "Trades" },
   // The id stays "recaps" so links people have already shared keep working.
@@ -2314,7 +2339,8 @@ function show(id) {
   if (id === "trades") ensureTrades();
   // Same deal for the playoff picture: it reads the rest of the schedule and
   // runs tens of thousands of seasons, so it waits until somebody asks for it.
-  if (id === "picture") ensurePicture();
+  // The Toilet Bowl tab is drawn off that same run.
+  if (id === "picture" || id === "toilet") ensurePicture();
   if (id === "odds") { ensureLiveOdds(); ensureGameLines(); }
   if (id === "injuries") ensureInjuries();
   if (id === "standings" || id === "tiebreakers") ensureStandings();
@@ -4938,6 +4964,10 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
     winDist: teams.map(() => new Array(maxWins + 1).fill(0)),
     // seed[i][k] = seasons team i finished as seed k+1; miss[i] = seasons it didn't.
     seed: teams.map(() => new Array(playoffTeams).fill(0)), miss: zeros(),
+    // bowlSeed[i][k] = seasons team i was the toilet bowl's seed playoffTeams+k+1
+    // (the field's own order, worst last), so the Toilet Bowl tab can add up its
+    // bottom-N share for however many bowl byes Sleeper's losers bracket has.
+    bowlSeed: teams.map(() => new Array(Math.max(0, N - playoffTeams)).fill(0)),
   };
   const divs = [...new Set(teams.map(t => t.div))].sort((a, b) => a - b);
   const pos = new Array(N);
@@ -5046,6 +5076,7 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
     // game from the bottom. Losing again puts you in the final, and losing the
     // final is last place. You fall by losing, all the way down.
     const L = rest.slice(wilds);
+    for (let k = 0; k < L.length; k++) C.bowlSeed[L[k]][k]++;
     const [, a1] = duel(L[1], L[2]);        // 8 v 9, loser falls
     const [, a2] = duel(L[0], L[3]);        // 7 v 10, loser falls
     const [, b1] = duel(L[5], a1, 1);       // worst seed meets one of them
@@ -9612,8 +9643,22 @@ function leagueRules(season) {
     let p2 = 1; while (p2 < playoffTeams) p2 *= 2;
     byes = playoffTeams === 6 ? 2 : Math.max(0, p2 - playoffTeams);
   }
+  // The toilet bowl: every team that misses the playoffs. Its byes — the bottom
+  // seeds, who skip round one already a game from last — are read off the losers
+  // bracket the same way: any bowl team not in round one sat it out. Before
+  // Sleeper draws it, the bowl is filled out to a power of two like the
+  // winners bracket.
+  const nTeams = (season && season.rosters && season.rosters.length) || Number(st.num_teams) || 0;
+  const bowlTeams = Math.max(0, nTeams - playoffTeams);
+  let bowlByes = null, bowlByesFrom = "default";
+  const l1 = ((season && season.lb) || []).filter(m => m && m.r === 1 && m.t1 != null && m.t2 != null);
+  if (l1.length && bowlTeams) { bowlByes = Math.max(0, bowlTeams - 2 * l1.length); bowlByesFrom = "bracket"; }
+  if (bowlByes == null) {
+    let q2 = 1; while (q2 < bowlTeams) q2 *= 2;
+    bowlByes = bowlTeams > 1 ? Math.max(0, q2 - bowlTeams) : 0;
+  }
   return {
-    playoffTeams, byes, byesFrom, divisions,
+    playoffTeams, byes, byesFrom, divisions, bowlTeams, bowlByes, bowlByesFrom,
     playoffWeekStart: Number(st.playoff_week_start) || (season && season.pws) || 15,
     roundType: st.playoff_round_type ?? null,
     seedType: st.playoff_seed_type ?? null,
@@ -9721,6 +9766,480 @@ function exactClinch({ teams, remaining, playoffTeams, byes }) {
 }
 
 /**
+ * Playoff-berth magic numbers, exactly — never from a simulation.
+ *
+ * magic = the size of a SMALLEST set of specific remaining results — the team
+ * winning one of its games, or a named rival losing one of its — that
+ * guarantees the team a playoff spot however every other game goes (wins,
+ * losses or ties). That set is the certificate; it is returned so the page can
+ * show which results count. A head-to-head win is one result, and a set never
+ * fixes the same game two ways. A result that isn't in some smallest set can
+ * leave the number unchanged; one that is takes it down by exactly one.
+ *
+ * The oracle: with the set's results fixed and the team losing every other
+ * game of its own, can some chasers all finish level with or ahead of it —
+ * one of its own division plus enough non-champions to fill every wildcard
+ * (exactClinch's makes() test)? Each chaser set is checked by max-flow in half
+ * wins (2–0, 1–1 tie, 0–2 per game). Level on wins counts against the team:
+ * points for are unbounded while either side has a real game left; only two
+ * teams with nothing left are split on actual points (a dead-even tie against).
+ *
+ * The search: a set that doesn't yet guarantee the spot gets a witness — a
+ * concrete finish where the team misses. Any larger certificate must contradict
+ * it somewhere: the team wins one of its games, or a chaser loses a game the
+ * witness gave it. Branching only on those, by iterative deepening, finds the
+ * smallest set exactly. Before that, greedy walks in several orders, each set
+ * shrunk to irreducible and then improved by exchange and neighbourhood
+ * search, give the upper bound the deepening has to beat. A budget caps the
+ * deepening; past it the best set found is reported as an upper bound
+ * (exact: false) with a proven lower bound: the larger of the depth the walk
+ * cleared and k0 + LR (own wins it can't do without, plus the other results
+ * it needs even winning out — see the split bound in solve).
+ *
+ * teams: [{ rid, div, w, pf }] (w with ties as half). remaining: [[a, b]].
+ * Returns per team { rid, magic, exact, lower, cert: [[winner, loser], ...],
+ * wins, status }: magic 0 = clinched; null = no set of results can guarantee
+ * it. `wins` is the chip's number: the fewest k such that winning ANY k of its
+ * own games guarantees the spot (null = even winning out doesn't).
+ */
+function magicNumbers({ teams, remaining, playoffTeams, budget = 2500 }) {
+  const N = teams.length, P = playoffTeams;
+  const divOf = teams.map(t => t.div);
+  const divs = [...new Set(divOf)];
+  const slots = P - divs.length;
+  const left = new Array(N).fill(0);
+  for (const [a, b] of remaining) { left[a]++; left[b]++; }
+  const W2 = teams.map(t => Math.round(t.w * 2));
+  const G = remaining.length;
+
+  // Max flow (Dinic). Returns the flow and the residual capacities.
+  const maxflow = (n, edges, s, t) => {
+    const head = new Array(n).fill(-1), to = [], cap = [], nxt = [];
+    for (const [u, v, c] of edges) {
+      to.push(v); cap.push(c); nxt.push(head[u]); head[u] = to.length - 1;
+      to.push(u); cap.push(0); nxt.push(head[v]); head[v] = to.length - 1;
+    }
+    let flow = 0;
+    const level = new Array(n), it = new Array(n);
+    const dfs = (u, f) => {
+      if (u === t) return f;
+      for (; it[u] !== -1; it[u] = nxt[it[u]]) {
+        const e = it[u], v = to[e];
+        if (cap[e] > 0 && level[v] === level[u] + 1) {
+          const d = dfs(v, Math.min(f, cap[e]));
+          if (d > 0) { cap[e] -= d; cap[e ^ 1] += d; return d; }
+        }
+      }
+      return 0;
+    };
+    for (;;) {
+      level.fill(-1); level[s] = 0;
+      const q = [s];
+      for (let h = 0; h < q.length; h++) for (let e = head[q[h]]; e !== -1; e = nxt[e])
+        if (cap[e] > 0 && level[to[e]] < 0) { level[to[e]] = level[q[h]] + 1; q.push(to[e]); }
+      if (level[t] < 0) return { flow, cap };
+      for (let u = 0; u < n; u++) it[u] = head[u];
+      let f; while ((f = dfs(s, Infinity)) > 0) flow += f;
+    }
+  };
+  const combos = (arr, r, start = 0, acc = [], out = []) => {
+    if (acc.length === r) { out.push(acc.slice()); return out; }
+    for (let x = start; x < arr.length; x++) { acc.push(arr[x]); combos(arr, r, x + 1, acc, out); acc.pop(); }
+    return out;
+  };
+
+  let calls = 0;
+  // fixed: Map game index -> winner. Returns null when i is safe, else the
+  // witness's contradicting results [[game, winner], ...] (possibly empty).
+  // K > 1 looks at up to K chaser sets and keeps the witness with the fewest
+  // contradictions — any one witness is a valid branch, a narrow one is cheaper.
+  const oracle = (i, fixed, K = 1) => {
+    calls++;
+    const base = W2.slice(), free = new Array(N).fill(0);
+    const own = [];
+    for (let g = 0; g < G; g++) {
+      const [a, b] = remaining[g];
+      if (fixed.has(g)) { base[fixed.get(g)] += 2; continue; }
+      if (a === i || b === i) { base[a === i ? b : a] += 2; own.push(g); continue; }   // i loses it
+      free[a]++; free[b]++;
+    }
+    const mine = base[i];
+    const need = new Array(N).fill(Infinity);
+    for (let j = 0; j < N; j++) {
+      if (j === i) continue;
+      if (!left[i] && !left[j]) {
+        need[j] = W2[j] > mine || (W2[j] === mine && teams[j].pf >= teams[i].pf) ? 0 : Infinity;
+        continue;
+      }
+      const d = Math.max(0, mine - base[j]);
+      need[j] = d <= 2 * free[j] ? d : Infinity;
+    }
+    const reach = X => {
+      const total = X.reduce((s, j) => s + need[j], 0);
+      if (!total) return [];
+      const inX = new Set(X), id = new Map(X.map((j, n) => [j, n + 2]));
+      const edges = [], gameEdges = [];
+      let n = X.length + 2;
+      for (let g = 0; g < G; g++) {
+        if (fixed.has(g)) continue;
+        const [a, b] = remaining[g];
+        if (a === i || b === i || (!inX.has(a) && !inX.has(b))) continue;
+        const node = n++;
+        edges.push([0, node, 2]);
+        for (const x of [a, b]) if (inX.has(x)) { gameEdges.push([g, x, edges.length]); edges.push([node, id.get(x), 2]); }
+      }
+      for (const j of X) edges.push([id.get(j), 1, need[j]]);
+      const { flow, cap } = maxflow(n, edges, 0, 1);
+      if (flow < total) return null;
+      // Every game the witness hands (part of) a win to a chaser: that chaser losing contradicts it.
+      const out = [];
+      for (const [g, x, k] of gameEdges) if (cap[2 * k] < 2) {
+        const [a, b] = remaining[g];
+        out.push([g, x === a ? b : a]);
+      }
+      return out;
+    };
+    const pools = divs.map(d => ({ d, c: teams.map((_, j) => j)
+      .filter(j => j !== i && divOf[j] === d && need[j] !== Infinity).sort((x, y) => need[x] - need[y]) }));
+    let witness = null, found = 0;
+    const go = (di, extra, X) => {
+      if (extra >= slots && X.some(j => divOf[j] === divOf[i])) {
+        const w = reach(X);
+        if (w == null) return false;
+        if (!witness || w.length < witness.length) witness = w;
+        return ++found >= K || !witness.length;
+      }
+      if (di === pools.length) return false;
+      const { d, c } = pools[di], isOwn = d === divOf[i];
+      if (!isOwn && go(di + 1, extra, X)) return true;
+      for (let r = isOwn ? 1 : 2; r <= c.length; r++) {
+        if (extra + r - 1 > slots) break;
+        for (const pick of combos(c, r)) if (go(di + 1, extra + r - 1, X.concat(pick))) return true;
+      }
+      return false;
+    };
+    go(0, 0, []);
+    if (!witness) return null;
+    // The team's own games: winning any of them contradicts the witness. Own wins first.
+    return [...own.map(g => [g, i]), ...witness];
+  };
+
+  const solve = i => {
+    calls = 0;
+    const ownG = remaining.map((_, g) => g).filter(g => remaining[g][0] === i || remaining[g][1] === i);
+    // A narrower witness: let the team win its own games too, one at a time,
+    // while it still misses. Those wins then agree with the witness, so they
+    // drop out of the branch (results a set can hold for an own game are only
+    // its wins). Any witness is a sound branch; this one is usually far smaller.
+    const narrow = (S, K = 1) => {
+      let w = oracle(i, S, K);
+      if (w == null || !w.length) return w;
+      const H = new Map(S);
+      for (const g of ownG) {
+        if (H.has(g)) continue;
+        H.set(g, i);
+        const v = oracle(i, H, K);
+        if (v != null && v.length <= w.length) w = v; else H.delete(g);
+      }
+      return w;
+    };
+    const top = narrow(new Map());
+    if (top == null) return { magic: 0, exact: true, lower: 0, cert: [] };
+    if (!top.length) return { magic: null, exact: true, lower: null, cert: null };
+    // Upper bound. A greedy walk adds one contradiction of the current witness
+    // at a time until the spot is guaranteed; several pick orders are tried,
+    // and each set found is shrunk before it can become the best.
+    // Shrink: drop any result the set still guarantees without (repeat until
+    // irreducible). Guarantees are monotone, so this never breaks a set.
+    const shrink = S => {
+      for (let changed = true; changed;) {
+        changed = false;
+        for (const [g, w] of [...S]) {
+          S.delete(g);
+          if (oracle(i, S) == null) changed = true; else S.set(g, w);
+        }
+      }
+      return S;
+    };
+    // Exchange: two results out, one contradiction of the new witness in.
+    const exchange = S => {
+      for (let again = true; again && calls < budget;) {
+        again = false;
+        const E = [...S];
+        for (let x = 0; x < E.length && !again && calls < budget; x++) for (let y = x + 1; y < E.length && !again && calls < budget; y++) {
+          const T = new Map(E.filter((_, k) => k !== x && k !== y));
+          const w = narrow(T);
+          if (w == null) { S = shrink(T); again = true; break; }
+          for (const [g, win] of w) {
+            if (T.has(g)) continue;
+            T.set(g, win);
+            if (oracle(i, T) == null) { S = shrink(T); again = true; break; }
+            T.delete(g);
+          }
+        }
+      }
+      return S;
+    };
+    let seed = 7 + i;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const orders = [
+      w => w[0],                                           // own wins first
+      w => w.find(([, win]) => win !== i) || w[0],         // rival losses first
+      w => w[w.length - 1],
+      ...Array.from({ length: 6 }, () => w => w[Math.floor(rnd() * w.length)]),
+    ];
+    const plain = S => oracle(i, S);
+    // Walk from S to a guaranteeing set, shrunk; null if this walk dead-ends.
+    const walk = (S, see, pick) => {
+      for (;;) {
+        const w = see(S);
+        if (w == null) return shrink(S);
+        if (!w.length) return null;
+        const [g, win] = pick(w);
+        S.set(g, win);
+      }
+    };
+    let best = null;
+    for (const pick of orders) for (const see of [plain, narrow]) {
+      const T = walk(new Map(), see, pick);
+      if (T && (!best || T.size < best.size)) best = T;
+    }
+    if (best) best = exchange(best);
+    // Neighbourhood search: drop two to four results, walk back at random,
+    // keep the result if it is no larger (ties let it wander).
+    for (const stop = calls + budget; best && best.size > 1 && calls < stop;) {
+      const E = [...best], drop = new Set();
+      for (let k = Math.min(E.length, 2 + Math.floor(rnd() * 3)); drop.size < k;) drop.add(Math.floor(rnd() * E.length));
+      const T = walk(new Map(E.filter((_, k) => !drop.has(k))), rnd() < .5 ? plain : narrow, orders[3]);
+      if (T && T.size <= best.size) best = T;
+    }
+    if (best) best = [...best];
+    // Exact: iterative deepening over contradicting results only, on top of a
+    // base set that isn't counted. Returns the first set found (base included),
+    // whether the budget ran out, and the proven fewest results to add to the
+    // base. Every safe superset of S must contradict S's witness somewhere, so
+    // a depth that comes back empty proves no set of that size exists.
+    const deepen = (base, cap) => {
+      calls = 0;
+      let lower = 1, exhausted = false;
+      const seen = new Set();
+      const dfs = (S, depth) => {
+        if (calls > budget) { exhausted = true; return null; }
+        const key = [...S].map(([g, w]) => `${g}:${w}`).sort().join(",");
+        if (seen.has(key + "@" + depth)) return null;
+        seen.add(key + "@" + depth);
+        const w = oracle(i, S, depth > 1 ? 8 : 1);
+        if (w == null) return [...S];
+        if (!depth || !w.length) return null;
+        // Results of the best set found so far first: a smaller one is often a neighbour.
+        if (inBest) w.sort((x, y) => (inBest.has(`${y[0]}:${y[1]}`) ? 1 : 0) - (inBest.has(`${x[0]}:${x[1]}`) ? 1 : 0));
+        for (const [g, win] of w) {
+          if (S.has(g)) continue;
+          S.set(g, win);
+          const r = dfs(S, depth - 1);
+          S.delete(g);
+          if (r || exhausted) return r;
+        }
+        return null;
+      };
+      if (oracle(i, base) == null) return { found: [...base], lower: 0, exhausted };
+      let found = null;
+      for (let d = 1; d <= cap; d++) {
+        const r = dfs(new Map(base), d);
+        if (r) { found = r; lower = d; break; }
+        if (exhausted) break;
+        lower = d + 1;
+      }
+      return { found, lower, exhausted };
+    };
+    const inBest = best && new Set(best.map(([g, w]) => `${g}:${w}`));
+    const cap = best ? best.length - 1 : G;
+    const main = deepen(new Map(), cap);
+    const exhausted = main.exhausted;
+    let lower = main.lower;
+    if (main.found) best = main.found;
+    if (!exhausted && best && lower > cap) lower = best.length;
+    if (!best) return { magic: null, exact: !exhausted, lower: exhausted ? lower : null, cert: null };
+    // Split bound when the walk ran out: a guaranteeing set is own wins A plus
+    // other results R. |A| >= k0, the fewest own wins at which the team isn't
+    // already beaten by the teams at or above that total today (wins only
+    // grow). |R| >= the fewest other results that guarantee it even with every
+    // own game won (fixing more only helps, so R must do it alone there).
+    if (lower < best.length) {
+      const k0 = (() => {
+        for (let k = 0; k <= ownG.length; k++) {
+          const F = W2[i] + 2 * k, top = new Set();
+          let n = 0, champ = true;
+          for (let j = 0; j < N; j++) {
+            if (j === i) continue;
+            if (W2[j] > F || (W2[j] === F && !(!left[i] && !left[j] && teams[i].pf > teams[j].pf))) {
+              n++; top.add(divOf[j]); if (divOf[j] === divOf[i]) champ = false;
+            }
+          }
+          if (champ || n - top.size < slots) return k;
+        }
+        return ownG.length + 1;
+      })();
+      const capR = best.length - 1 - k0;
+      if (capR >= 0) {
+        const r = deepen(new Map(ownG.map(g => [g, i])), capR);
+        const LR = r.found || r.exhausted ? r.lower : capR + 1;
+        lower = Math.max(lower, k0 + LR);
+        if (r.found) { const T = shrink(new Map(r.found)); if (T.size < best.length) best = [...T]; }
+      } else lower = best.length;
+      lower = Math.min(lower, best.length);
+    }
+    return { magic: best.length, exact: lower === best.length, lower, cert: best };
+  };
+
+  // Wins needed, on its own: the fewest k such that winning ANY k of its own
+  // remaining games (and losing the rest) guarantees the spot however every
+  // other game goes. null = even winning out doesn't guarantee it.
+  const ownWins = i => {
+    const ownG = remaining.map((_, g) => g).filter(g => remaining[g][0] === i || remaining[g][1] === i);
+    for (let k = 0; k <= ownG.length; k++)
+      if (combos(ownG, k).every(S => oracle(i, new Map(S.map(g => [g, i]))) == null)) return k;
+    return null;
+  };
+
+  return teams.map((t, i) => {
+    const r = solve(i);
+    const cert = r.cert && r.cert.map(([g, w]) => {
+      const [a, b] = remaining[g];
+      return [w, w === a ? b : a];
+    });
+    return { rid: t.rid, magic: r.magic, exact: r.exact, lower: r.lower, cert, left: left[i], wins: ownWins(i),
+      clinched: r.magic === 0,
+      status: r.magic === 0 ? "clinched" : r.magic == null ? (r.exact ? "needs-help" : "unknown") : "magic" };
+  });
+}
+
+/**
+ * Toilet-bowl magic numbers: the fewest k such that losing ANY k of its own
+ * remaining games (and winning the rest) guarantees the team misses the
+ * playoffs, however every other game goes — wins, losses or ties. null = even
+ * losing out doesn't lock it into the bowl. Ties on wins go the team's way
+ * (points for are unknown) except between two teams with nothing left, which
+ * are split on actual points — the mirror of magicNumbers' oracle.
+ *
+ * "Can it still get in?" is checked by search: since fewer teams ahead only
+ * ever helps (makes() is monotone), a game with one side that can't change
+ * whether it's ahead goes against the other side, and only games between two
+ * such swing teams are walked, all three ways. Returns undefined for a team
+ * whose walk would be too large to finish (no chip is shown then).
+ */
+function bowlMagic({ teams, remaining, playoffTeams }) {
+  const N = teams.length, P = playoffTeams;
+  const divOf = teams.map(t => t.div);
+  const slots = P - new Set(divOf).size;
+  const left = new Array(N).fill(0);
+  for (const [a, b] of remaining) { left[a]++; left[b]++; }
+  const W2 = teams.map(t => Math.round(t.w * 2));
+  const MAX_WALK = 12;   // 3^12 ≈ 530k outcomes per check at the very most
+  // Can i make the field with its own games fixed by `lose` (lost) and won otherwise?
+  const canMake = (i, lose) => {
+    const base = W2.slice(), free = new Array(N).fill(0), games = [];
+    remaining.forEach(([a, b], g) => {
+      if (a === i || b === i) { if (lose.has(g)) base[a === i ? b : a] += 2; else base[i] += 2; return; }
+      free[a]++; free[b]++; games.push([a, b]);
+    });
+    const mine = base[i];
+    const ahead = (j, w) => w > mine || (w === mine && !left[i] && !left[j] && teams[j].pf > teams[i].pf);
+    // Swing teams: whether they finish ahead depends on results still open.
+    const swing = new Array(N).fill(false);
+    for (let j = 0; j < N; j++) if (j !== i && ahead(j, base[j] + 2 * free[j]) && !ahead(j, base[j])) swing[j] = true;
+    const W = base.slice(), walk = [];
+    for (const [a, b] of games) {
+      if (swing[a] && swing[b]) walk.push([a, b]);
+      else if (swing[a]) W[b] += 2;
+      else if (swing[b]) W[a] += 2;
+      // neither swings: the result can't move either one across i
+    }
+    if (walk.length > MAX_WALK) return undefined;
+    const makes = () => {
+      let n = 0, champ = true;
+      const top = new Set();
+      for (let j = 0; j < N; j++) {
+        if (j === i || !ahead(j, W[j])) continue;
+        n++; top.add(divOf[j]);
+        if (divOf[j] === divOf[i]) champ = false;
+      }
+      return champ || n - top.size < slots;
+    };
+    const go = k => {
+      if (k === walk.length) return makes();
+      const [a, b] = walk[k];
+      for (const [da, db] of [[2, 0], [0, 2], [1, 1]]) {
+        W[a] += da; W[b] += db;
+        const r = go(k + 1);
+        W[a] -= da; W[b] -= db;
+        if (r) return true;
+      }
+      return false;
+    };
+    return go(0);
+  };
+  const combos = (arr, r, start = 0, acc = [], out = []) => {
+    if (acc.length === r) { out.push(acc.slice()); return out; }
+    for (let x = start; x < arr.length; x++) { acc.push(arr[x]); combos(arr, r, x + 1, acc, out); acc.pop(); }
+    return out;
+  };
+  return teams.map((t, i) => {
+    const ownG = remaining.map((_, g) => g).filter(g => remaining[g][0] === i || remaining[g][1] === i);
+    for (let k = 0; k <= ownG.length; k++) {
+      let all = true;
+      for (const S of combos(ownG, k)) {
+        const m = canMake(i, new Set(S));
+        if (m === undefined) return { rid: t.rid, losses: undefined };
+        if (m) { all = false; break; }
+      }
+      if (all) return { rid: t.rid, losses: k };
+    }
+    return { rid: t.rid, losses: null };
+  });
+}
+
+/**
+ * Standings with the current week's individually final games folded in: a game
+ * with nothing left to play on either side (no spread) is a result, not a
+ * remaining game. Everything else in the week stays remaining — including any
+ * game on the schedule (R.upcoming) that the live board didn't price, which
+ * must never drop out of a clinch or magic check.
+ */
+function settledStandings(live, R = null) {
+  const W = live.W0.slice(), PF = live.PF0.slice(), done = [];
+  const remaining = [], remWeeks = [];
+  const key = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
+  const final = new Map();
+  for (const g of live.pending || []) {
+    if (!g.sdA && !g.sdB && isFinite(g.eA) && isFinite(g.eB)) final.set(key(g.a, g.b), g);
+  }
+  // This week's games: the schedule's own list when we have it, else the board's.
+  let week = (live.pending || []).map(g => [g.a, g.b]);
+  if (R && live.liveWeek != null && live.idx) {
+    const sched = (R.upcoming || []).filter(g => g.week === live.liveWeek)
+      .map(g => [live.idx.get(g.a), live.idx.get(g.b)]).filter(([a, b]) => a != null && b != null);
+    const seen = new Set(sched.map(([a, b]) => key(a, b)));
+    // Already banked in W0 / PF0: never count a game twice.
+    for (const g of R.decided || []) if (g.week === live.liveWeek) {
+      const a = live.idx.get(g.a.rid), b = live.idx.get(g.b.rid);
+      if (a != null && b != null) seen.add(key(a, b));
+    }
+    week = [...sched, ...week.filter(([a, b]) => !seen.has(key(a, b)))];
+  }
+  for (const [a, b] of week) {
+    const g = final.get(key(a, b));
+    if (g) {
+      PF[g.a] += g.eA; PF[g.b] += g.eB;
+      if (g.eA > g.eB) W[g.a]++; else if (g.eB > g.eA) W[g.b]++; else { W[g.a] += 0.5; W[g.b] += 0.5; }
+      done.push([g.a, g.b]);
+    } else { remaining.push([a, b]); remWeeks.push(live.liveWeek); }
+  }
+  for (const w of live.weeks) for (const pr of w.pairs) { remaining.push(pr); remWeeks.push(w.week); }
+  return { W, PF, remaining, remWeeks, done };
+}
+
+/**
  * The games of the current week: the one in flight, or else the next one to be
  * played. Games already final in a week in flight carry no spread and are
  * marked so, because there is nothing left for them to swing.
@@ -9779,8 +10298,9 @@ function pictureRun(job) {
     return { base: { playoff: base.playoff, title: base.title, sims: base.sims }, injuries };
   }
   const pick = C => ({ sims: C.sims, playoff: C.playoff, seed: C.seed, miss: C.miss });
-  // The live board's own run, when the caller already has it: only the what-ifs are new work.
-  const main = job.main || pick(simulateSeason(job.model, job.sims, job.live));
+  // The live board's own run, when the caller already has it: only the what-ifs
+  // are new work. The main run also carries the toilet bowl's seeds and last place.
+  const main = job.main || (C => ({ ...pick(C), bowlSeed: C.bowlSeed, last: C.last }))(simulateSeason(job.model, job.sims, job.live));
   const forced = job.games.map(([a, b]) => ({
     a, b,
     ifA: pick(simulateSeason(job.model, job.whatIfSims, job.live, { force: { a, b, winner: a } })),
@@ -9905,7 +10425,7 @@ function swingBoard(out) {
 async function computePicture(model, live, R, season, { main = false, whatIfSims = WHATIF_SIMS, sims = ODDS_SIMS, lsim = null } = {}) {
   const rules = leagueRules(season);
   const job = pictureJob(model, live, whatIfSims, sims);
-  if (lsim && lsim.sims === sims) job.main = { sims: lsim.sims, playoff: lsim.playoff, seed: lsim.seed, miss: lsim.miss };
+  if (lsim && lsim.sims === sims) job.main = { sims: lsim.sims, playoff: lsim.playoff, seed: lsim.seed, miss: lsim.miss, bowlSeed: lsim.bowlSeed, last: lsim.last };
   const out = main ? runPictureMain(job) : await runPicture(job);
   const N = live.teams.length;
   const L = new Array(N).fill(0), T = new Array(N).fill(0);
@@ -9914,10 +10434,37 @@ async function computePicture(model, live, R, season, { main = false, whatIfSims
     if (a == null || b == null) continue;
     if (g.a.pts > g.b.pts) L[b]++; else if (g.b.pts > g.a.pts) L[a]++; else { T[a]++; T[b]++; }
   }
-  const remaining = [...(live.pending || []).map(g => [g.a, g.b]), ...live.weeks.flatMap(w => w.pairs)];
-  const clinch = exactClinch({
-    teams: live.teams.map((t, i) => ({ rid: t.rid, div: t.div, w: live.W0[i], pf: live.PF0[i] })),
-    remaining, playoffTeams: rules.playoffTeams, byes: rules.byes,
+  // This week's individually final games are results; only the rest is remaining.
+  const settled = settledStandings(live, R);
+  const remaining = settled.remaining;
+  const settledTeams = live.teams.map((t, i) => ({ rid: t.rid, div: t.div, w: settled.W[i], pf: settled.PF[i] }));
+  const clinch = exactClinch({ teams: settledTeams, remaining, playoffTeams: rules.playoffTeams, byes: rules.byes });
+  // The certificate search is deterministic in its inputs: a poll that changed
+  // nothing reuses the last answer instead of walking it again.
+  const magicKey = JSON.stringify([settledTeams.map(t => [t.div, t.w, t.pf]), remaining, rules.playoffTeams]);
+  if (!MAGIC_CACHE || MAGIC_CACHE.key !== magicKey)
+    MAGIC_CACHE = { key: magicKey, v: magicNumbers({ teams: settledTeams, remaining, playoffTeams: rules.playoffTeams, budget: MAGIC_BUDGET }),
+      bowl: bowlMagic({ teams: settledTeams, remaining, playoffTeams: rules.playoffTeams }) };
+  const magic = MAGIC_CACHE.v, bowl = MAGIC_CACHE.bowl;
+  clinch.forEach((c, i) => {
+    c.winsNeeded = magic[i].wins;
+    c.lossesNeeded = bowl[i].losses;
+    c.magic = magic[i].magic;
+    c.magicExact = magic[i].exact;
+    c.magicLower = magic[i].lower;
+    // The certificate as roster ids: [[winner, loser], ...].
+    c.cert = magic[i].cert && magic[i].cert.map(([w, l]) => [live.teams[w].rid, live.teams[l].rid]);
+    // exactClinch's enumeration walks wins and losses only, never a future tied
+    // game. The magic walk admits ties, so it has the last word on a playoff
+    // clinch (a division clinch is pure win bounds, sound either way).
+    const was = c.clinchedPlayoff;
+    c.clinchedPlayoff = c.clinchedDiv || magic[i].clinched;
+    if (c.clinchedPlayoff !== was) c.method = "magic";
+    // Eliminations from that same enumeration could be undone by a tie; keep
+    // only the ones the win bounds prove. With nothing left to play no future
+    // tie exists, so the enumeration is final. Nothing here ever adds one.
+    if (c.eliminated && c.method === "enumeration" && remaining.length) { c.eliminated = false; c.method = "bounds+ties"; }
+    if (c.eliminated && c.magic != null) c.eliminated = false;   // can't be both (never fires if both are right)
   });
   const whatIf = whatIfOf(out);
   // Teams whose game this week is already final: no what-if, but not "no game" either.
@@ -9937,11 +10484,22 @@ async function computePicture(model, live, R, season, { main = false, whatIfSims
     playoff: out.main.playoff[i] / out.main.sims,
     // Bye % is the run's own top-seed counts: seeds 1 through `byes`, added up.
     bye: out.main.seed[i].slice(0, rules.byes).reduce((a, c) => a + c, 0) / out.main.sims,
+    // The same run, run backwards: the toilet bowl's bottom seeds (its byes,
+    // as many as Sleeper's losers bracket has) and last place.
+    bowlBye: out.main.bowlSeed && rules.bowlByes
+      ? out.main.bowlSeed[i].slice(-rules.bowlByes).reduce((a, c) => a + c, 0) / out.main.sims : out.main.bowlSeed ? 0 : null,
+    last: out.main.last ? out.main.last[i] / out.main.sims : null,
     todaySeed: todaySeed[i], leader: field.champs.includes(i),
     whatIf: whatIf.get(i) || null, final: final.has(i), clinch: clinch[i],
   }));
   return {
-    rules, rows, clinch, out, via: out.via, sims: out.main.sims, whatIfSims, order,
+    rules, rows, clinch, magic, out, via: out.via, sims: out.main.sims, whatIfSims, order, settledFinals: settled.done.length,
+    // Exactly what the magic tables were fed, so verify can recompute them independently.
+    magicIn: { teams: settledTeams, remaining, playoffTeams: rules.playoffTeams },
+    // PR 3 hook: the exact path walk's long-shot set (roster ids whose only way
+    // in is a points-for tie). Until that walk exists this stays null and every
+    // open team that can't clinch on its own reads "Needs help".
+    longShots: null,
     tied: live.W0.some(w => !Number.isInteger(w)),
     swings: swingBoard(out), remaining: remaining.length,
     week: live.pending && live.pending.length ? live.liveWeek : (live.weeks[0] ? live.weeks[0].week : null),
@@ -9993,6 +10551,33 @@ function clinchBadge(c) {
 /* x / y / z off the exact clinch table: the strongest one a team has earned. */
 const PP_MARKS = { x: "clinched playoff spot", y: "clinched division", z: "clinched first-round bye" };
 const ppMark = c => !c ? "" : c.clinchedBye ? "z" : c.clinchedDiv ? "y" : c.clinchedPlayoff ? "x" : "";
+/*
+ * Magic number chip: only for teams still open — clinched ones carry the mark,
+ * eliminated ones (exactClinch, nothing else) are listed. A null number only
+ * means winning out doesn't clinch on its own: "Needs help", never
+ * "Eliminated". `longShot` (from the exact path walk, PP.longShots — not built
+ * yet, so always false for now) marks a team whose only way in is a points-for
+ * tie: it reads "Long shot".
+ */
+const PP_HELP_CHIP = `<span class="pp-mg help" data-magic="help" title="Even winning out doesn't clinch a spot on its own — it needs other results">Needs help</span>`;
+const PP_LONGSHOT_CHIP = `<span class="pp-mg long" data-magic="longshot" title="Only a points-for tiebreak gets it in: it needs other results and more points for than the teams it ends level with">Long shot</span>`;
+function ppMagicHTML(c, longShot = false) {
+  if (!c || c.clinchedPlayoff || c.eliminated || c.winsNeeded === undefined) return "";
+  if (c.winsNeeded == null) return longShot ? PP_LONGSHOT_CHIP : PP_HELP_CHIP;
+  const n = c.winsNeeded, s = n === 1 ? "" : "s";
+  const t = `Magic number ${n}: win any ${n} more game${s} and the playoff spot is locked, no matter what else happens`;
+  return `<span class="pp-mg" data-magic="${n}" role="img" title="${t}" aria-label="${t}">Magic <b>${n}</b></span>`;
+}
+/* The toilet-bowl mirror: losses needed to lock into the bowl, whatever else happens. */
+function bowlMagicHTML(c) {
+  if (!c || c.clinchedPlayoff || c.eliminated || c.lossesNeeded === undefined) return "";
+  // The bowl's own word: a team that can't lock itself in could still make the playoffs.
+  if (c.lossesNeeded == null) return `<span class="pp-mg help" data-bowl-magic="escape" title="Even losing out doesn't lock it into the toilet bowl — it could still make the playoffs">Can still escape</span>`;
+  const n = c.lossesNeeded;
+  if (!n) return "";
+  const t = `Magic number ${n}: lose any ${n} more game${n === 1 ? "" : "s"} and the toilet-bowl spot is locked, no matter what else happens`;
+  return `<span class="pp-mg" data-bowl-magic="${n}" role="img" title="${t}" aria-label="${t}">Magic <b>${n}</b></span>`;
+}
 function ppMarkHTML(c) {
   const k = ppMark(c);
   return k ? `<span class="pp-mk" role="img" title="${PP_MARKS[k]}" aria-label="${PP_MARKS[k]}">${k}</span>` : "";
@@ -10022,6 +10607,8 @@ function pictureBoard(PP) {
     <div class="pp-bar"><i style="width:${(Math.max(0, Math.min(1, v)) * 100).toFixed(1)}%"></i></div></div>`;
   const bars = r => `<div class="pp-bars">${B ? pb("Bye", r.bye, "by") : ""}${pb("Playoff", r.playoff, "")}</div>`;
   const ids = r => `data-rid="${esc(String(r.rid))}" data-seed="${r.todaySeed}"`;
+  const longs = PP.longShots instanceof Set ? PP.longShots : null;
+  const mg = r => ppMagicHTML(r.clinch, !!(longs && longs.has(String(r.rid))));
 
   const wk = PP.week != null ? `Week ${PP.week} ${PP.inFlight ? "in progress" : "up next"}` : "Playoff Picture";
   const byeWords = !B ? "" : B === 1 ? "; seed 1 skips the first round" : `; seeds 1–${B} skip the first round`;
@@ -10036,7 +10623,7 @@ function pictureBoard(PP) {
     <div class="pp-hero" ${ids(r)}>${avatarHTML(r.uid, "lg")}
       <div class="pp-who"><div class="pp-eye">${r.todaySeed} seed · bye</div>
         <div class="pp-nm">${teamLabelHTML(r.uid)}${ppMarkHTML(r.clinch)}</div>
-        <div class="pp-sub">${chip(r)} <span class="pp-nw">${rec(r)}</span></div></div>
+        <div class="pp-sub">${chip(r)} <span class="pp-nw">${rec(r)}</span>${mg(r)}</div></div>
       ${bars(r)}</div>`).join("");
 
   /* the bracket, as it would be drawn today */
@@ -10076,7 +10663,7 @@ function pictureBoard(PP) {
   /* the list, in seed order today */
   const li = r => `<div class="pp-li${r.todaySeed <= B ? " byer" : ""}" ${ids(r)}>${sd(r)}${avatarHTML(r.uid, "sm")}
     <div class="pp-who"><div class="pp-nm">${teamLabelHTML(r.uid)}${ppMarkHTML(r.clinch)}</div>
-      <div class="pp-sub">${chip(r)} <span class="pp-nw">${rec(r)}${gb(r)}</span></div></div>
+      <div class="pp-sub">${chip(r)} <span class="pp-nw">${rec(r)}${gb(r)}</span>${mg(r)}</div></div>
     ${bars(r)}</div>`;
   const inOrder = PP.order.map(i => rows[i]);
   const elim = inOrder.filter(r => r.todaySeed > P && r.clinch && r.clinch.eliminated);
@@ -10103,6 +10690,11 @@ function pictureBoard(PP) {
         <p class="pp-hs">${esc(r1Words)} · slot hint = ${B ? "Bye % · " : ""}Playoff %</p>${bracket}${legend}</div>
       <div class="pp-lcol"><h3 class="pp-h">Seeds &amp; the hunt</h3>
         <p class="pp-hs">Ordered by seed today · ${B ? "Bye % and " : ""}Playoff % bars</p>
+        <p class="pp-mgh"><span class="pp-mg">Magic <b>N</b></span>wins needed to clinch a playoff spot —
+          win any N more and you're in, no matter what anyone else does.
+          <span class="pp-mg help">Needs help</span>still alive, but even winning out doesn't clinch it — it needs other results.${longs ? `
+          <span class="pp-mg long">Long shot</span>only a points-for tiebreak gets it in.` : ""}
+          Eliminated (listed below) means no remaining results and no points-for finish get it a spot.</p>
         <div class="pp-lst pp-seeds">${list}</div>
         <h3 class="pp-h">Eliminated</h3>
         <div class="pp-lst pp-elim">${elim.length ? elim.map(li).join("") : `<div class="pp-empty">Nobody is mathematically out yet.</div>`}</div>
@@ -10206,13 +10798,30 @@ function renderPicture(host, PP) {
        Points for can't be known in advance, so a spot that could come down to a points tiebreak is
        never called clinched or eliminated. When the league has a tied game on record, clinched and
        eliminated are computed from the win bounds only — a half win makes more finishes possible
-       than the win-or-lose check walks.</p>
+       than the win-or-lose check walks. Because any future game can also end tied, a playoff clinch
+       is only called when the magic-number walk below (which plays ties too) says so, and an
+       elimination only when the win bounds alone prove it.</p>
+    <p><b>Magic numbers</b> count only the team's own games: the fewest wins such that winning ANY that
+       many of its remaining games guarantees a playoff spot however every other game goes, ties included.
+       Level finishes on wins count against the team, since points for can't be known while either side
+       still plays. "Needs help" means even winning out doesn't guarantee a spot on its own — the team is
+       still alive, it just needs other results. <b>Eliminated</b> means no remaining outcome (wins,
+       losses or ties) and no points-for result gets the team a playoff spot; a team that can still get in
+       on points is never called eliminated. The Toilet Bowl tab mirrors the number with losses: the
+       fewest losses that guarantee missing the playoffs, with level finishes going the team's way;
+       "Can still escape" there means even losing out doesn't lock it into the bowl — it could still make
+       the playoffs.</p>
     <p><b>What-if</b> runs the season twice for each game this week, once with each side forced to win,
        ${PP.whatIfSims.toLocaleString()} times a side on the same random draws. Both scores are still drawn
        and swapped if the wrong side won, so forcing a result doesn't inflate anybody's points for.</p>`;
   host.appendChild(m);
 }
 
+/** Certificate search: per-team oracle budget, and the last answer for unchanged inputs. */
+const MAGIC_BUDGET = 12000;
+let MAGIC_CACHE = null;
+/** The tabs drawn off one Playoff Picture run. */
+const PICTURE_TABS = ["picture", "toilet"];
 let PICTURE_STARTED = false, PICTURE_SEQ = 0, PICTURE_DRAWN = false, PICTURE_STALE = false;
 async function ensurePicture() {
   const host = $("#pictureHost");
@@ -10227,8 +10836,9 @@ async function ensurePicture() {
   // From here on the tab follows the live board: every reprice redraws it —
   // unless nobody is looking, in which case it waits for the next visit.
   onLive(() => {
-    const panel = host.closest("[data-panel]");
-    if (panel && panel.hidden) PICTURE_STALE = true;
+    // Either board on screen (Playoff Picture or Toilet Bowl, one run) keeps it live.
+    const open = PICTURE_TABS.some(id => { const p = $(`[data-panel="${id}"]`); return p && !p.hidden; });
+    if (!open) PICTURE_STALE = true;
     else drawPicture(host);
   });
   startLivePolling();
@@ -10258,6 +10868,20 @@ async function drawPicture(host) {
       host.appendChild(pictureEmpty(R.why || (L.live ? null : "not-started"), L.season && L.season.season));
       document.body.dataset.pictureReady = "empty";
       PICTURE_DRAWN = false;
+      const th = $("#toiletHost");
+      if (th) {
+        if (R.why === "regular-season-over" && L.season && L.season.games && L.season.divOf && L.season.divOf.size) {
+          // No games left: the bowl field is fact, and Sleeper's losers bracket is the bracket.
+          drawToiletPicture(th, settledToiletPicture(L), L.season, true);
+        } else {
+          window.__TOILET = null;
+          th.innerHTML = "";
+          th.appendChild(el("div", "empty", R.why === "no-divisions"
+            ? "<b>No toilet bowl to model</b>Division seeding is unavailable, so the bowl field can't be worked out."
+            : "<b>The toilet bowl isn't set yet</b>It fills in once the regular season has started."));
+          document.body.dataset.toiletReady = "empty";
+        }
+      }
       return;
     }
     // A refresh keeps the last table up while it works.
@@ -10274,6 +10898,8 @@ async function drawPicture(host) {
       bye: PP.rows.map(r => r.bye), order: PP.order.map(i => PP.rows[i].rid),
       full: PP,  // the whole run, so verify can redraw the board on edited standings
     };
+    // The Toilet Bowl tab is the same run read from the bottom: cheap, so it is redrawn every pass.
+    drawToiletPicture($("#toiletHost"), PP, L.season, false);
     // A poll that changed nothing leaves the table (and where it's scrolled) alone.
     if (!PICTURE_DRAWN || pictureSig(PP) !== host._ppSig) {
       const lefts = PICTURE_DRAWN ? [...host.querySelectorAll(".scroll")].map(s => s.scrollLeft) : [];
@@ -10285,11 +10911,221 @@ async function drawPicture(host) {
   } catch (e) {
     if (seq !== PICTURE_SEQ) return;
     if (PICTURE_DRAWN) { console.error(e); return; }
+    const th = $("#toiletHost");
+    if (th) { window.__TOILET = null; th.innerHTML = ""; th.appendChild(el("div", "empty", `<b>Couldn't work out the toilet bowl</b>${esc(e.message)}`)); document.body.dataset.toiletReady = "error"; }
     host.innerHTML = "";
     host.appendChild(el("div", "empty", `<b>Couldn't work out the playoff picture</b>${esc(e.message)}`));
     document.body.dataset.pictureReady = "error";
     console.error(e);
   }
+}
+
+/* ============================================ TOILET BOWL PICTURE ===== */
+/*
+ * The Playoff Picture run backwards: every team that misses the playoffs goes
+ * into the toilet bowl, where you advance by LOSING and the loser of the final
+ * finishes last. The field, its size and its byes come from Sleeper
+ * (leagueRules: bowlTeams, bowlByes off the losers bracket's round one); the
+ * byes go to the bowl's worst seeds — the bottom of the field, already a game
+ * from last, so the worst place to finish. Odds are the Playoff Picture's own
+ * run (miss, bowlSeed, last); chips are exact (exactClinch, bowlMagic) or
+ * proven by a bowl game actually scored.
+ */
+const TB_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const tbWord = n => TB_WORDS[n] || String(n);
+const tbOrd = n => { const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"; return `${n}${s}`; };
+
+/** The bowl chips, from exact proofs only: eliminated is locked in; clinched (or a bowl game won) is safe from last. */
+function toiletChipMap(clinches, escaped = []) {
+  const safe = new Set(escaped.map(String));
+  return (clinches || []).map(c => ({ rid: c.rid,
+    label: c.eliminated ? "Locked into the bowl" : (c.clinchedPlayoff || safe.has(String(c.rid))) ? "Safe from last" : "",
+    provingSource: c.eliminated ? "exactClinch.eliminated" : c.clinchedPlayoff ? "exactClinch.clinchedPlayoff" : safe.has(String(c.rid)) ? "completed inverted bracket" : null }));
+}
+
+/** Teams that won a scored bowl game can no longer finish last; the last-place game's loser never escapes. */
+function toiletEscapes(completedWinners, lastPlaceRids = []) {
+  const last = new Set((lastPlaceRids || []).map(String));
+  return [...new Map((completedWinners || []).filter(rid => !last.has(String(rid))).map(rid => [String(rid), rid])).values()];
+}
+
+/** Sleeper's losers bracket against the scores actually played: who won each bowl game on the scoreboard. */
+function toiletResults(season) {
+  const lb = (season && season.lb) || [], played = ((season && season.games) || []).filter(g => g.playoff);
+  const scored = (a, b) => {
+    const g = played.filter(x => (x.a.rid === a && x.b.rid === b) || (x.a.rid === b && x.b.rid === a)).at(-1);
+    return g && g.a.pts !== g.b.pts ? { hi: g.a.pts > g.b.pts ? g.a.rid : g.b.rid, lo: g.a.pts > g.b.pts ? g.b.rid : g.a.rid, g } : null;
+  };
+  const games = lb.filter(m => m && m.t1 != null && m.t2 != null).map(m => ({ m, s: scored(m.t1, m.t2) }));
+  const winners = games.filter(x => x.s).map(x => x.s.hi);
+  // p:1 is the game for last in a toilet bowl (see placementsOf): its lower scorer is last.
+  const lastGame = games.find(x => x.m.p === 1 && x.s);
+  return { games, escaped: toiletEscapes(winners, lastGame ? [lastGame.s.lo] : []), last: lastGame ? lastGame.s.lo : null, scored };
+}
+
+/** The regular season is over: the field is fact. Seeds off the league tiebreak, nothing modelled. */
+function settledToiletPicture(L) {
+  const season = L.season, rules = leagueRules(season), rosters = season.rosters;
+  const idx = new Map(rosters.map((r, i) => [r.roster_id, i]));
+  const reg = (season.games || []).filter(g => !g.playoff && g.week < rules.playoffWeekStart);
+  const N = rosters.length, W = new Array(N).fill(0), Lo = new Array(N).fill(0), T = new Array(N).fill(0), PF = new Array(N).fill(0);
+  for (const g of reg) {
+    const a = idx.get(g.a.rid), b = idx.get(g.b.rid);
+    if (a == null || b == null) continue;
+    PF[a] += g.a.pts; PF[b] += g.b.pts;
+    if (g.a.pts > g.b.pts) { W[a]++; Lo[b]++; } else if (g.b.pts > g.a.pts) { W[b]++; Lo[a]++; } else { T[a]++; T[b]++; }
+  }
+  const Wt = W.map((w, i) => w + T[i] / 2), div = i => season.divOf.get(rosters[i].roster_id);
+  const H = h2hFrom(reg, rid => idx.get(rid), N), tOrd = list => tieOrder(list, Wt, PF, H, div);
+  const rank = tOrd(rosters.map((_, i) => i));
+  const field = seedField(rank, div, rules.playoffTeams, tOrd);
+  const order = [...field.seeds, ...rank.filter(i => !field.seeds.includes(i))];
+  const todaySeed = new Array(N); order.forEach((i, k) => { todaySeed[i] = k + 1; });
+  // Every game played: in the field is clinched, out of it is locked into the bowl.
+  const clinch = rosters.map((r, i) => ({ rid: r.roster_id, clinchedPlayoff: todaySeed[i] <= rules.playoffTeams,
+    eliminated: todaySeed[i] > rules.playoffTeams, method: "final" }));
+  const rows = rosters.map((r, i) => ({ i, rid: r.roster_id, uid: season.uidOf.get(r.roster_id), div: div(i),
+    w: W[i], l: Lo[i], t: T[i], pf: PF[i], miss: null, bowlBye: null, last: null, todaySeed: todaySeed[i], clinch: clinch[i] }));
+  return { rows, order, rules, clinch, week: rules.playoffWeekStart, inFlight: false, sims: 0, settled: true };
+}
+
+function drawToiletPicture(host, PP, season = null, settled = false) {
+  if (!host) return;
+  const { rows, rules } = PP;
+  const P = rules.playoffTeams, N = rows.length, w0 = rules.playoffWeekStart;
+  const bowl = PP.order.slice(P).map(i => rows[i]);
+  const bt = bowl.length, nb = Math.min(rules.bowlByes || 0, bt);
+  const sd0 = P + 1, sdN = P + bt, botFrom = sdN - nb + 1;          // bowl seeds, and where the bottom starts
+  const isBot = seed => nb > 0 && seed >= botFrom;
+  const botWord = `Bottom ${tbWord(nb)}`, botWordLc = `bottom ${tbWord(nb)}`;
+  const botSeeds = nb === 1 ? `seed ${sdN}` : `seeds ${botFrom}–${sdN}`;
+  const clinch = new Map((PP.clinch || []).map(c => [c.rid, c]));
+  const pct = v => v == null ? "—" : pctf(v);
+  const byRid = new Map(rows.map(r => [r.rid, r]));
+  const res = toiletResults(season);
+  const chipRows = toiletChipMap(PP.clinch, res.escaped), chips = new Map(chipRows.map(c => [c.rid, c]));
+  const data = bowl.map((r, j) => { const c = chips.get(r.rid) || {}; return { rid: r.rid, uid: r.uid, name: teamNameText(r.uid), seed: sd0 + j,
+    bowlPct: r.miss, bowlByePct: settled ? null : r.bowlBye, lastPct: settled ? null : r.last,
+    chip: c.label || "", provingSource: c.provingSource || "none", w: r.w, l: r.l, t: r.t || 0, pf: r.pf }; });
+  const bySeed = new Map(data.map(d => [d.seed, d]));
+  const sdCls = seed => isBot(seed) ? "bye" : seed > P ? "wc" : "";
+  const sd = seed => `<span class="pp-sd ${sdCls(seed)}">${seed ?? "?"}</span>`;
+  const badge = d => d.chip ? ppBadge(d.chip === "Locked into the bowl" ? "red" : "blue", d.chip, d.chip === "Locked into the bowl" ? "Bowl" : "Safe") : "";
+  const pb = (label, v, cls, k) => `<div class="pp-pb ${cls}" data-k="${k}"><span>${label}</span><b>${esc(pct(v))}</b>
+    <div class="pp-bar"><i style="width:${(Math.max(0, Math.min(1, v || 0)) * 100).toFixed(1)}%"></i></div></div>`;
+  const rec = d => `${d.w}–${d.l}${d.t ? `–${d.t}` : ""} · ${f1(d.pf)} PF`;
+  const row = (d, bubble = false) => `<div class="pp-li${isBot(d.seed) && !bubble ? " byer" : ""}" data-rid="${esc(String(d.rid))}" data-seed="${d.seed}">${sd(d.seed)}${avatarHTML(d.uid, "sm")}
+    <div class="pp-who"><div class="pp-nm">${teamLabelHTML(d.uid)}${badge(d)}${bowlMagicHTML(clinch.get(d.rid))}</div>
+      <div class="pp-sub"><span class="pp-nw">${rec(d)}</span></div></div>
+    <div class="pp-bars">${nb && !bubble ? pb(botWord, d.bowlByePct, "by", "bye") : ""}${pb("Bowl", d.bowlPct, "", "bowl")}${pb("Last", d.lastPct, "", "last")}</div></div>`;
+
+  /* the bracket: Sleeper's own once it is drawn, else today's seeds in the shape the simulation plays */
+  const slotRid = (rid, hint) => {
+    const r = rid == null ? null : byRid.get(rid);
+    if (!r) return `<div class="pp-tm tbd"><span class="pp-q"></span>${esc(hint || "TBD")}</div>`;
+    const d = bySeed.get(r.todaySeed);
+    const hn = d ? `${isBot(d.seed) && nb ? `${esc(botWord)} ${esc(pct(d.bowlByePct))} · ` : `Bowl ${esc(pct(d.bowlPct))} · `}Last ${esc(pct(d.lastPct))}` : "";
+    return `<div class="pp-tm">${sd(r.todaySeed)}${avatarHTML(r.uid, "pp-xs")}<div class="pp-tn">
+      <span class="pp-tnm">${teamLabelHTML(r.uid)}</span><span class="pp-hn">${hn}</span></div></div>`;
+  };
+  const slotSeed = (seed, hint) => slotRid(bySeed.has(seed) ? bySeed.get(seed).rid : null, hint);
+  const match = (lb, inner, cls = "") => `<div class="pp-mw"><div class="pp-lb">${esc(lb)}</div><div class="pp-mt ${cls}">${inner}</div></div>`;
+  const drawn = res.games.some(x => x.m.r === 1);
+  let bracket, bracketFrom;
+  if (drawn) {
+    bracketFrom = "sleeper";
+    const lb = ((season && season.lb) || []).filter(Boolean);
+    const maxP = Math.max(0, ...lb.map(m => Number(m.p) || 0));
+    const rounds = [...new Set(lb.map(m => m.r))].sort((a, b) => a - b);
+    bracket = `<div class="pp-br pp-flat">${rounds.map(r => lb.filter(m => m.r === r).map(m => {
+      const place = m.p ? P + (maxP + 1 - m.p) : null;
+      const lab = m.p === 1 ? `Wk ${w0 + r - 1} · Final · loser finishes last` : m.p ? `Wk ${w0 + r - 1} · ${tbOrd(place)}/${tbOrd(place + 1)}` : `Wk ${w0 + r - 1} · Round ${r}`;
+      const hasBye = r === 1 ? false : [m.t1, m.t2].some(rid => rid != null && byRid.get(rid) && isBot(byRid.get(rid).todaySeed));
+      return match(lab, slotRid(m.t1, "TBD") + slotRid(m.t2, "TBD"), m.p === 1 ? "fin" : hasBye ? "byeg" : "");
+    }).join("")).join("")}</div>`;
+  } else if (bt === 6 && nb === 2) {
+    // The shape simulateSeason plays: round one 1v4 and 2v3 of the bowl, losers
+    // fall to meet the two bottom seeds, and the two losers of that play for last.
+    bracketFrom = "projected";
+    const s = k => sd0 + k - 1;
+    bracket = `<div class="pp-br">
+      <div class="pp-rd">${match(`Wk ${w0} · ${s(1)} v ${s(4)}`, slotSeed(s(1)) + slotSeed(s(4)))}${match(`Wk ${w0} · ${s(2)} v ${s(3)}`, slotSeed(s(2)) + slotSeed(s(3)))}</div>
+      <div class="pp-cn"><i></i><i></i></div>
+      <div class="pp-rd">${match(`Wk ${w0 + 1} · ${s(6)} v loser of ${s(2)}/${s(3)}`, slotSeed(s(6)) + slotRid(null, `Loser of ${s(2)}/${s(3)}`), "byeg")}${match(`Wk ${w0 + 1} · ${s(5)} v loser of ${s(1)}/${s(4)}`, slotSeed(s(5)) + slotRid(null, `Loser of ${s(1)}/${s(4)}`), "byeg")}</div>
+      <div class="pp-join"></div>
+      <div class="pp-fin">${match(`Wk ${w0 + 2} · Final`, slotRid(null, "Semifinal loser") + slotRid(null, "Semifinal loser"), "fin")}</div>
+      <div class="pp-troph">Loser finishes last</div></div>`;
+  } else {
+    // Any other shape: the bottom seeds waiting, and round one top against bottom.
+    bracketFrom = "projected";
+    const open = bt - nb;
+    const r1 = Array.from({ length: Math.floor(open / 2) }, (_, j) => [sd0 + j, sd0 + open - 1 - j]);
+    bracket = `<div class="pp-br pp-flat">
+      ${nb ? match(`Wk ${w0} · ${botWord} wait`, Array.from({ length: nb }, (_, k) => slotSeed(botFrom + k)).join(""), "byeg") : ""}
+      ${r1.map(([a, b]) => match(`Wk ${w0} · ${a} v ${b}`, slotSeed(a) + slotSeed(b))).join("")}</div>`;
+  }
+
+  const bubbles = PP.order.map(i => rows[i]).filter(r => r.todaySeed <= P && !(r.clinch && r.clinch.clinchedPlayoff))
+    .map(r => ({ rid: r.rid, uid: r.uid, name: teamNameText(r.uid), seed: r.todaySeed, bowlPct: r.miss, bowlByePct: null, lastPct: r.last,
+      w: r.w, l: r.l, t: r.t || 0, pf: r.pf, chip: "" }));
+  const safe = rows.filter(r => (r.clinch && r.clinch.clinchedPlayoff) || res.escaped.some(x => String(x) === String(r.rid)))
+    .map(r => { const c = chips.get(r.rid) || {}; return { rid: r.rid, name: teamNameText(r.uid), seed: r.todaySeed, chip: "Safe from last", provingSource: c.provingSource || null }; });
+  window.__TOILET = { seeds: data.map(d => ({ ...d })), bubbles, safeFromLast: safe, clinches: chipRows, clinchMethod: "exactClinch",
+    bowlTeams: bt, bowlByes: nb, bowlByesFrom: rules.bowlByesFrom, bottomLabel: botWord, bracketFrom, sims: PP.sims, settled };
+
+  const week = PP.week == null ? w0 : PP.week;
+  const eye = settled ? "Field settled" : `Week ${week} ${PP.inFlight ? "in progress" : "up next"}`;
+  const heroes = data.filter(d => isBot(d.seed)).map(d => `<div class="pp-hero" data-rid="${esc(String(d.rid))}" data-seed="${d.seed}">${avatarHTML(d.uid, "lg")}
+    <div class="pp-who"><div class="pp-eye">${d.seed} seed · ${esc(botWordLc)}</div>
+      <div class="pp-nm">${teamLabelHTML(d.uid)}${badge(d)}</div>
+      <div class="pp-sub"><span class="pp-nw">${rec(d)}</span></div></div>
+    <div class="pp-bars">${pb(botWord, d.bowlByePct, "by", "bye")}${pb("Last", d.lastPct, "", "last")}</div></div>`).join("");
+  let list = "";
+  data.forEach(d => {
+    if (nb && d.seed === botFrom) list += `<div class="pp-cut byl" data-line="bottom"><span>${esc(botWord.replace(" ", "-"))} line ·${esc(botSeeds)} skip${nb === 1 ? "s" : ""} round one</span></div>`;
+    list += row(d);
+  });
+  list += `<div class="pp-cut pol" data-line="bowl"><span>Toilet bowl line</span></div>`;
+  if (bubbles.length) list += `<div class="pp-hh">On the bubble</div>${bubbles.map(d => row(d, true)).join("")}`;
+  const help = settled ? "" : `<p class="pp-mgh"><span class="pp-mg">Magic <b>N</b></span>losses needed to lock into the toilet bowl —
+    lose any N more and you're in it, no matter what anyone else does.
+    <span class="pp-mg help">Can still escape</span>even losing out doesn't lock it into the bowl — it could still make the playoffs.
+    Locked into the bowl means no result gets it a playoff spot. Safe from last means it can no longer finish last; every other bowl team could finish last.</p>`;
+  const byeNote = !nb ? "" : settled ? "" : ` ${botWord} % is the share of runs seeded ${nb === 1 ? tbOrd(sdN) : nb === 2 ? `${tbOrd(botFrom)} or ${tbOrd(sdN)}` : `${tbOrd(botFrom)}–${tbOrd(sdN)}`} — the ${esc(botWordLc)}, who skip round one of the toilet bowl already a game from last: the worst place to finish.`;
+  const fromWords = rules.bowlByesFrom === "bracket" ? "read off Sleeper's losers bracket" : "Sleeper hasn't drawn the losers bracket yet, so the bowl is filled out to a power of two";
+  const note = `Last place is the loser of the toilet bowl's final, not the worst regular-season record. Seeds ${sd0}–${sdN}
+    are everyone who misses the playoffs, ordered by the league tiebreak (see the Tiebreakers tab). ${settled
+      ? "The regular season is over, so the field is settled and nothing here is modelled."
+      : `Bowl % is the Playoff Picture's miss rate and Last % how often that same ${PP.sims.toLocaleString()}-season run finishes a team last.${byeNote}`}
+    ${nb ? `${tbWord(nb)[0].toUpperCase() + tbWord(nb).slice(1)} bowl bye${nb === 1 ? "" : "s"} (${esc(fromWords)}).` : `No bowl byes (${esc(fromWords)}).`}
+    Chips are exact.${data.some(d => d.chip) || safe.length ? "" : " None clinched yet."}`;
+  host.innerHTML = `<section class="ppv"><div class="pp-eye">${esc(eye)}</div>
+    <p class="pp-lede">If the season ended today, the ${bt} teams that miss the ${P}-team playoffs enter the toilet bowl.
+      You advance by losing; the loser of the final finishes last.</p>
+    <div class="pp-meta"><span class="pp-pill">${settled ? "Field settled · odds not modelled" : "Seeds = today · odds = full season"}</span>
+      <span class="pp-pill">Losers advance</span>${settled ? "" : `<span class="pp-pill">${PP.sims.toLocaleString()} simulations</span>`}</div>
+    ${heroes ? `<div class="pp-heros">${heroes}</div>` : ""}
+    <div class="pp-lay">
+      <div class="pp-bcol"><h3 class="pp-h">The bracket</h3><span class="pp-tag">${drawn ? "As Sleeper drew it" : "If the season ended today"}</span>${bracket}</div>
+      <div class="pp-lcol"><h3 class="pp-h">In the bowl</h3>
+        <p class="pp-hs">${bt} teams · seeds ${sd0}–${sdN} · ${nb ? `${esc(botWord)}, ` : ""}Bowl and Last % bars</p>${help}
+        <div class="pp-lst">${list}</div></div>
+    </div>
+    <p class="pp-note">${note}</p>
+    <div class="tb-safe" data-safe-from-last><span class="tb-safe-h">Safe from last</span>${safe.length
+      ? safe.map(d => `<span class="tb-safe-i" data-rid="${esc(String(d.rid))}">${esc(d.name)}${ppBadge("blue", "Safe from last", "Safe")}</span>`).join("")
+      : `<span class="pp-hs">Nobody yet — every team could still finish last.</span>`}</div></section>`;
+  document.body.dataset.toiletReady = settled ? "settled" : "1";
+}
+
+function panelToilet() {
+  const p = el("div", "panel"); p.dataset.panel = "toilet";
+  p.appendChild(sechead("Toilet Bowl",
+    "Everyone who misses the playoffs, run through the toilet bowl off the Playoff Picture's own simulation — who lands in the bottom, who can still escape, and who is safe from last."));
+  const host = el("div"); host.id = "toiletHost";
+  host.appendChild(el("div", "empty", "<b>Working out the toilet bowl…</b>Building the bowl field from the current standings."));
+  p.appendChild(host);
+  return p;
 }
 
 function panelPicture() {
@@ -11568,6 +12404,7 @@ async function boot() {
     app.appendChild(panelStandings());
     app.appendChild(panelTiebreakers());
     app.appendChild(panelPicture());
+    app.appendChild(panelToilet());
     app.appendChild(panelDraft());
     app.appendChild(panelTrades());
     app.appendChild(await panelRecaps());
@@ -11635,6 +12472,8 @@ async function boot() {
       raceData, raceAsOf, seedField, pairSchedule,
       tieOrder, h2hFrom, standingsData, ensureStandings, renderStandings, renderTiebreakers, tieReason, tieGroupsOf,
       ensurePicture, renderPicture, pictureBoard, pictureEmpty, computePicture, exactClinch, leagueRules, pictureJob, pictureRun, pictureSig,
+      magicNumbers, bowlMagic, settledStandings, ppMagicHTML, bowlMagicHTML, MAGIC_BUDGET,
+      drawToiletPicture, settledToiletPicture, toiletChipMap, toiletEscapes, toiletResults, panelToilet,
       runPicture, runPictureWorker, runPictureMain, pictureWorkerSource, whatIfOf, swingBoard,
       currentGames, WHATIF_SIMS, ENUM_WEEKS,
       weekIsFinal, allWeeks, effectiveState,
