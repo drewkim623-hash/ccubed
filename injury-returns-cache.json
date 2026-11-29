@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-11-29T14:24:08.172Z",
+ "generated": "2026-11-29T15:36:40.712Z",
  "week": 12,
  "entries": {
   "2133": {
