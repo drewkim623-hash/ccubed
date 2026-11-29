@@ -2785,6 +2785,7 @@ group("Tiebreak: the data writers share the rule (tiebreak.js)");
 }
 try {
 group("Standings and Tiebreakers tabs");
+const stErr0 = errors.length;
 await page.evaluate(() => show("standings"));
 await page.waitForFunction(() => document.body.dataset.standingsReady, null, { timeout: 60000 });
 var stTab = await page.evaluate(() => {
@@ -2867,7 +2868,7 @@ else {
     && /Three or more tied, not all in the same division: straight to points for/i.test(tbTab.ruleText) && /starts the rule over/i.test(tbTab.ruleText)
     && tbTab.multiOk, tbTab.ruleText.slice(0, 300));
 }
-check("standings/tiebreakers: no uncaught page errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+check("standings/tiebreakers: no uncaught page errors", errors.length === stErr0, errors.slice(stErr0, stErr0 + 2).join(" | "));
 await page.evaluate(() => show("home"));
 } catch (e) {
   check(`group ran to completion: ${"Standings and Tiebreakers tabs"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
@@ -6254,7 +6255,7 @@ const INJ_NAMES = ["injuries: the tab reads the published injuries.json and show
     "return info — retWeeks without a date reads ~N wk (est.), never no estimate",
     "stand-in names the one healthy player entering the lineup, else lineup shuffle",
     "at 390px nothing overflows and no text is under 11px"].map(n => `points lost: ${n}`),
-  "odds fallback: without projections the old multiplier path is origin/main's, byte for byte"];
+  "odds fallback: without projections the old multiplier path is origin/main's, byte for byte (seeding excepted: league tiebreak)"];
 if (injDirect.timedOut || injReload.timedOut) {
   for (const n of INJ_NAMES) check(n, false, `skipped: ${injDirect.timedOut || injReload.timedOut}`);
 } else try {
@@ -7005,12 +7006,16 @@ check("points lost: at 390px nothing overflows and no text is under 11px",
       if (live) {
         const a = D.simulateSeason(model, 3000, live), b = M.simulateSeason(model, 3000, live);
         sims = 3000;
-        for (const k of ["title", "playoff", "divWin", "bye", "wins", "seed"]) if (strip(a[k]) !== strip(b[k])) bad.push(`simulateSeason ${k}`);
+        // Only "wins" is compared byte for byte. title/playoff/divWin/bye/seed
+        // differ from origin/main on purpose: seeding now ranks through the
+        // league tiebreak (tiebreak.js: head to head, division record) instead
+        // of origin/main's wins-then-points-for.
+        for (const k of ["wins"]) if (strip(a[k]) !== strip(b[k])) bad.push(`simulateSeason ${k}`);
       }
     }
     return { bad, sims, games: glB.games.length, lossAttached: !!pB.loss };
   }, mainFns);
-  check("odds fallback: without projections the old multiplier path is origin/main's, byte for byte",
+  check("odds fallback: without projections the old multiplier path is origin/main's, byte for byte (seeding excepted: league tiebreak)",
     !!mainHtml && moved.length === 0 && consts.length === 0 && !fb.err && fb.bad.length === 0 && !fb.lossAttached && fb.sims > 0,
     mainHtml ? `changed: ${[...moved, ...consts].join(", ")} · ${JSON.stringify(fb).slice(0, 300)}` : "git show origin/main:index.html failed");
 }

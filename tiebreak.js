@@ -4,8 +4,8 @@
  *   - Node ESM:    import "./tiebreak.js"; const { rankStandings } = globalThis.LeagueTiebreak;
  * so it has no import/export statements; it hangs everything off globalThis.
  *
- * This rule mirrors the one the DFFL site uses. Whether C Cubed plays exactly
- * the same rule is still to be confirmed with the league — if it differs,
+ * This rule mirrors the one the DFFL site uses. That C Cubed plays exactly
+ * the same rule is confirmed by the commissioner (Drew). If it ever changes,
  * THIS FILE is the single place to change it (the page, the season
  * simulation, the Standings/Tiebreakers tabs and the data writers all
  * rank through it, and RULE_TEXT is what the page prints).
