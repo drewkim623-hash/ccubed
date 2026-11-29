@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-11-28T11:07:44.746Z",
- "at": 1795864064746,
+ "generated": "2026-11-29T11:07:53.943Z",
+ "at": 1795950473944,
  "season": "2026",
  "nfl_week": 12,
  "season_type": "regular",
@@ -34,9 +34,7 @@
    "points_for": 1508.6,
    "points_against": 1386.8,
    "faab_spent": 1,
-   "starters_hurt": [
-    "Tetairoa McMillan (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "nikhil1123",
@@ -85,9 +83,7 @@
    "points_for": 1271.94,
    "points_against": 1331.5,
    "faab_spent": 63,
-   "starters_hurt": [
-    "Parker Washington (Out)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "yojarshh",
