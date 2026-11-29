@@ -11082,7 +11082,7 @@ function drawToiletPicture(host, PP, season = null, settled = false) {
     <div class="pp-bars">${pb(botWord, d.bowlByePct, "by", "bye")}${pb("Last", d.lastPct, "", "last")}</div></div>`).join("");
   let list = "";
   data.forEach(d => {
-    if (nb && d.seed === botFrom) list += `<div class="pp-cut byl" data-line="bottom"><span>${esc(botWord.replace(" ", "-"))} line ·${esc(botSeeds)} skip${nb === 1 ? "s" : ""} round one</span></div>`;
+    if (nb && d.seed === botFrom) list += `<div class="pp-cut byl" data-line="bottom"><span>${esc(botWord.replace(" ", "-"))} line · ${esc(botSeeds)} skip${nb === 1 ? "s" : ""} round one</span></div>`;
     list += row(d);
   });
   list += `<div class="pp-cut pol" data-line="bowl"><span>Toilet bowl line</span></div>`;
