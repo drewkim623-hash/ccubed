@@ -8593,7 +8593,7 @@ for (const hash of ["playoff-path", "toilet-path"]) {
     check(`#${hash}: one row per team in the tier grid`, st.rows === (st.rules ? st.rules.N : -1), JSON.stringify({ rows: st.rows, rules: st.rules }));
   if (hash === "toilet-path" && st.bottom && st.bottom.nb)
     check("#toilet-path: the bowl's words carry its bottom count from leagueRules (number word, no fixed seeds)",
-      st.text.includes(st.bottom.bot) && !/seeds 11–12|Seeds 11 and 12/.test(st.text), JSON.stringify({ bottom: st.bottom, text: st.text.slice(0, 200) }));
+      st.text.includes(st.bottom.bot) && [...st.text.matchAll(/[Ss]eeds (\d+)(?:–| and )(\d+)/g)].every(m => `seeds ${m[1]}–${m[2]}` === st.bottom.seeds), JSON.stringify({ bottom: st.bottom, text: st.text.slice(0, 200) }));
   await direct.close();
 }
 } catch (e) {
@@ -8739,7 +8739,7 @@ group("Path tabs: tier grid, hero, games, strengths and Root for… (synthetic)"
       D.renderPathGames(gp, PS, PP, "playoff", sw); D.renderPathGames(gb, PS, PP, "bowl", sw);
       const grid = h => ({ tiers: [...h.querySelectorAll(".pa-tier")].map(x => x.dataset.tier), eyes: [...h.querySelectorAll(".pa-tier > .pp-eye")].map(x => x.textContent),
         rows: [...h.querySelectorAll(".pa-row")].map(r => ({ rid: r.dataset.rid, tier: r.dataset.tier, cells: r.querySelectorAll(".pa-c").length,
-          slices: [...r.querySelectorAll(".pa-c")].map(c => c.querySelectorAll(".pa-sl").length), kinds: [...r.querySelectorAll(".pa-sl")].map(x => x.dataset.kind) })),
+          slices: [...r.querySelectorAll(".pa-c")].map(c => c.querySelectorAll(".pa-sl").length), kinds: [...r.querySelectorAll(".pa-c .pa-sl")].map(x => x.dataset.kind) })),
         text: h.textContent.replace(/\s+/g, " ") });
       const g = hosts.map(grid);
       // Tap the first team: hero + full card open; tap a record cell: its line is highlighted.
