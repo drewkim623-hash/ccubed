@@ -6859,6 +6859,219 @@ group("Tab bar scroll hint");
   await dctx.close();
 }
 
+group("UI pass: tap targets, the tab row fits, More lists every tab, the score ticker");
+{
+  const settle = pg => pg.waitForFunction(() => document.body.dataset.ready === "1" && document.querySelector("#tabs button"), null, { timeout: 90000 });
+  // Every tab the site actually has, straight from TABS — never a fixed count.
+  const tabIds = pg => pg.evaluate(() => TABS.map(t => t.id));
+
+  // ---- desktop: every tab fits the row, at whatever count TABS holds ----
+  for (const width of [1024, 1280]) {
+    const c = await browser.newContext({ viewport: { width, height: 900 } });
+    const pg = await c.newPage();
+    await pg.goto(BASE, { waitUntil: "domcontentloaded" });
+    await settle(pg);
+    await pg.waitForTimeout(600);
+    const ids = await tabIds(pg);
+    const row = await pg.evaluate(() => {
+      const bar = document.querySelector("#tabs"), btns = [...bar.querySelectorAll('button[role="tab"]')];
+      const all = document.querySelector("#tabAll").getBoundingClientRect(), br = bar.getBoundingClientRect();
+      return { n: btns.length, over: bar.scrollWidth > bar.clientWidth + 2, pad: bar.style.getPropertyValue("--tabpad"),
+        small: btns.filter(b => { const r = b.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map(b => b.dataset.tab),
+        allIn: all.left >= br.right - 1 && all.right <= innerWidth + 1, doc: document.documentElement.scrollWidth - innerWidth };
+    });
+    check(`tabs at ${width}: the row holds one button per TABS entry (${ids.length})`, row.n === ids.length, `${row.n} vs ${ids.length}`);
+    check(`tabs at ${width}: every tab fits the row without scrolling`, !row.over, JSON.stringify(row));
+    check(`tabs at ${width}: every tab is a 44px+ tap target`, row.small.length === 0, row.small.join(","));
+    check(`tabs at ${width}: the More button sits at the end of the row, on screen`, row.allIn && row.doc <= 0, JSON.stringify(row));
+    if (width === 1280) {
+      // Synthetic: two more tabs arrive (as other work adds them). The padding is
+      // recomputed from the real count, and the row still fits or sits at its floor.
+      const more = await pg.evaluate(async () => {
+        const bar = document.querySelector("#tabs"), before = parseFloat(bar.style.getPropertyValue("--tabpad"));
+        const ind = bar.querySelector(".tabind");
+        for (const l of ["Synthetic one", "Synthetic two"]) {
+          const b = document.createElement("button"); b.textContent = l; b.setAttribute("role", "tab"); b.dataset.synthetic = "1";
+          bar.insertBefore(b, ind);
+        }
+        window.dispatchEvent(new Event("resize"));
+        await new Promise(r => setTimeout(r, 200));
+        const after = parseFloat(bar.style.getPropertyValue("--tabpad"));
+        const out = { before, after, over: bar.scrollWidth > bar.clientWidth + 2 };
+        bar.querySelectorAll("[data-synthetic]").forEach(b => b.remove());
+        window.dispatchEvent(new Event("resize"));
+        await new Promise(r => setTimeout(r, 200));
+        out.restored = parseFloat(bar.style.getPropertyValue("--tabpad"));
+        return out;
+      });
+      check("tabs: adding tabs re-fits the row from the real count (padding shrinks, row fits or hits its floor)",
+        more.after <= more.before && (!more.over || more.after === 4) && more.restored === more.before, JSON.stringify(more));
+      // The lit pill sits under the open tab, and travels when the tab changes.
+      await pg.click('#tabs button[data-tab="odds"]');
+      await pg.waitForTimeout(700);
+      const ind = await pg.evaluate(() => {
+        const b = document.querySelector('#tabs button[aria-selected="true"]'), i = document.querySelector("#tabs .tabind");
+        const r = b.getBoundingClientRect(), q = i.getBoundingClientRect();
+        return { tab: b.dataset.tab, dl: Math.abs(r.left - q.left), dw: Math.abs(r.width - q.width), h: q.height, off: i.classList.contains("off") };
+      });
+      check("tabs: the lit pill sits under the open tab, 36px tall inside the 44px target",
+        ind.tab === "odds" && !ind.off && ind.dl <= 2 && ind.dw <= 2 && Math.abs(ind.h - 36) <= 1, JSON.stringify(ind));
+      check("no phone bottom bar", await pg.evaluate(() => !document.querySelector("#btab,.btab")));
+    }
+    await c.close();
+  }
+
+  // ---- phone: tap targets, hit areas and no sideways scroll at 390 ----
+  const mc = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mp = await mc.newPage();
+  await mp.goto(BASE, { waitUntil: "domcontentloaded" });
+  await settle(mp);
+  await mp.waitForFunction(() => document.body.dataset.homeWeek, null, { timeout: 60000 }).catch(() => {});
+  await mp.waitForTimeout(800);
+  const tap = await mp.evaluate(() => {
+    const sz = n => { const r = n.getBoundingClientRect(); return { w: r.width, h: r.height }; };
+    const all = sz(document.querySelector("#tabAll"));
+    const tabs = [...document.querySelectorAll('#tabs button[role="tab"]')].map(b => ({ id: b.dataset.tab, ...sz(b) })).filter(t => t.w < 44 || t.h < 44);
+    document.querySelector(".tabarr-r").hidden = false;
+    const arr = sz(document.querySelector(".tabarr-r"));
+    // A synthetic tap-to-explain label: tiny on screen, a 44px hit area around it.
+    const host = document.createElement("p"); host.style.cssText = "position:fixed;left:150px;top:400px;margin:0;font-size:11px;z-index:999";
+    host.innerHTML = `<button type="button" class="jx" data-jx="syn">ab</button>`;
+    document.body.appendChild(host);
+    const jx = host.firstChild, jr = jx.getBoundingClientRect(), pe = getComputedStyle(jx, "::after");
+    // A point outside the visible label but inside its hit area still lands on it.
+    const hitX = jr.right - 40, hitY = jr.top + jr.height / 2 - 18;
+    const hit = document.elementFromPoint(hitX, hitY) === jx;
+    const out = { all, tabs, arr, jx: { vis: { w: jr.width, h: jr.height }, after: { w: parseFloat(pe.width), h: parseFloat(pe.height) }, hit },
+      doc: document.documentElement.scrollWidth - innerWidth };
+    host.remove();
+    return out;
+  });
+  check("tap targets at 390: every tab, the More button and the arrows are 44px+",
+    tap.tabs.length === 0 && tap.all.w >= 44 && tap.all.h >= 44 && tap.arr.w >= 44 && tap.arr.h >= 44, JSON.stringify(tap));
+  check("tap targets at 390: a small explainer label gets an invisible 44px hit area, its visible size unchanged",
+    tap.jx.after.w >= 44 && tap.jx.after.h >= 44 && tap.jx.vis.h < 44 && tap.jx.hit, JSON.stringify(tap.jx));
+  check("no horizontal overflow at 390 on Home", tap.doc <= 0, `${tap.doc}px`);
+
+  // ---- the score ticker ----
+  const tk = await mp.evaluate(() => {
+    const box = document.querySelector("#scoreTicker"), w = allWeeks()[0];
+    if (!box || !w) return { box: !!box, w: !!w };
+    const run = box.querySelector(".tkrun"), pts = run ? [...run.querySelectorAll(".tkpt")].map(n => n.textContent) : [];
+    const want = w.games.flatMap(g => [g.a.pts, g.b.pts]).map(f2);
+    return { box: true, w: true, shown: !box.hidden && box.offsetHeight > 0, live: !!w.live, cls: box.classList.contains("live"),
+      games: run ? run.querySelectorAll(".tkgame").length : 0, n: w.games.length, ptsOk: JSON.stringify(pts) === JSON.stringify(want),
+      week: (box.querySelector(".tklab small") || {}).textContent || "", wk: w.week,
+      dup: box.querySelectorAll('.tkrun[aria-hidden="true"]').length, first: box === document.querySelector('[data-panel="home"]').firstElementChild,
+      tabbable: box.querySelector(".tklab").tagName, doc: document.documentElement.scrollWidth - innerWidth };
+  });
+  check("ticker: present at the top of Home with every game of the latest week",
+    tk.shown && tk.first && tk.games === tk.n && tk.n > 0, JSON.stringify(tk));
+  check("ticker: scores match the week, labelled with its week, live/final matches", tk.ptsOk && tk.week === `Week ${tk.wk}` && tk.live === tk.cls, JSON.stringify(tk));
+  check("ticker: the loop copy is hidden from screen readers; the label is a real button", tk.dup === 1 && tk.tabbable === "BUTTON", JSON.stringify(tk));
+  check("ticker: never widens the page at 390", tk.doc <= 0, `${tk.doc}px`);
+  // A live update with the same games changes numbers in place: the crawl is not rebuilt.
+  const inPlace = await mp.evaluate(() => {
+    const box = document.querySelector("#scoreTicker"), track = box.querySelector(".tktrack"), w = allWeeks()[0], g = w.games[0];
+    const was = g.a.pts; g.a.pts = was + 1.5;
+    paintTicker();
+    const n = box.querySelector(`.tkpt[data-uid="${CSS.escape(String(g.a.uid))}"]`);
+    const out = { same: box.querySelector(".tktrack") === track, txt: n.textContent, want: f2(was + 1.5), flash: n.classList.contains("tkflash") };
+    g.a.pts = was; paintTicker();
+    return out;
+  });
+  check("ticker: an update changes the number in place and flashes it, the crawl keeps running",
+    inPlace.same && inPlace.txt === inPlace.want && inPlace.flash, JSON.stringify(inPlace));
+  await mp.click("#scoreTicker .tklab");
+  await mp.waitForTimeout(300);
+  check("ticker: a tap opens the Scoreboard", await mp.evaluate(() => document.querySelector('#tabs button[aria-selected="true"]').dataset.tab === "scores"));
+
+  // ---- count-ups never change the real text ----
+  await mp.evaluate(() => document.querySelector('#tabs button[data-tab="home"]').click());
+  await mp.waitForTimeout(1600);
+  const cu = await mp.evaluate(() => {
+    const big = document.querySelector(".whero .big");
+    return { has: !!big, counting: document.querySelectorAll(".counting").length, txt: big ? big.textContent.trim() : "" };
+  });
+  check("count-ups: finished figures rest as the real text", !cu.has || (cu.counting === 0 && /^\d+(\.\d+)?$/.test(cu.txt)), JSON.stringify(cu));
+
+  // ---- More: a grouped, searchable sheet listing every tab ----
+  const ids = await tabIds(mp);
+  await mp.click("#tabAll");
+  await mp.waitForTimeout(500);
+  const sh = await mp.evaluate(() => {
+    const s = document.querySelector("#secSheet"), r = s.getBoundingClientRect();
+    const btns = [...document.querySelectorAll("#secGrid button")];
+    const grps = [...document.querySelectorAll("#secGrid .secgrp")];
+    return { open: !s.hidden && s.classList.contains("on"), exp: document.querySelector("#tabAll").getAttribute("aria-expanded"),
+      go: btns.map(b => b.dataset.go), small: btns.filter(b => b.getBoundingClientRect().height < 44).length,
+      grps: grps.map(g => g.textContent), emptyGrp: grps.filter(g => !document.querySelector(`#secGrid button[data-grp="${CSS.escape(g.dataset.grp)}"]`)).length,
+      top: r.top, bottom: r.bottom, H: innerHeight, left: r.left, right: r.right, W: innerWidth,
+      doc: document.documentElement.scrollWidth - innerWidth, locked: document.body.classList.contains("sec-open") };
+  });
+  check("More: opens as a sheet, aria-expanded on its button", sh.open && sh.exp === "true" && sh.locked, JSON.stringify(sh));
+  check(`More: lists every tab exactly once (${ids.length})`,
+    sh.go.length === ids.length && ids.every(id => sh.go.filter(g => g === id).length === 1), `${sh.go.join(",")} vs ${ids.join(",")}`);
+  check("More: pages are grouped, and no group heading is empty", sh.grps.length >= 1 && sh.emptyGrp === 0, sh.grps.join(","));
+  check("More: every page in it is a 44px+ tap target", sh.small === 0, `${sh.small}`);
+  check("More at 390: a bottom sheet inside the window, no sideways scroll",
+    sh.top >= 0 && Math.abs(sh.bottom - sh.H) <= 1 && sh.left >= -1 && sh.right <= sh.W + 1 && sh.doc <= 0, JSON.stringify(sh));
+  // Search: one match, a no-match message, and Enter opens the first match.
+  const target = ids.find(id => id !== "home") || ids[0];
+  const lab = await mp.evaluate(id => TABS.find(t => t.id === id).label, target);
+  await mp.fill("#secQ", lab.toLowerCase());
+  const srch = await mp.evaluate(id => {
+    const vis = [...document.querySelectorAll("#secGrid button")].filter(b => !b.hidden).map(b => b.dataset.go);
+    const grps = [...document.querySelectorAll("#secGrid .secgrp")].filter(g => !g.hidden).length;
+    return { vis, has: vis.includes(id), grps, clear: !document.querySelector("#secClear").hidden };
+  }, target);
+  check("More: search narrows the list to matching pages and hides empty groups",
+    srch.has && srch.vis.length < ids.length && srch.grps >= 1 && srch.clear, JSON.stringify(srch));
+  await mp.fill("#secQ", "zzqx-no-such-page");
+  check("More: a search with no match says so", await mp.evaluate(() =>
+    !document.querySelector("#secNone").hidden && ![...document.querySelectorAll("#secGrid button")].some(b => !b.hidden)));
+  await mp.fill("#secQ", lab.toLowerCase());
+  await mp.press("#secQ", "Enter");
+  await mp.waitForTimeout(500);
+  const went = await mp.evaluate(() => ({ sel: document.querySelector('#tabs button[aria-selected="true"]').dataset.tab,
+    hidden: document.querySelector("#secSheet").hidden, exp: document.querySelector("#tabAll").getAttribute("aria-expanded"),
+    locked: document.body.classList.contains("sec-open") }));
+  check("More: Enter opens the first match and closes the sheet", went.sel === target && went.hidden && went.exp === "false" && !went.locked, JSON.stringify(went));
+  // Escape closes and hands focus back to the More button.
+  await mp.click("#tabAll");
+  await mp.waitForTimeout(450);
+  await mp.keyboard.press("Escape");
+  await mp.waitForTimeout(450);
+  check("More: Escape closes it and focus returns to the More button", await mp.evaluate(() =>
+    document.querySelector("#secSheet").hidden && document.activeElement === document.querySelector("#tabAll")));
+  await mc.close();
+
+  // ---- More fits a short laptop window and scrolls inside, header pinned ----
+  const lc = await browser.newContext({ viewport: { width: 1280, height: 620 } });
+  const lp = await lc.newPage();
+  await lp.goto(BASE, { waitUntil: "domcontentloaded" });
+  await settle(lp);
+  await lp.click("#tabAll");
+  await lp.waitForTimeout(500);
+  const fitS = await lp.evaluate(async () => {
+    const s = document.querySelector("#secSheet"), r = s.getBoundingClientRect(), all = document.querySelector("#tabAll").getBoundingClientRect();
+    const out = { top: r.top, bottom: r.bottom, H: innerHeight, below: r.top >= all.bottom, right: r.right, W: innerWidth,
+      scrolls: s.scrollHeight > s.clientHeight + 1, focus: document.activeElement === document.querySelector("#secQ"),
+      n: document.querySelectorAll("#secGrid button").length, tabs: TABS.length };
+    if (out.scrolls) {
+      s.scrollTop = s.scrollHeight;
+      await new Promise(r => setTimeout(r, 50));
+      const q = document.querySelector(".secsearch").getBoundingClientRect(), h = document.querySelector(".sechd").getBoundingClientRect();
+      out.pinned = h.top >= r.top - 1 && q.top >= h.bottom - 1 && q.bottom <= r.bottom;
+    } else out.pinned = true;
+    return out;
+  });
+  check("More at 1280x620: drops below its button and fits the window", fitS.below && fitS.bottom <= fitS.H && fitS.top >= 0 && fitS.right <= fitS.W, JSON.stringify(fitS));
+  check("More at 1280x620: scrolls inside with the title and search pinned", fitS.pinned && fitS.n === fitS.tabs, JSON.stringify(fitS));
+  check("More on desktop: the search box takes focus", fitS.focus, JSON.stringify(fitS));
+  await lc.close();
+}
+
 group("Injury odds: lineup drop per out week (full value only without lineup slots)");
 {
   // injury-returns.mjs, in Node.
