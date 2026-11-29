@@ -1,0 +1,12 @@
+{
+  "name": "ccubed-ask-the-league",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run --outdir /tmp/ccubed-chat-dryrun",
+    "history": "node scripts/build-matchup-history.mjs",
+    "test": "node test-limits.mjs",
+    "test:worker": "node test-worker.mjs"
+  }
+}

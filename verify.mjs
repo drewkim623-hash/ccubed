@@ -83,7 +83,7 @@ check("__CCUBED internals exposed", await page.evaluate(() => !!window.__CCUBED)
 }
 try {
 group("Tabs");
-var EXPECT = ["home", "scores", "managers", "records", "matchups", "power", "odds", "injuries", "standings", "tiebreakers", "picture", "draft", "trades", "recaps"];
+var EXPECT = ["home", "scores", "managers", "records", "matchups", "power", "odds", "injuries", "standings", "tiebreakers", "picture", "draft", "trades", "recaps", "ask"];
 check("every tab present and in order", JSON.stringify(meta.tabs) === JSON.stringify(EXPECT), meta.tabs.join(","));
 for (const id of EXPECT) {
   await page.click(`#tabs button[data-tab="${id}"]`);
@@ -93,7 +93,7 @@ for (const id of EXPECT) {
   }, id);
   check(`${id}: panel renders and is selectable`, shown.exists && shown.visible && shown.selected && shown.kids > 0, JSON.stringify(shown));
 }
-check("hash routing follows the tab", (await page.evaluate(() => location.hash)) === "#recaps");
+check("hash routing follows the tab", (await page.evaluate(() => location.hash)) === "#" + EXPECT[EXPECT.length - 1]);
 
 // The Trade Machine is gone: no tab, no panel, and its old links land on Trades.
 check("no Trade Machine tab or panel", await page.evaluate(() =>
@@ -2779,6 +2779,13 @@ group("Tiebreak: the data writers share the rule (tiebreak.js)");
   }
   check("build-week.mjs passes the season's games to foldWeekIntoStandings", /h2hGames:\s*regGamesThrough\(target - 1\)/.test(src("build-week.mjs")));
   check("index.html loads tiebreak.js before the page script", /<script src="tiebreak\.js"><\/script>\s*<script>/.test(src("index.html")));
+  {
+    const t = src("chat-worker/src/tools.js");
+    check("chat-worker/src/tools.js imports the shared tiebreak.js and ranks with rankStandings",
+      /import\s+"\.\.\/\.\.\/tiebreak\.js"/.test(t) && /globalThis\.LeagueTiebreak/.test(t) && /rankStandings\(/.test(t)
+      && !/standings[^\n]*\.sort\(\(a, b\) => b\.wins - a\.wins \|\| b\.points_for - a\.points_for\)/.test(t));
+    check("chat-worker's ../../tiebreak.js resolves to the repo's tiebreak.js", fs.existsSync(join(ROOT, "chat-worker/src", "../../tiebreak.js")));
+  }
 }
 } catch (e) {
   check(`group ran to completion: ${"Tiebreak: the data writers share the rule (tiebreak.js)"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
@@ -7716,6 +7723,329 @@ group("Trade-aware odds (data/roster-weeks.json)");
 }
 } catch (e) {
   check(`group ran to completion: ${"Trade-aware odds (data/roster-weeks.json)"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+/* --------------------------------------------- ask the league (chat) */
+// No Worker is deployed, so the committed CHAT_WORKER_URL is empty and the
+// panel must say it isn't switched on yet without touching the network. The
+// rest of the group points the test hook at a mocked origin (page.route): no
+// real Worker, no Anthropic. Fixtures are synthetic ("Team A"), not league names.
+try {
+group("Ask the League");
+{
+  const fs = await import("node:fs");
+  const wsrc = f => fs.readFileSync(join(ROOT, "chat-worker", f), "utf8");
+  const WORKER_FILES = ["src/index.js", "src/limits.js", "src/prompt.js", "src/tools.js", "scripts/build-matchup-history.mjs",
+    "test-worker.mjs", "test-limits.mjs", "test-json-hook.mjs", "package.json", "wrangler.toml", "README.md", "data/matchup-history.json"];
+  const missing = WORKER_FILES.filter(f => !fs.existsSync(join(ROOT, "chat-worker", f)));
+  check("chat-worker: every Worker file is present", missing.length === 0, missing.join(","));
+  const toml = wsrc("wrangler.toml");
+  const tvars = Object.fromEntries([...toml.matchAll(/^([A-Z0-9_]+)\s*=\s*"([^"]*)"/gm)].map(m => [m[1], m[2]]));
+  const siteLid = (fs.readFileSync(join(ROOT, "index.html"), "utf8").match(/const CURRENT_LEAGUE_ID = "(\d+)"/) || [])[1];
+  check("chat-worker: wrangler.toml CURRENT_LEAGUE_ID is the site's C Cubed league", !!siteLid && tvars.CURRENT_LEAGUE_ID === siteLid, `${tvars.CURRENT_LEAGUE_ID} vs ${siteLid}`);
+  check("chat-worker: the history script defaults to the same league", wsrc("scripts/build-matchup-history.mjs").includes(siteLid || "?"));
+  check("chat-worker: its own Worker name, C Cubed origin and data base", /^name\s*=\s*"ccubed-ask-the-league"/m.test(toml)
+    && tvars.ALLOWED_ORIGIN === "https://drewkim623-hash.github.io" && tvars.DATA_BASE_URL === "https://drewkim623-hash.github.io/ccubed", JSON.stringify({ o: tvars.ALLOWED_ORIGIN, d: tvars.DATA_BASE_URL }));
+  check("chat-worker: KV and rate-limit ids are placeholders until set up", /id\s*=\s*"REPLACE_WITH_KV_NAMESPACE_ID"/.test(toml) && /namespace_id\s*=\s*"REPLACE_WITH_[A-Z_]+"/.test(toml));
+  const keyHits = WORKER_FILES.filter(f => fs.existsSync(join(ROOT, "chat-worker", f)))
+    .filter(f => /sk-ant-[A-Za-z0-9_-]{8,}|ANTHROPIC_API_KEY\s*=\s*["'][^"']+["']/.test(wsrc(f)));
+  check("chat-worker: no API key or secret in any file", keyHits.length === 0 && !/sk-ant-/.test(fs.readFileSync(join(ROOT, "index.html"), "utf8")), keyHits.join(","));
+  check("chat-worker: README says deploying needs Drew's separate OK and names the secret", /DEPLOYING REQUIRES DREW'S SEPARATE OK/.test(wsrc("README.md")) && /wrangler secret put ANTHROPIC_API_KEY/.test(wsrc("README.md")));
+  const named = WORKER_FILES.filter(f => fs.existsSync(join(ROOT, "chat-worker", f))).filter(f => /\bDFFL\b|dffl/i.test(wsrc(f)));
+  check("chat-worker: no other league's names or config", named.length === 0, named.join(","));
+  check("chat-worker: no keeper tool or keeper wording (redraft league)", !/keeper/i.test(wsrc("src/tools.js") + wsrc("src/prompt.js")));
+  let hist = null;
+  try { hist = JSON.parse(wsrc("data/matchup-history.json")); } catch {}
+  check("chat-worker: data/matchup-history.json is valid JSON with a seasons map", !!hist && typeof hist.seasons === "object" && hist.seasons !== null);
+
+  const MOCK_URL = "https://chat-mock.test";
+  const ap = await ctx.newPage();
+  const apErrs = [];
+  ap.on("pageerror", e => apErrs.push(String(e)));
+  const workerHits = [];
+  ap.on("request", r => { if (/chat-mock\.test|workers\.dev|api\.anthropic\.com/.test(r.url())) workerHits.push(r.method() + " " + r.url()); });
+  await ap.goto(BASE, { waitUntil: "domcontentloaded" });
+  await ap.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 90000 });
+  const chatState = p => p.evaluate(() => document.querySelector("#askLeague").dataset.chatState);
+  const waitState = (p, s) => p.waitForFunction(s => document.querySelector("#askLeague").dataset.chatState === s, s, { timeout: 5000 }).then(() => true, () => false);
+  const bodyText = p => p.evaluate(() => document.querySelector("#askBody").textContent);
+
+  check("Ask the League: committed CHAT_WORKER_URL is empty until the Worker is deployed", await ap.evaluate(() => window.__ASK_CHAT.getWorkerUrl()) === "");
+  check("Ask the League: starts closed with the header control visible at 1280",
+    (await chatState(ap)) === "closed" && await ap.locator(".ask-hdr").isVisible() && await ap.locator("#askLeaguePanel").isHidden());
+  await ap.click(".ask-hdr");
+  check("Ask the League: opening with no endpoint shows 'isn't switched on yet'",
+    (await chatState(ap)) === "not-set-up" && /Ask the League isn’t switched on yet/.test(await bodyText(ap)), await chatState(ap));
+  check("Ask the League: entry control reports aria-expanded", await ap.getAttribute(".ask-hdr", "aria-expanded") === "true");
+  const dialog = await ap.evaluate(() => {
+    const d = document.querySelector("#askLeaguePanel"), t = document.getElementById(d.getAttribute("aria-labelledby") || "");
+    return { role: d.getAttribute("role"), modal: d.getAttribute("aria-modal"), name: (t?.textContent || d.getAttribute("aria-label") || "").trim() };
+  });
+  check("Ask the League: the sheet is a modal dialog with an accessible name",
+    dialog.role === "dialog" && dialog.modal === "true" && /ask the league/i.test(dialog.name), JSON.stringify(dialog));
+  const nsu = await ap.evaluate(() => {
+    const vis = n => !!n && n.getClientRects().length > 0;
+    const usable = n => vis(n) && !n.disabled;
+    return { chips: [...document.querySelectorAll("#askChips button")].filter(vis).length, input: usable(document.querySelector("#askInput")),
+      send: usable(document.querySelector("#askSend")), inputDisabled: document.querySelector("#askInput").disabled, form: vis(document.querySelector("#askForm")) };
+  });
+  check("Ask the League: not switched on hides the chips, text field and Ask button",
+    nsu.chips === 0 && !nsu.input && !nsu.send && !nsu.form && nsu.inputDisabled, JSON.stringify(nsu));
+  await ap.evaluate(() => window.__ASK_CHAT.ask("Who leads the playoff odds?"));
+  await ap.waitForTimeout(150);
+  check("Ask the League: asking while not switched on stays put and makes no request",
+    (await chatState(ap)) === "not-set-up" && workerHits.length === 0, workerHits.join(" | "));
+  await ap.keyboard.press("Escape");
+  check("Ask the League: Escape closes the panel", (await chatState(ap)) === "closed" && await ap.locator("#askLeaguePanel").isHidden());
+  check("Ask the League: Escape returns focus to the header entry button at 1280",
+    await ap.evaluate(() => document.activeElement?.classList.contains("ask-hdr")));
+
+  // Scroll lock: the page behind the sheet stays put and comes back to the same place.
+  await ap.evaluate(() => window.scrollTo({ top: 600, behavior: "instant" }));
+  const y0 = await ap.evaluate(() => Math.round(window.scrollY));
+  await ap.evaluate(() => window.__ASK_CHAT.open());
+  const locked = await ap.evaluate(() => {
+    const b = document.body, cs = getComputedStyle(b);
+    window.scrollBy({ top: 400, behavior: "instant" });
+    return { position: cs.position, overflow: cs.overflow, scrollY: Math.round(window.scrollY), top: b.style.top };
+  });
+  check("Ask the League: body scroll is locked while the sheet is open",
+    locked.position === "fixed" && locked.overflow === "hidden" && locked.scrollY === 0 && locked.top === `-${y0}px`, JSON.stringify({ y0, ...locked }));
+  await ap.click("#askClose");
+  const unlocked = await ap.evaluate(() => ({ position: document.body.style.position, overflow: document.body.style.overflow, scrollY: Math.round(window.scrollY),
+    focus: document.activeElement?.classList.contains("ask-hdr") }));
+  check("Ask the League: closing restores the body styles and scroll position",
+    unlocked.position === "" && unlocked.overflow === "" && Math.abs(unlocked.scrollY - y0) <= 1, JSON.stringify({ y0, ...unlocked }));
+  check("Ask the League: the X returns focus to the visible entry button", unlocked.focus);
+  await ap.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+
+  // An endpoint that can't be reached: an error card with a retry, nothing thrown.
+  await ap.route("https://chat-down.test/**", route => route.abort());
+  await ap.evaluate(() => window.__ASK_CHAT.setWorkerUrl("https://chat-down.test"));
+  await ap.click(".ask-hdr");
+  await ap.click("#askChips button >> nth=0");
+  check("Ask the League: an unreachable endpoint shows 'Couldn't reach the league books', no page error",
+    await waitState(ap, "error") && /Couldn’t reach the league books\. Try again\./.test(await bodyText(ap)) && apErrs.length === 0, apErrs.join(" | "));
+  await ap.click("#askClose");
+
+  // Mock Worker. Each POST takes the next handler off the queue.
+  const queue = [];
+  const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type, x-league-session", "access-control-allow-methods": "POST, OPTIONS" };
+  const reply = (status, obj) => route => route.fulfill({ status, headers: { ...CORS, "content-type": "application/json" }, body: JSON.stringify(obj) });
+  await ap.route(MOCK_URL + "/**", async route => {
+    if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: CORS });
+    const h = queue.shift() || reply(500, { ok: false, code: "ERROR", error: "unexpected" });
+    await h(route);
+  });
+  await ap.evaluate(u => window.__ASK_CHAT.setWorkerUrl(u), MOCK_URL);
+  await ap.click(".ask-hdr");
+  check("Ask the League: with an endpoint the panel opens with chips",
+    (await chatState(ap)) === "open" && await ap.locator("#askChips button").count() >= 4, await chatState(ap));
+  const chipText = await ap.evaluate(() => [...document.querySelectorAll("#askChips button")].map(b => b.textContent));
+  // The league's own display names and team names, so no chip can name a manager.
+  const names = await ap.evaluate(async lid => {
+    try { const u = await (await fetch(`https://api.sleeper.app/v1/league/${lid}/users`)).json();
+      return u.flatMap(x => [x.display_name, x.metadata?.team_name]).filter(s => s && s.length >= 3).map(s => s.toLowerCase()); } catch { return []; }
+  }, siteLid);
+  check("Ask the League: no suggested chip names a manager",
+    chipText.length >= 4 && chipText.length <= 6 && !chipText.some(t => /\bI'?m\b|my roster/i.test(t) || names.some(n => t.toLowerCase().includes(n))), chipText.join(" | "));
+  check("Ask the League: before the first question the chips wrap (not compact)",
+    await ap.evaluate(() => document.querySelector("#askLeague").dataset.chatChips !== "compact"));
+
+  // Loading, then an answer card. The answer carries markup that must be escaped.
+  let release;
+  const held = new Promise(r => { release = r; });
+  queue.push(async route => { await held; await reply(200, {
+    ok: true,
+    answer: "**Team A leads the playoff odds** at 100% with a title line of -105.\nTeam A is 8-1 through week 9. <img src=x onerror=\"window.__chatPwned=1\">",
+    sources: ["odds-snapshot", "week 10"], asOf: "2026-11-10T15:13:00Z",
+  })(route); });
+  await ap.click("#askChips button >> nth=1");
+  const sawLoading = await waitState(ap, "loading");
+  check("Ask the League: loading state shows 'Checking the league books…'",
+    sawLoading && /Checking the league books…/.test(await bodyText(ap)) && await ap.locator("#askBody .ask-pulse").count() === 1);
+  release();
+  const sawAnswer = await waitState(ap, "answer");
+  const lastCard = () => ap.evaluate(() => {
+    const all = document.querySelectorAll("#askBody .ask-card"), c = all[all.length - 1];
+    const src = c?.querySelector(".ask-src"), scs = src && getComputedStyle(src);
+    return { cards: all.length, res: c?.querySelector(".ask-res")?.textContent, text: c?.textContent || "", src: src?.textContent || "",
+      srcPx: scs ? parseFloat(scs.fontSize) : 0, srcColor: scs?.color || "",
+      imgs: c ? c.querySelectorAll("img").length : -1, pwned: !!window.__chatPwned,
+      nums: [...(c?.querySelectorAll(".num") || [])].map(n => ({ t: n.textContent, font: getComputedStyle(n).fontFamily, ws: getComputedStyle(n).whiteSpace, wt: getComputedStyle(n).fontWeight })) };
+  });
+  const card = await lastCard();
+  check("Ask the League: answer card shows the bold result line", sawAnswer && card.res === "Team A leads the playoff odds at 100% with a title line of -105.", JSON.stringify(card));
+  check("Ask the League: model text is escaped, never parsed as HTML", card.imgs === 0 && !card.pwned && /<img src=x/.test(card.text), JSON.stringify(card));
+  check("Ask the League: source line is plain words with week and an ET as-of time",
+    card.src === "Playoff odds · week 10 · as of Nov 10, 10:13 AM ET", card.src);
+  check("Ask the League: source line never shows file names or slugs",
+    !/\.json|odds-snapshot|wrangler|\b[a-z]+-[a-z]+\b/i.test(card.src), card.src);
+  check("Ask the League: source line is at least 11px in --ink-2", card.srcPx >= 11 && card.srcColor === "rgb(212, 203, 224)", `${card.srcPx}px ${card.srcColor}`);
+  const numText = card.nums.map(n => n.t);
+  check("Ask the League: records, odds and percents are marked as numbers",
+    numText.includes("8-1") && numText.includes("-105") && numText.includes("100%"), numText.join(","));
+  check("Ask the League: answer numbers use the display face bold, not monospace, and never wrap",
+    card.nums.length && card.nums.every(n => /Space Grotesk/.test(n.font) && !/mono|Menlo|Consolas|Courier/i.test(n.font) && n.ws === "nowrap" && Number(n.wt) >= 700), JSON.stringify(card.nums[0]));
+  const compact = await ap.evaluate(() => {
+    const ch = document.querySelector("#askChips"), f = document.querySelector("#askForm"), cs = getComputedStyle(ch);
+    const a = ch.getBoundingClientRect(), b = f.getBoundingClientRect();
+    return { mode: document.querySelector("#askLeague").dataset.chatChips, wrap: cs.flexWrap, ox: cs.overflowX, next: ch.nextElementSibling === f,
+      gap: Math.round(b.top - a.bottom), rows: new Set([...ch.querySelectorAll("button")].map(x => Math.round(x.getBoundingClientRect().top))).size };
+  });
+  check("Ask the League: after an answer the chips fold into one sideways row",
+    compact.mode === "compact" && compact.wrap === "nowrap" && compact.ox === "auto" && compact.rows === 1, JSON.stringify(compact));
+  check("Ask the League: the compact chip row sits directly above the composer", compact.next && compact.gap >= -1 && compact.gap <= 2, JSON.stringify(compact));
+
+  // I don't know.
+  queue.push(reply(200, { ok: true, answer: "I don't know — that isn't in the league data.", sources: [], asOf: "2026-11-10T15:13:00Z" }));
+  await ap.fill("#askInput", "Who won the 1998 Super Bowl?");
+  await ap.press("#askInput", "Enter");
+  check("Ask the League: an 'I don't know' answer shows the unknown state",
+    await waitState(ap, "unknown") && /I don’t know — that isn’t in the league data\./.test(await bodyText(ap)));
+
+  // Error, then retry resends the last question.
+  queue.push(reply(500, { ok: false, code: "ERROR", error: "boom" }));
+  await ap.click("#askChips button >> nth=0");
+  const sawError = await waitState(ap, "error");
+  check("Ask the League: an error shows 'Couldn't reach the league books' and a retry control",
+    sawError && /Couldn’t reach the league books\. Try again\./.test(await bodyText(ap)) && await ap.locator("[data-ask-retry]").count() === 1);
+  let resent = null, sentSession = null;
+  queue.push(async route => { resent = JSON.parse(route.request().postData() || "{}").question;
+    await reply(200, { ok: true, answer: "Team A has 1,443.12 points.", sources: ["Sleeper rosters"], asOf: "2026-11-10T16:00:00Z", session: "0123456789abcdef0123456789abcdef" })(route); });
+  await ap.click("[data-ask-retry]");
+  check("Ask the League: retry resends the last question and shows the answer",
+    await waitState(ap, "answer") && resent === "Who has the most points this season?", String(resent));
+  const stack = await ap.evaluate(() => ({ turns: document.querySelectorAll("#askBody [data-ask-turn]").length,
+    firstStill: /leads the playoff odds/.test(document.querySelector("#askBody [data-ask-turn]")?.textContent || ""), src: [...document.querySelectorAll("#askBody .ask-src")].pop()?.textContent }));
+  check("Ask the League: answers stack; earlier questions stay in the panel", stack.turns === 4 && stack.firstStill, JSON.stringify(stack));
+  check("Ask the League: Sleeper sources get a plain label", /^Sleeper standings · as of Nov 10, 11:00 AM ET$/.test(stack.src || ""), stack.src);
+
+  // The session id comes back on the next question, in the league-neutral header.
+  queue.push(async route => { sentSession = route.request().headers()["x-league-session"] || null;
+    await reply(402, { ok: false, code: "MONTHLY_CAP", error: "Out of questions this month" })(route); });
+  await ap.click("#askChips button >> nth=2");
+  const sawCap = await waitState(ap, "monthly-cap");
+  check("Ask the League: the session id is sent back as X-League-Session", sentSession === "0123456789abcdef0123456789abcdef", String(sentSession));
+  const capInfo = await ap.evaluate(() => ({ chips: [...document.querySelectorAll("#askChips button")].map(b => b.disabled), input: document.querySelector("#askInput").disabled }));
+  check("Ask the League: MONTHLY_CAP shows 'Out of questions this month'",
+    sawCap && /Out of questions this month/.test(await bodyText(ap)) && /opens again on the 1st/.test(await bodyText(ap)));
+  check("Ask the League: MONTHLY_CAP disables the suggested chips", capInfo.chips.length >= 5 && capInfo.chips.every(Boolean) && capInfo.input, JSON.stringify(capInfo));
+  check("Ask the League: only the mock origins were ever contacted", workerHits.every(h => /chat-(mock|down)\.test/.test(h)), workerHits.join(" | "));
+  check("Ask the League: no raw Sleeper ids in the panel", !/\b\d{15,20}\b/.test(await bodyText(ap)));
+  await ap.click("#askClose");
+  check("Ask the League: close button closes; tabs still switch",
+    (await chatState(ap)) === "closed" && await ap.locator("#tabs button").count() === EXPECT.length &&
+    await ap.click('#tabs button[data-tab="odds"]').then(() => ap.evaluate(() => !!document.querySelector('[data-panel="odds"]')?.offsetParent)));
+
+  // The X: a labelled, thumb-sized close that hands focus back to the opener.
+  await ap.evaluate(u => window.__ASK_CHAT.setWorkerUrl(u), MOCK_URL);
+  await ap.click(".ask-hdr");
+  queue.push(reply(200, { ok: true, answer: "Team A leads the playoff odds at 100%.", sources: ["odds-snapshot"], asOf: "2026-11-10T15:13:00Z" }));
+  await ap.click("#askChips button >> nth=1");
+  await waitState(ap, "answer");
+  const xInfo = await ap.evaluate(() => { const x = document.querySelector("#askClose"), r = x.getBoundingClientRect();
+    return { label: x.getAttribute("aria-label"), w: Math.round(r.width), h: Math.round(r.height), text: x.textContent.trim() }; });
+  check("Ask the League: the X is labelled 'Close Ask the League' with a 44px hit area",
+    xInfo.label === "Close Ask the League" && xInfo.w >= 44 && xInfo.h >= 44 && xInfo.text === "×", JSON.stringify(xInfo));
+  await ap.click("#askClose");
+  const xClosed = await ap.evaluate(() => ({ state: document.querySelector("#askLeague").dataset.chatState, hidden: document.querySelector("#askLeaguePanel").hidden,
+    expanded: [...document.querySelectorAll("[data-ask-open]")].map(b => b.getAttribute("aria-expanded")), focus: document.activeElement?.classList.contains("ask-hdr") }));
+  check("Ask the League: the X closes, sets aria-expanded false and returns focus to the opener",
+    xClosed.state === "closed" && xClosed.hidden && xClosed.expanded.every(v => v === "false") && xClosed.focus, JSON.stringify(xClosed));
+
+  // The tab: the same chat, full page, with the launcher out of the way.
+  const turnsBefore = await ap.evaluate(() => document.querySelectorAll("#askBody [data-ask-turn]").length);
+  await ap.click('#tabs button[data-tab="ask"]');
+  const tabInfo = () => ap.evaluate(() => {
+    const p = document.querySelector('[data-panel="ask"]'), s = document.querySelector("#askLeaguePanel"), b = document.querySelector('#tabs button[data-tab="ask"]');
+    const vis = n => !!n && n.getClientRects().length > 0;
+    const sr = s.getBoundingClientRect(), pr = p?.getBoundingClientRect();
+    return { hash: location.hash, label: b?.textContent, role: b?.getAttribute("role"), selected: b?.getAttribute("aria-selected"),
+      last: [...document.querySelectorAll("#tabs button")].pop() === b,
+      others: [...document.querySelectorAll("#app > [data-panel]")].filter(x => x !== p && !x.hidden).length,
+      inPanel: !!p?.contains(s), shown: vis(s), position: getComputedStyle(s).position, sheetRole: s.getAttribute("role"), modal: s.getAttribute("aria-modal"),
+      fill: pr ? Math.round(sr.width) >= Math.round(pr.width) - 2 : false, h: Math.round(sr.height),
+      state: document.querySelector("#askLeague").dataset.chatState, chips: document.querySelectorAll("#askChips button").length,
+      x: vis(document.querySelector("#askClose")), hdr: vis(document.querySelector(".ask-hdr")),
+      turns: document.querySelectorAll("#askBody [data-ask-turn]").length };
+  });
+  const onTab = await tabInfo();
+  check("Ask the League tab: is the last tab, labelled 'Ask the League', role=tab, selected, with #ask in the hash",
+    onTab.last && onTab.label === "Ask the League" && onTab.role === "tab" && onTab.selected === "true" && onTab.hash === "#ask" && onTab.others === 0, JSON.stringify(onTab));
+  check("Ask the League tab: renders the chat full page inside the tab panel, not as a dialog",
+    onTab.inPanel && onTab.shown && onTab.position === "static" && onTab.sheetRole !== "dialog" && onTab.modal === null && onTab.fill && onTab.h >= 400 && !onTab.x, JSON.stringify(onTab));
+  check("Ask the League tab: same chat state (earlier turns and chips carry over)",
+    turnsBefore === 1 && onTab.turns === turnsBefore && onTab.chips >= 5 && onTab.state !== "closed", JSON.stringify({ turnsBefore, ...onTab }));
+  check("Ask the League tab: the header launcher is hidden", !onTab.hdr, JSON.stringify(onTab));
+  queue.push(reply(200, { ok: true, answer: "Team A has 1,443.12 points.", sources: ["Sleeper rosters"], asOf: "2026-11-10T16:00:00Z" }));
+  await ap.fill("#askInput", "Who has the most points this season?");
+  await ap.press("#askInput", "Enter");
+  check("Ask the League tab: asking on the tab goes through the same mocked Worker and answers",
+    await waitState(ap, "answer") && (await tabInfo()).turns === turnsBefore + 1 && workerHits.every(h => /chat-(mock|down)\.test/.test(h)), workerHits.join(" | "));
+  await ap.keyboard.press("Escape");
+  check("Ask the League tab: Escape does not tear the chat off the page", (await tabInfo()).shown && (await chatState(ap)) === "answer");
+  await ap.click('#tabs button[data-tab="home"]');
+  const leftTab = await ap.evaluate(() => ({ state: document.querySelector("#askLeague").dataset.chatState, hidden: document.querySelector("#askLeaguePanel").hidden,
+    out: !document.querySelector('[data-panel="ask"]').contains(document.querySelector("#askLeague")), role: document.querySelector("#askLeaguePanel").getAttribute("role"),
+    hdr: !!document.querySelector(".ask-hdr").getClientRects().length }));
+  check("Ask the League tab: leaving it puts the chat back as a closed dialog and brings the launcher back",
+    leftTab.state === "closed" && leftTab.hidden && leftTab.out && leftTab.role === "dialog" && leftTab.hdr, JSON.stringify(leftTab));
+  await ap.click(".ask-hdr");
+  check("Ask the League tab: the floating sheet keeps the conversation from the tab",
+    await ap.evaluate(n => document.querySelectorAll("#askBody [data-ask-turn]").length === n, turnsBefore + 1));
+  await ap.keyboard.press("Escape");
+  check("Ask the League: no uncaught page errors", apErrs.length === 0, apErrs.slice(0, 2).join(" | "));
+  await ap.close();
+
+  // Deep link straight to the tab with the committed (empty) endpoint: the
+  // not-switched-on card on the page, and nothing even tries a Worker.
+  const dl = await ctx.newPage();
+  const dlHits = [], dlErrs = [];
+  dl.on("pageerror", e => dlErrs.push(String(e)));
+  dl.on("request", r => { if (/workers\.dev|chat-mock\.test|api\.anthropic\.com/.test(r.url())) dlHits.push(r.url()); });
+  await dl.goto(BASE + "/#ask", { waitUntil: "domcontentloaded" });
+  await dl.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 90000 });
+  const deep = await dl.evaluate(() => {
+    const p = document.querySelector('[data-panel="ask"]'), s = document.querySelector("#askLeaguePanel");
+    return { hash: location.hash, selected: document.querySelector('#tabs button[aria-selected="true"]')?.dataset.tab, visible: !!p && !p.hidden,
+      inPanel: !!p?.contains(s), shown: s.getClientRects().length > 0, state: document.querySelector("#askLeague").dataset.chatState,
+      text: document.querySelector("#askBody").textContent, hdr: !!document.querySelector(".ask-hdr").getClientRects().length };
+  });
+  check("Ask the League tab: a direct load of #ask shows the not-switched-on card on the page, no requests, no errors",
+    deep.hash === "#ask" && deep.selected === "ask" && deep.visible && deep.inPanel && deep.shown && deep.state === "not-set-up"
+      && /isn’t switched on yet/.test(deep.text) && !deep.hdr && dlHits.length === 0 && dlErrs.length === 0, JSON.stringify({ ...deep, dlHits, dlErrs }));
+  await dl.click('#tabs button[data-tab="standings"]');
+  check("Ask the League: the rest of the site is unaffected (another tab still renders)",
+    await dl.evaluate(() => !!document.querySelector('[data-panel="standings"]')?.offsetParent));
+  await dl.close();
+
+  // Phone width: no header launcher; the Ask tab is the entry point.
+  const ph = await ctx.newPage();
+  await ph.setViewportSize({ width: 390, height: 844 });
+  await ph.goto(BASE, { waitUntil: "domcontentloaded" });
+  await ph.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 90000 });
+  const fit = () => ph.evaluate(() => {
+    const W = window.innerWidth, over = [];
+    for (const n of document.querySelectorAll("#askLeague *")) {
+      const r = n.getBoundingClientRect();
+      if (r.width && (r.right > W + 1 || r.left < -1)) over.push((n.id || n.className || n.tagName) + " → " + Math.round(r.left) + ".." + Math.round(r.right));
+    }
+    return { doc: document.documentElement.scrollWidth, body: document.body.scrollWidth, W, over };
+  });
+  check("Ask the League at 390px: the header launcher is hidden", await ph.evaluate(() => !document.querySelector(".ask-hdr").getClientRects().length));
+  const closed = await fit();
+  check("Ask the League at 390px: no horizontal overflow", closed.doc <= closed.W && closed.body <= closed.W && !closed.over.length, JSON.stringify(closed));
+  await ph.click('#tabs button[data-tab="ask"]');
+  const phTab = await fit();
+  const phSheet = await ph.evaluate(() => { const s = document.querySelector("#askLeaguePanel"), r = s.getBoundingClientRect();
+    return { shown: r.width > 0, inPanel: !!document.querySelector('[data-panel="ask"]').contains(s), left: Math.round(r.left), right: Math.round(r.right), W: innerWidth }; });
+  check("Ask the League tab at 390px: reachable, chat on the page, no overflow",
+    phSheet.shown && phSheet.inPanel && phSheet.left >= 0 && phSheet.right <= phSheet.W && phTab.doc <= phTab.W && phTab.body <= phTab.W && !phTab.over.length, JSON.stringify({ phSheet, over: phTab.over }));
+  await ph.close();
+}
+} catch (e) {
+  check(`group ran to completion: ${"Ask the League"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
 }
 
 group("Screenshots");
