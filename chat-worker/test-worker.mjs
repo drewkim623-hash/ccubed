@@ -47,7 +47,7 @@ assert.ok(Array.isArray(users) && users.length >= 2, "league has users");
 const [U1, U2] = users.map(u => u.display_name);
 
 const { default: worker } = await import("./src/index.js");
-const { TOOL_NAMES } = await import("./src/tools.js");
+const { TOOL_NAMES, toolCtx, runTool } = await import("./src/tools.js");
 const HISTORY = JSON.parse(readFileSync(new URL("./data/matchup-history.json", import.meta.url), "utf8"));
 const env = { ...vars, ANTHROPIC_API_KEY: "test-key", LIMITS, CHAT_RL };
 const waits = [];
@@ -59,10 +59,18 @@ const ask = async (q, headers = {}) => {
   return { status: r.status, body: await r.json(), headers: r.headers };
 };
 
+// Recaps are league-specific (C Cubed's start at week 5): ask the tool for a week
+// that never exists, read the published list it reports, and test the newest one.
+// Called directly (no model round), so the spend counter below is unaffected.
+const probe = JSON.parse(await runTool(toolCtx(env, ctx, { used: 0, max: 50 }), "get_recap", { week: 0 }));
+assert.ok(/^no published recap/.test(probe.error || "") && Array.isArray(probe.published), JSON.stringify(probe).slice(0, 300));
+const latest = probe.published.map(s => s.split("-").map(Number)).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0];
+const RECAP_ARGS = latest ? { season: latest[0], week: latest[1] } : { week: 1 };
+
 const ARGS = {
   get_standings: {}, get_matchups: { week: 3 }, get_head_to_head: { manager_a: U1, manager_b: U2 },
   get_roster: { manager: U1 }, get_odds_history: { manager: U1 }, get_injuries: { manager: U2 },
-  get_projections: { manager: U1 }, get_recap: { week: 1 }, get_rankings: {},
+  get_projections: { manager: U1 }, get_recap: RECAP_ARGS, get_rankings: {},
   get_week: { week: 1 }, search_player: { name: "Mahomes" },
 };
 let n = 0;
@@ -80,7 +88,13 @@ for (const name of TOOL_NAMES) {
     assert.equal(r.status, 200, JSON.stringify(r.body));
     assert.ok(r.body.ok && r.body.asOf && r.body.sources.length, JSON.stringify(r.body));
     const out = JSON.parse(results[name]);
-    assert.ok(!out.error, results[name].slice(0, 300));
+    if (name === "get_recap" && !latest) {
+      // Nothing published yet: the clean empty-state error is the expected answer.
+      assert.ok(/^no published recap/.test(out.error || "") && out.published.length === 0, results[name].slice(0, 300));
+    } else {
+      assert.ok(!out.error, results[name].slice(0, 300));
+    }
+    if (name === "get_recap" && latest) assert.equal(`${out.season}-${out.week}`, `${latest[0]}-${latest[1]}`);
     assert.ok(outbound.length <= 50, `subrequests ${outbound.length}`);
     console.log(`       ${results[name].length} chars, ${outbound.length - modelCalls} data fetches`);
   });
