@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-11-29T15:36:41.110Z",
- "at": 1795966601110,
+ "generated": "2026-11-29T17:48:48.646Z",
+ "at": 1795974528646,
  "season": "2026",
  "nfl_week": 12,
  "season_type": "regular",
@@ -43,9 +43,7 @@
    "points_for": 1441,
    "points_against": 1411.36,
    "faab_spent": 67,
-   "starters_hurt": [
-    "Tee Higgins (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "saiky7",
@@ -227,5 +225,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 32
+ "free_agent_moves": 33
 }
