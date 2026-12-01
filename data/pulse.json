@@ -1,9 +1,9 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-11-29T17:48:48.646Z",
- "at": 1795974528646,
+ "generated": "2026-12-01T05:43:37.231Z",
+ "at": 1796103817231,
  "season": "2026",
- "nfl_week": 12,
+ "nfl_week": 13,
  "season_type": "regular",
  "week_in_progress": true,
  "standings": [
@@ -24,7 +24,9 @@
    "points_against": 1326.24,
    "faab_spent": 0,
    "starters_hurt": [
-    "DeVonta Smith (Questionable)"
+    "Joe Burrow (Questionable)",
+    "DeVonta Smith (Questionable)",
+    "Antonio Williams (Questionable)"
    ]
   },
   {
@@ -52,7 +54,9 @@
    "points_for": 1418.82,
    "points_against": 1465.94,
    "faab_spent": 59,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Kyren Williams (Questionable)"
+   ]
   },
   {
    "manager": "jiddyyyyyy",
@@ -71,7 +75,8 @@
    "points_against": 1357.7,
    "faab_spent": 1,
    "starters_hurt": [
-    "Caleb Williams (Questionable)"
+    "Caleb Williams (Questionable)",
+    "Brenton Strange (Out)"
    ]
   },
   {
@@ -81,7 +86,9 @@
    "points_for": 1271.94,
    "points_against": 1331.5,
    "faab_spent": 63,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Deebo Samuel Sr. (Questionable)"
+   ]
   },
   {
    "manager": "yojarshh",
@@ -113,7 +120,8 @@
    "points_against": 1499,
    "faab_spent": 12,
    "starters_hurt": [
-    "Brock Bowers (Questionable)"
+    "Cam Skattebo (Questionable)",
+    "Brock Bowers (Out)"
    ]
   },
   {
@@ -124,8 +132,8 @@
    "points_against": 1410.32,
    "faab_spent": 58,
    "starters_hurt": [
-    "Colston Loveland (Out)",
-    "Mike Evans (Questionable)"
+    "Zach Charbonnet (Questionable)",
+    "Colston Loveland (Out)"
    ]
   }
  ],
@@ -133,97 +141,77 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 46.3,
-    "startersLeftToPlay": 7
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "asierbelay",
-    "points": 55.7,
-    "startersLeftToPlay": 5
+    "manager": "bigmoneyjos",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "andychoe03",
-    "points": 49.02,
-    "startersLeftToPlay": 7
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "bigmoneyjos",
-    "points": 37.14,
-    "startersLeftToPlay": 7
+    "manager": "asierbelay",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 57.24,
-    "startersLeftToPlay": 4
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "jjnhwg",
-    "points": 30.3,
-    "startersLeftToPlay": 8
-   }
-  },
-  {
-   "a": {
     "manager": "nikhil1123",
-    "points": 52.1,
-    "startersLeftToPlay": 6
-   },
-   "b": {
-    "manager": "saiky7",
-    "points": 24.7,
-    "startersLeftToPlay": 7
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "edyun1",
-    "points": 13.5,
-    "startersLeftToPlay": 8
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "Lee284",
-    "points": 69.3,
-    "startersLeftToPlay": 7
+    "manager": "tonypng",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "saiky7",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "jjnhwg",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "jiddyyyyyy",
-    "points": 64.36,
-    "startersLeftToPlay": 6
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "tonypng",
-    "points": 101.9,
-    "startersLeftToPlay": 5
+    "manager": "Lee284",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   }
  ],
  "trades": [],
- "waivers": [
-  {
-   "week": 11,
-   "type": "waiver",
-   "managers": [
-    "nikhil1123"
-   ],
-   "adds": [
-    {
-     "name": "Washington Commanders",
-     "pos": "DEF",
-     "team": "WAS",
-     "status": null,
-     "to": "nikhil1123"
-    }
-   ],
-   "drops": [],
-   "faab": 2,
-   "picks": []
-  }
- ],
- "free_agent_moves": 33
+ "waivers": [],
+ "free_agent_moves": 17
 }

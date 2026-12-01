@@ -1,0 +1,62 @@
+# C Cubed "Ask the League" chat Worker. Setup steps: chat-worker/README.md.
+# DEPLOYING REQUIRES DREW'S SEPARATE OK. Do not run `wrangler deploy` without it.
+#
+# Secrets are never written in this file. The Worker expects ONE secret:
+#   ANTHROPIC_API_KEY   set with `npx wrangler secret put ANTHROPIC_API_KEY`
+name = "ccubed-ask-the-league"
+main = "src/index.js"
+compatibility_date = "2026-11-10"
+workers_dev = true
+
+[vars]
+# Model id from https://docs.anthropic.com/en/docs/about-claude/models/overview (checked 2026-11-10).
+MODEL = "claude-haiku-5-5"
+
+# Claude Haiku 5.5 prices, USD per million tokens, prompts up to 100,000 tokens.
+# Source: https://platform.claude.com/docs/en/about-claude/pricing (checked 2026-11-10).
+# The spend counter reads these; update here if Anthropic changes them (no code change needed).
+# Prompts over 100k tokens cost more, but MAX_INPUT_TOKENS keeps every call far below that.
+PRICE_INPUT_USD_PER_MTOK = "0.10"
+PRICE_OUTPUT_USD_PER_MTOK = "0.50"
+PRICE_CACHE_WRITE_5M_USD_PER_MTOK = "0.125"
+PRICE_CACHE_WRITE_1H_USD_PER_MTOK = "0.20"   # not used: the Worker only writes 5-minute cache entries
+PRICE_CACHE_HIT_USD_PER_MTOK = "0.01"
+
+# Hard monthly AI spend cap, USD, counted in KV per UTC calendar month.
+MONTHLY_CAP_USD = "5"
+
+# Per-question caps.
+MAX_INPUT_TOKENS = "20000"
+MAX_OUTPUT_TOKENS = "1024"
+MAX_TOOL_ROUNDS = "4"
+MAX_TOOL_RESULT_TOKENS = "8000"
+MAX_QUESTION_CHARS = "500"
+
+# Per-session daily cap (UTC day).
+SESSION_DAILY_LIMIT = "20"
+
+# The only browser origin allowed to call the Worker: the C Cubed GitHub Pages
+# site (https://drewkim623-hash.github.io/ccubed/). An Origin header has no path.
+ALLOWED_ORIGIN = "https://drewkim623-hash.github.io"
+
+# Data sources. Tools only fetch api.sleeper.app, this site, and
+# raw.githubusercontent.com/drewkim623-hash/ccubed/main as a fallback.
+DATA_BASE_URL = "https://drewkim623-hash.github.io/ccubed"
+# The C Cubed Sleeper league (same as CURRENT_LEAGUE_ID in index.html). Update it each new season.
+CURRENT_LEAGUE_ID = "1387595114829864960"
+
+# Spend counter (spend:YYYY-MM) and session counters (sess:{id}:YYYY-MM-DD).
+# Create the namespace with `npx wrangler kv namespace create LIMITS`
+# and paste the id it prints in place of the placeholder below.
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Per-IP rate limit: 8 requests per 60 seconds (period must be 10 or 60).
+# namespace_id is any positive integer unique to this rate limiter within the
+# Cloudflare account. Pick one no other Worker on the account uses and paste it
+# in place of the placeholder below.
+[[ratelimits]]
+name = "CHAT_RL"
+namespace_id = "REPLACE_WITH_UNIQUE_RATELIMIT_NAMESPACE_ID"
+simple = { limit = 8, period = 60 }

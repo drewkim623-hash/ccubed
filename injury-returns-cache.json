@@ -1,7 +1,7 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-11-29T20:54:05.817Z",
- "week": 12,
+ "generated": "2026-12-01T05:43:36.640Z",
+ "week": 13,
  "entries": {
   "2133": {
    "n": "Davante Adams",
@@ -14,10 +14,20 @@
    "retChecked": "2026-11-22",
    "irSince": 7
   },
+  "4017": {
+   "n": "Deshaun Watson",
+   "s": "Out",
+   "ret": null,
+   "retWeeks": 5,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retChecked": "2026-11-30"
+  },
   "4866": {
    "n": "Saquon Barkley",
    "s": "Questionable",
-   "ret": "2026-11-29",
+   "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
@@ -43,7 +53,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-11-29"
+   "retChecked": "2026-12-01"
   },
   "5850": {
    "n": "Josh Jacobs",
@@ -58,13 +68,33 @@
   "5859": {
    "n": "A.J. Brown",
    "s": "IR",
+   "ret": "2026-12-13",
+   "retWeeks": null,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.espn.com/nfl/player/_/id/4047646/aj-brown — High-ankle sprain (right). Eligible off IR; Vrabel: 'a chance' to practice this week. ESPN return date 2026-10-22 => out Week 6, back Week 7. Consensus: changed from audit [12]; consensus.",
+   "retChecked": "2026-11-30",
+   "irSince": 12
+  },
+  "5872": {
+   "n": "Deebo Samuel Sr.",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4047646/aj-brown — High-ankle sprain (right). Eligible off IR; Vrabel: 'a chance' to practice this week. ESPN return date 2026-10-22 => out Week 6, back Week 7. Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-23",
-   "irSince": 12
+   "retNote": "https://www.espn.com/nfl/player/_/id/3126486/deebo-samuel-sr — Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: matches audit; consensus.",
+   "retChecked": "2026-11-06"
+  },
+  "6770": {
+   "n": "Joe Burrow",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-01"
   },
   "6801": {
    "n": "Tee Higgins",
@@ -74,7 +104,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-11-29"
+   "retChecked": "2026-12-01"
   },
   "6806": {
    "n": "J.K. Dobbins",
@@ -84,7 +114,7 @@
    "retSource": "espn-outlook",
    "retEstimated": true,
    "retNote": "eligible to be activated from IR ahead of Week 13",
-   "retChecked": "2026-11-29"
+   "retChecked": "2026-12-01"
   },
   "7002": {
    "n": "Juwan Johnson",
@@ -99,7 +129,7 @@
   "7525": {
    "n": "DeVonta Smith",
    "s": "Questionable",
-   "ret": "2026-11-29",
+   "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
@@ -121,7 +151,7 @@
    "n": "Wan'Dale Robinson",
    "s": "IR",
    "ret": null,
-   "retWeeks": 3,
+   "retWeeks": 2,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
@@ -132,9 +162,8 @@
    "n": "Alec Pierce",
    "s": "IR",
    "ret": null,
-   "retWeeks": 2,
+   "retWeeks": 1,
    "retWeeksList": [
-    12,
     14
    ],
    "retSource": "report",
@@ -142,6 +171,16 @@
    "retNote": "https://www.espn.com.sg/nfl/story/_/id/50034054/colts-officially-place-wr-alec-pierce-ir-heel-issue — Heel (aggravated, rehab, no surgery). Week 7 is only the earliest eligible date; CBS (Sep 28): 'without a timeline'. No newer report. Consensus: matches audit; consensus.",
    "retChecked": "2026-11-15",
    "irSince": 6
+  },
+  "8150": {
+   "n": "Kyren Williams",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-01"
   },
   "8151": {
    "n": "Kenneth Walker III",
@@ -161,7 +200,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-11-29"
+   "retChecked": "2026-12-01"
   },
   "8183": {
    "n": "Brock Purdy",
@@ -170,7 +209,7 @@
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 12).",
    "retChecked": "2026-11-28"
   },
   "8205": {
@@ -186,13 +225,13 @@
   },
   "9480": {
    "n": "Brenton Strange",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-11-29"
+   "retNote": "default: Out = coming week only",
+   "retChecked": "2026-12-01"
   },
   "9487": {
    "n": "Parker Washington",
@@ -208,12 +247,22 @@
    "n": "Puka Nacua",
    "s": "IR",
    "ret": null,
-   "retWeeks": 5,
+   "retWeeks": 4,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-13",
    "irSince": 10
+  },
+  "9753": {
+   "n": "Zach Charbonnet",
+   "s": "Questionable",
+   "ret": "2026-12-06",
+   "retWeeks": null,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet — Knee - ACL (Jan 2026 tear) rehab, PUP. Practice window open, limited; long shot for Week 6 TNF, Week 7 Oct 25 more likely. Consensus: matches audit; consensus.",
+   "retChecked": "2026-10-24"
   },
   "9756": {
    "n": "Jordan Addison",
@@ -228,7 +277,7 @@
   "11560": {
    "n": "Caleb Williams",
    "s": "Questionable",
-   "ret": "2026-11-29",
+   "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
@@ -239,7 +288,7 @@
    "n": "Drake Maye",
    "s": "Out",
    "ret": null,
-   "retWeeks": 4,
+   "retWeeks": 3,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
@@ -247,28 +296,38 @@
   },
   "11604": {
    "n": "Brock Bowers",
-   "s": "Questionable",
+   "s": "Out",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 12).",
    "retChecked": "2026-11-29"
   },
   "11610": {
    "n": "Malik Washington",
    "s": "Out",
    "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Out = coming week only",
-   "retChecked": "2026-11-29"
+   "retWeeks": 5,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retChecked": "2026-11-30"
+  },
+  "12481": {
+   "n": "Cam Skattebo",
+   "s": "Questionable",
+   "ret": "2026-12-06",
+   "retWeeks": null,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retChecked": "2026-11-07"
   },
   "12487": {
    "n": "Terrance Ferguson",
    "s": "IR",
-   "ret": "2026-11-29",
+   "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
@@ -300,7 +359,7 @@
   "12495": {
    "n": "Ollie Gordon II",
    "s": "Questionable",
-   "ret": "2026-11-29",
+   "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
@@ -311,17 +370,17 @@
    "n": "Colston Loveland",
    "s": "Out",
    "ret": null,
-   "retWeeks": 99,
-   "retSource": "espn-outlook",
-   "retEstimated": true,
-   "retNote": "out for the rest of the year",
-   "retChecked": "2026-11-29"
+   "retWeeks": 2,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retChecked": "2026-11-30"
   },
   "12529": {
    "n": "TreVeyon Henderson",
    "s": "IR",
    "ret": null,
-   "retWeeks": 3,
+   "retWeeks": 2,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "https://www.espn.com/nfl/player/_/id/4432710/treveyon-henderson — High-ankle sprain (right). Expected to miss multiple weeks; no surgery. Exact length unknown (2 weeks assumed from 'multiple'). Consensus: matches audit; consensus.",
@@ -336,7 +395,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-11-29"
+   "retChecked": "2026-12-01"
   },
   "13276": {
    "n": "Omar Cooper Jr.",
@@ -359,14 +418,24 @@
    "retChecked": "2026-11-23",
    "irSince": 9
   },
+  "13301": {
+   "n": "Antonio Williams",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 2,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retChecked": "2026-11-30"
+  },
   "13346": {
    "n": "Denzel Boston",
-   "s": "Questionable",
+   "s": "Out",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 12).",
    "retChecked": "2026-11-29"
   }
  }
