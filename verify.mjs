@@ -83,7 +83,7 @@ check("__CCUBED internals exposed", await page.evaluate(() => !!window.__CCUBED)
 }
 try {
 group("Tabs");
-var EXPECT = ["home", "scores", "managers", "records", "matchups", "power", "odds", "injuries", "standings", "tiebreakers", "picture", "toilet", "playoff-path", "toilet-path", "draft", "trades", "recaps", "ask"];
+var EXPECT = ["home", "scores", "managers", "records", "stats", "matchups", "power", "odds", "injuries", "standings", "tiebreakers", "picture", "toilet", "playoff-path", "toilet-path", "draft", "trades", "rankings", "recaps", "ask"];
 check("every tab present and in order", JSON.stringify(meta.tabs) === JSON.stringify(EXPECT), meta.tabs.join(","));
 for (const id of EXPECT) {
   await page.click(`#tabs button[data-tab="${id}"]`);
@@ -8844,6 +8844,539 @@ group("Safety: nothing points at another league");
 
 } catch (e) {
   check(`group ran to completion: ${"Safety: nothing points at another league"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+/* ======================================== tabs are counted, not assumed === */
+try {
+group("Tabs: the row is built from TABS");
+{
+  const t = await page.evaluate(() => ({ n: TABS.length, btns: document.querySelectorAll("#tabs button[data-tab]").length,
+    ids: TABS.map(x => x.id), stats: TABS.findIndex(x => x.id === "stats"), records: TABS.findIndex(x => x.id === "records"),
+    rankings: TABS.findIndex(x => x.id === "rankings"), trades: TABS.findIndex(x => x.id === "trades") }));
+  check("one tab button per TABS entry", t.n === t.btns && t.n === EXPECT.length, `${t.btns} buttons, ${t.n} tabs`);
+  check("Stats sits right after Records, Rankings right after Trades", t.stats === t.records + 1 && t.rankings === t.trades + 1, t.ids.join(","));
+}
+} catch (e) {
+  check(`group ran to completion: ${"Tabs: the row is built from TABS"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+/* ================================= next week's matchups preview === */
+try {
+group("Next week's matchups: tale of the tape");
+{
+  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const mp = await mctx.newPage();
+  const mpErr = [];
+  mp.on("pageerror", e => mpErr.push(String(e)));
+  await mp.goto(`${BASE}/?t=matchups`, { waitUntil: "domcontentloaded" });
+  await mp.waitForFunction(() => document.body.dataset.ready, null, { timeout: 90000 }).catch(() => {});
+  await mp.waitForFunction(() => { const h = document.getElementById("mpHost"); return h && h.dataset.mpReady; }, null, { timeout: 60000 }).catch(() => {});
+
+  // (1) The pure helper on a made-up league built from this league's own
+  // playoff_week_start: two managers on different roster ids, every kind of
+  // playoff-week game.
+  const fx = await mp.evaluate(() => {
+    const S = window.__mpSeries, T = window.__mpGameType, D = window.__CCUBED;
+    if (!S || !T || !D) return null;
+    const P = Number(D.DB.seasons[0].pws);
+    const G = (week, ra, ua, pa, rb, ub, pb) => ({ week, playoff: week >= P, a: { rid: ra, uid: ua, pts: pa }, b: { rid: rb, uid: ub, pts: pb } });
+    const s1 = { season: "2030", pws: P,
+      wb: [{ r: 1, m: 1, t1: 1, t2: 2 }, { r: 3, m: 5, t1: 2, t2: 1, p: 1 }],
+      lb: [{ r: 1, m: 1, t1: 7, t2: 8 }],
+      games: [G(3, 1, "x", 100, 2, "y", 90), G(P, 1, "x", 110, 2, "y", 100), G(P + 2, 2, "y", 120, 1, "x", 90)] };
+    const s2 = { season: "2031", pws: P,
+      wb: [{ r: 3, m: 6, t1: 4, t2: 9, p: 3 }, { r: 3, m: 7, t1: 4, t2: 9, p: 5 }],
+      lb: [{ r: 2, m: 3, t1: 9, t2: 4 }],
+      games: [G(P + 1, 4, "x", 200, 9, "y", 50),   // toilet bowl: out
+        G(P + 2, 4, "x", 80, 9, "y", 70)] };       // matches p:3 first: counted
+    const s3 = { season: "2032", pws: P, wb: [{ r: 3, m: 7, t1: 4, t2: 9, p: 5 }], lb: [],
+      games: [G(P + 2, 4, "x", 150, 9, "y", 10),   // 5th place: out
+        G(P + 1, 4, "x", 140, 9, "y", 20)] };      // playoff week, in no bracket: out
+    return { P, all: S("x", "y", [s1, s2, s3]), rev: S("y", "x", [s1, s2, s3]),
+      types: [T(s1, s1.games[2]), T(s2, s2.games[0]), T(s3, s3.games[0]), T(s3, s3.games[1]), T(s1, s1.games[0])],
+      noBrackets: T({ pws: P, wb: [], lb: [] }, G(P, 1, "x", 1, 2, "y", 0)) };
+  });
+  check("matchups fixture: series counts regular, playoff, 3rd place; drops toilet bowl, 5th place and unbracketed playoff weeks",
+    !!fx && Number.isFinite(fx.P) && fx.all.w === 3 && fx.all.l === 1 && fx.all.t === 0 && fx.all.ptsA === 380 && fx.all.ptsB === 380,
+    JSON.stringify(fx && fx.all));
+  check("matchups fixture: playoff record 2–1 (3rd place counts), last meeting is the 2031 3rd-place game",
+    !!fx && fx.all.pw === 2 && fx.all.pl === 1 && fx.all.last && fx.all.last.season === "2031" && fx.all.last.week === fx.P + 2 && fx.all.last.type === "third",
+    JSON.stringify(fx && fx.all.last));
+  check("matchups fixture: game types champ / toilet bowl null / consolation null / unbracketed null / reg",
+    !!fx && JSON.stringify(fx.types) === JSON.stringify(["champ", null, null, null, "reg"]), JSON.stringify(fx && fx.types));
+  check("matchups fixture: the series reads the same from either side",
+    !!fx && fx.rev.w === 1 && fx.rev.l === 3 && fx.rev.pw === 1 && fx.rev.pl === 2 && fx.rev.ptsA === fx.all.ptsB);
+  check("matchups fixture: a season with no brackets on file counts its playoff weeks as playoffs", !!fx && fx.noBrackets === "playoff");
+
+  // (2) The real history: every pair of managers, from both sides, against an
+  // independent count that drops any game the losers bracket claims.
+  const hist = await mp.evaluate(() => {
+    const D = window.__CCUBED, S = window.__mpSeries;
+    if (!D || !S) return null;
+    const uids = [...D.DB.mgr.keys()];
+    const bad = [];
+    let pairs = 0, toilet = 0;
+    for (let i = 0; i < uids.length; i++) for (let j = i + 1; j < uids.length; j++) {
+      const a = uids[i], b = uids[j], s = S(a, b, D.DB.seasons), r = S(b, a, D.DB.seasons);
+      let n = 0, w = 0;
+      for (const se of D.DB.seasons) for (const g of se.games || []) {
+        const ab = g.a.uid === a && g.b.uid === b, ba = g.a.uid === b && g.b.uid === a;
+        if (!ab && !ba) continue;
+        if (g.week >= se.pws) {
+          const inLb = (se.lb || []).some(m => se.pws + Number(m.r) - 1 === g.week && [m.t1, m.t2].map(Number).sort().join() === [g.a.rid, g.b.rid].map(Number).sort().join());
+          if (inLb) { toilet++; continue; }
+          if (!D.mpGameType(se, g)) continue;
+        }
+        n++;
+        const me = ab ? g.a : g.b, op = ab ? g.b : g.a;
+        if (me.pts > op.pts) w++;
+      }
+      if (s.n) pairs++;
+      if (s.n !== n || s.w !== w || s.w !== r.l || s.l !== r.w || s.t !== r.t || s.ptsA !== r.ptsB || s.pw !== r.pl)
+        bad.push(`${D.nameOf(a)} v ${D.nameOf(b)}: ${s.w}-${s.l}-${s.t}/${n}`);
+    }
+    return { pairs, toilet, bad: bad.slice(0, 4) };
+  });
+  check("every pair's series matches an independent count and mirrors from the other side", !!hist && hist.pairs > 0 && hist.bad.length === 0, JSON.stringify(hist));
+  console.log(`  ·    ${hist && hist.pairs} pairs with a series, ${hist && hist.toilet} toilet-bowl games left out`);
+
+  // (3) The section as rendered at 390px.
+  const r = await mp.evaluate(async () => {
+    const host = document.getElementById("mpHost"), D = window.__CCUBED, M = window.__MP;
+    if (!host || !M || !D) return null;
+    const season = D.DB.seasons[0];
+    const want = (season.rosterPositions || []).filter(p => !["BN", "IR", "TAXI"].includes(p)).length;
+    let pairs = 0;
+    if (M.week != null && M.games.length) {
+      const rows = await fetch(`https://api.sleeper.app/v1/league/${season.leagueId}/matchups/${M.week}`).then(x => x.json()).catch(() => []);
+      const by = new Map();
+      for (const e of rows || []) if (e.matchup_id != null) by.set(e.matchup_id, (by.get(e.matchup_id) || 0) + 1);
+      pairs = [...by.values()].filter(n => n === 2).length;
+    }
+    const cards = [...host.querySelectorAll('[data-card="mp"]')];
+    const btns = [...host.querySelectorAll(".mpbtn")];
+    const collapsed = btns.map(b => ({ exp: b.getAttribute("aria-expanded"), hidden: document.getElementById(b.getAttribute("aria-controls"))?.hidden,
+      h: b.getBoundingClientRect().height, w: b.getBoundingClientRect().width }));
+    const height = host.getBoundingClientRect().height;
+    const consistent = cards.every(c => {
+      const s = window.__mpSeries(c.dataset.a, c.dataset.b, D.DB.seasons);
+      return c.dataset.series === `${s.w}-${s.l}-${s.t}` && c.dataset.playoff === `${s.pw}-${s.pl}-${s.pt}`;
+    });
+    btns.forEach(b => b.click());
+    const opened = btns.every(b => b.getAttribute("aria-expanded") === "true" && !document.getElementById(b.getAttribute("aria-controls")).hidden);
+    const sides = [...host.querySelectorAll(".lus")];
+    const pts = [...host.querySelectorAll(".lur .pt")].map(n => n.textContent.trim());
+    const W = innerWidth, over = [], small = [];
+    for (const n of host.querySelectorAll("*")) {
+      const rc = n.getBoundingClientRect();
+      if (rc.width && (rc.right > W + 1 || rc.left < -1)) over.push(`${n.className || n.tagName} ${Math.round(rc.left)}..${Math.round(rc.right)}`);
+      const text = [...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim());
+      const fs = parseFloat(getComputedStyle(n).fontSize);
+      if (text && rc.width && fs < 11) small.push(`${n.className || n.tagName} ${fs}px`);
+    }
+    const out = { ready: host.dataset.mpReady, week: M.week, pairs, n: cards.length, collapsed, height, consistent, opened, want,
+      lastWeek: D.mpLastWeek(season), pws: season.pws,
+      slots: sides.map(s => s.querySelectorAll(".lur").length), zero: pts.filter(t => /^0\.0+$/.test(t)).length,
+      dash: pts.filter(t => t === "—").length, total: pts.length,
+      emptyDash: [...host.querySelectorAll(".lur.empty .pt")].every(n => n.textContent.trim() === "—"),
+      kicked: (M.games || []).some(g => [g.a, g.b].some(s => s.players.some(p => p.pts != null))),
+      over: over.slice(0, 6), small: small.slice(0, 6), doc: document.documentElement.scrollWidth, W,
+      proj: /project/i.test(host.textContent), hidden: host.hidden };
+    btns.forEach(b => b.click());
+    out.reclosed = btns.every(b => b.getAttribute("aria-expanded") === "false");
+    return out;
+  });
+  console.log(`  ·    week ${r && r.week}: ${r && r.n} cards (${r && r.ready}), section ${r && Math.round(r.height)}px tall collapsed at 390`);
+  check("matchups section settles with no page errors", !!r && !!r.ready && r.ready !== "error" && mpErr.length === 0, `${r && r.ready} ${mpErr.slice(0, 2).join(" | ")}`);
+  check("the last bracket week is read from the brackets / playoff field, not assumed", !!r && r.lastWeek >= r.pws && r.lastWeek <= r.pws + 4, r && `${r.pws}..${r.lastWeek}`);
+  if (r && r.ready === "ok") {
+    check("one card per next-week game (matches Sleeper's matchups/{week})", r.n > 0 && r.n === r.pairs, `${r.n} cards, ${r.pairs} games`);
+    check("every card's series matches the pure helper", r.consistent);
+    check("lineups collapsed by default behind an aria-expanded button ≥44px tall",
+      r.collapsed.length === r.n && r.collapsed.every(c => c.exp === "false" && c.hidden === true && c.h >= 44 && c.w >= 44), JSON.stringify(r.collapsed[0]));
+    check("disclosure opens and closes", r.opened && r.reclosed);
+    check("each lineup has the league's starting slots (roster_positions less BN/IR/TAXI)", r.want > 0 && r.slots.length === 2 * r.n && r.slots.every(n => n === r.want), `${r.slots.join(",")} want ${r.want}`);
+    check("unplayed lineup points show — and never 0.00", r.total > 0 && r.zero === 0 && r.emptyDash && (r.kicked || r.dash === r.total), `${r.dash}/${r.total} dashes, ${r.zero} zeros`);
+    check("no horizontal overflow at 390 (collapsed and open)", r.over.length === 0 && r.doc <= r.W, `${r.over.join("; ")} doc ${r.doc}`);
+    check("no text under 11px in the section", r.small.length === 0, r.small.join("; "));
+    check("section is tight: ≤ 700px a game collapsed at 390", r.height <= 700 * r.n, `${Math.round(r.height)}px for ${r.n}`);
+    check("no projections in the section", !r.proj);
+
+    // (4) Text that must never be cut: the form averages, and team names, which
+    // break at spaces (a long single word is set smaller instead), at 390 and 1280.
+    for (const w of [390, 1280]) {
+      await mp.setViewportSize({ width: w, height: 900 }); await mp.waitForTimeout(300);
+      const t = await mp.evaluate(() => {
+        const host = document.getElementById("mpHost");
+        const av = [...host.querySelectorAll(".fr .mpav")];
+        const lines = rects => [...rects].filter(q => q.width > 0)
+          .reduce((acc, q) => (acc.last && q.top < acc.last.bottom - 2 ? acc : { n: acc.n + 1, last: q }), { n: 0, last: null }).n;
+        const names = [...host.querySelectorAll(".tn")].map(n => {
+          const tx = n.firstChild, re = /\S+/g, bad = [];
+          let m;
+          while (tx && (m = re.exec(tx.textContent))) {
+            const rg = document.createRange(); rg.setStart(tx, m.index); rg.setEnd(tx, m.index + m[0].length);
+            if (lines(rg.getClientRects()) > 1) bad.push(m[0]);
+          }
+          return { name: n.textContent, fs: parseFloat(getComputedStyle(n).fontSize), bad, over: n.scrollWidth > n.clientWidth + 1 };
+        });
+        const hero = [...host.querySelectorAll(".mps")].map(n => parseFloat(getComputedStyle(n).fontSize));
+        return {
+          n: av.length, clipped: av.filter(a => a.scrollWidth > a.clientWidth).map(a => `${a.textContent} ${a.scrollWidth}>${a.clientWidth}`),
+          avText: av.every(a => /^(\d+\.\d|—)avg$/.test(a.textContent.trim())),
+          avSmall: av.filter(a => parseFloat(getComputedStyle(a).fontSize) < 11).length,
+          broken: names.filter(x => x.bad.length).map(x => `${x.name}: ${x.bad.join(",")}`),
+          nameOver: names.filter(x => x.over).map(x => x.name), nameSmall: names.filter(x => x.fs < 11).map(x => x.name),
+          hero: Math.min(...hero), doc: document.documentElement.scrollWidth, W: innerWidth,
+        };
+      });
+      check(`form averages: every value fully visible, one decimal, ≥11px (${w}px)`,
+        t.n > 0 && t.clipped.length === 0 && t.avText && t.avSmall === 0, `${t.clipped.slice(0, 3).join("; ")} n=${t.n}`);
+      check(`team names break only at spaces, never clipped, ≥11px (${w}px)`,
+        t.broken.length === 0 && t.nameOver.length === 0 && t.nameSmall.length === 0, [...t.broken, ...t.nameOver, ...t.nameSmall].slice(0, 4).join(" | "));
+      check(`hero series number stays big (≥36px) and nothing overflows (${w}px)`, t.hero >= 36 && t.doc <= t.W, `${t.hero}px doc ${t.doc}/${t.W}`);
+    }
+    await mp.setViewportSize({ width: 390, height: 844 });
+
+    // (5) Byes and "can't score": every starter whose club has no NFL game that
+    // week wears a BYE chip, and each side's count is EMPTY + BYE + Out.
+    const bye = await mp.evaluate(() => {
+      const M = window.__MP, host = document.getElementById("mpHost");
+      const bad = [];
+      for (const g of M.games) for (const s of [g.a, g.b]) {
+        const box = host.querySelector(`.lus[data-side="${CSS.escape(s.uid)}"]`);
+        const rows = box ? [...box.querySelectorAll(".lur")] : [];
+        s.players.forEach((p, i) => {
+          const chip = !!(rows[i] && rows[i].querySelector(".mpchip.bye"));
+          if (chip !== !!p.bye) bad.push(`${p.name} bye ${p.bye} chip ${chip}`);
+        });
+        const want = s.players.filter(p => p.empty || p.bye || p.status === "O").length;
+        const shown = box && box.querySelector(".cant") ? Number(box.querySelector(".cant").dataset.cant) : 0;
+        if (want !== shown || (want > 0 && !/^\d+ starters? can't score$/.test(box.querySelector(".cant").textContent.trim()))) bad.push(`${s.uid} cant ${want} shown ${shown}`);
+      }
+      return { bad };
+    });
+    check("every starter on a bye wears a BYE chip; each side's \"N starters can't score\" counts EMPTY + BYE + Out", bye.bad.length === 0, bye.bad.slice(0, 3).join(" | "));
+  } else {
+    check(`no next-week games (${r && r.ready}): the section stays hidden rather than empty`, !!r && r.hidden && r.n === 0, JSON.stringify(r && { h: r.hidden, n: r.n }));
+  }
+  await mctx.close();
+}
+} catch (e) {
+  check(`group ran to completion: ${"Next week's matchups: tale of the tape"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+/* ============================================================ Stats lab */
+try {
+group("Stats lab: tiles, luck map, heatmap and bump read the league's own games");
+{
+  const sctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const sp = await sctx.newPage();
+  const sErr = [];
+  sp.on("pageerror", e => sErr.push(String(e)));
+  await sp.goto(`${BASE}/?t=stats`, { waitUntil: "domcontentloaded" });
+  await sp.waitForFunction(() => document.body.dataset.ready, null, { timeout: 90000 });
+  await sp.waitForTimeout(1800);
+  const s = await sp.evaluate(() => {
+    const D = window.__CCUBED, p = document.querySelector('[data-panel="stats"]');
+    const games = D.DB.games.filter(g => !g.playoff);
+    const sc = games.flatMap(g => [g.a.pts, g.b.pts]);
+    const total = sc.reduce((t, x) => t + x, 0);
+    const hi = Math.max(...sc);
+    const margins = games.map(g => Math.abs(g.a.pts - g.b.pts));
+    const latest = String(Math.max(...games.map(g => Number(g.season))));
+    const latestSeason = D.DB.seasons.find(x => String(x.season) === latest);
+    const weeks = new Set(games.filter(g => String(g.season) === latest).map(g => g.week));
+    const heat = p.querySelector(".heat");
+    const done = D.DB.seasons.filter(x => x.complete && Object.keys(x.places).length).length;
+    return {
+      vis: !p.hidden, drawn: p.dataset.drawn,
+      tiles: [...p.querySelectorAll(".stile")].map(t => ({ l: t.querySelector(".l").textContent, v: t.querySelector(".v").dataset.final || t.querySelector(".v").textContent })),
+      want: [Math.round(total).toLocaleString("en-US"), (Math.round(total / sc.length * 10) / 10).toFixed(1), (Math.round(hi * 100) / 100).toFixed(2),
+        (Math.round(Math.max(...margins) * 10) / 10).toFixed(1), (Math.round(Math.min(...margins) * 100) / 100).toFixed(2)],
+      dots: p.querySelectorAll(".lm-dot").length, played: D.AT.filter(r => r.g > 0).length,
+      heatWeeks: heat && Number(heat.dataset.weeks), heatTeams: heat && Number(heat.dataset.teams),
+      wantWeeks: weeks.size, maxWeek: Math.max(...weeks), pws: latestSeason.pws, rosters: latestSeason.rosters.length,
+      seasonBtns: p.querySelectorAll(".sseg button").length, seasons: new Set(games.map(g => g.season)).size,
+      bump: !!p.querySelector(".bump"), done,
+      cards: p.querySelectorAll(".scard").length,
+      nan: /NaN|undefined|Infinity/.test(p.textContent),
+    };
+  });
+  check("?t=stats opens the Stats tab and draws it", s.vis && s.drawn === "1", JSON.stringify({ v: s.vis, d: s.drawn }));
+  check("five headline tiles", s.tiles.length === 5, s.tiles.map(t => t.l).join("|"));
+  check("tile figures match an independent recompute over regular-season games", s.tiles.every((t, i) => t.v === s.want[i]), JSON.stringify({ got: s.tiles.map(t => t.v), want: s.want }));
+  check("luck map: one avatar per team that has played", s.dots > 0 && s.dots === s.played, `${s.dots} vs ${s.played}`);
+  check("heatmap: the latest season's regular-season weeks, all before playoff_week_start", s.heatWeeks === s.wantWeeks && s.maxWeek < s.pws, `${s.heatWeeks} weeks, max ${s.maxWeek}, pws ${s.pws}`);
+  check("heatmap: one row per team in the league", s.heatTeams === s.rosters, `${s.heatTeams} vs ${s.rosters}`);
+  check("heatmap: one season button per season on record", s.seasonBtns === s.seasons, `${s.seasonBtns} vs ${s.seasons}`);
+  check("bump chart drawn when there are two or more finished seasons", s.bump === (s.done >= 2), `${s.bump} ${s.done}`);
+  check("no NaN/undefined in the Stats lab", !s.nan);
+
+  // The tiles count up and land on their real figure.
+  await sp.evaluate(() => document.querySelector(".stiles").scrollIntoView());
+  await sp.waitForTimeout(1500);
+  const landed = await sp.evaluate(() => [...document.querySelectorAll(".stile .v")].map(v => v.textContent));
+  check("tiles finish on the real figures after counting up", JSON.stringify(landed) === JSON.stringify(s.want), landed.join(","));
+
+  // Follow a team, then let go; tapping a mark writes into its readout.
+  const f = await sp.evaluate(() => {
+    const sel = document.getElementById("statFocus"), uid = [...sel.options].map(o => o.value).find(Boolean);
+    sel.value = uid; sel.onchange();
+    const me = document.querySelector(".lm-dot.me"), legend = document.querySelector(".slegend .k.me");
+    const cell = document.querySelector(".hc[data-u]"); cell.click();
+    const read = cell.closest(".scard").querySelector(".sread").textContent;
+    sel.value = ""; sel.onchange();
+    return { me: me && me.dataset.uid === uid, legend: !!legend, read, after: !document.querySelector(".lm-dot.me") };
+  });
+  check("following a team highlights it and overlays it on the histogram", f.me && f.legend);
+  check("tapping a heatmap square writes its exact score into the readout", /week \d+: \d+\.\d\d \(\d+(st|nd|rd|th) of \d+\)/.test(f.read), f.read);
+  check("Clear lets go of the followed team", f.after);
+
+  for (const w of [390, 1280]) {
+    await sp.setViewportSize({ width: w, height: 900 }); await sp.waitForTimeout(400);
+    const lay = await sp.evaluate(() => {
+      const p = document.querySelector('[data-panel="stats"]'), vw = document.documentElement.clientWidth;
+      const small = [...p.querySelectorAll("*")].filter(e => e.getBoundingClientRect().width && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+        && parseFloat(getComputedStyle(e).fontSize) < 11).map(e => e.className || e.tagName);
+      return { doc: document.documentElement.scrollWidth <= vw, small: small.slice(0, 4) };
+    });
+    check(`${w}px: no horizontal overflow on Stats`, lay.doc);
+    check(`${w}px: no Stats text under 11px`, lay.small.length === 0, JSON.stringify(lay.small));
+  }
+  check("Stats raised no page errors", sErr.length === 0, sErr.slice(0, 2).join(" | "));
+  await sctx.close();
+}
+} catch (e) {
+  check(`group ran to completion: ${"Stats lab"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+/* ============================================================ Rankings */
+try {
+group("Rankings: league scoring formula and competition ties");
+{
+  const u = await page.evaluate(() => {
+    const D = window.__CCUBED;
+    const sc = { rec: 0, bonus_rec_rb: 0.5, bonus_rec_wr: 1, bonus_rec_te: 1, rec_yd: 0.1, rush_yd: 0.1, rush_td: 6, rec_td: 6,
+      rec_40p: 1, rec_td_40p: 1, rush_td_40p: 1, rush_td_50p: 1, bonus_pass_yd_400: 2, bonus_rush_yd_100: 1, bonus_rush_yd_200: 3,
+      bonus_rec_yd_200: 3, pass_yd: 0.04, pass_td: 4, pass_int: -1, fum_lost: -2 };
+    const P = (s, pos, ss = sc) => D.roundPts(D.leaguePoints(s, ss, pos));
+    // Sleeper's season line carries a bonus_rec_rb counter equal to the receptions; it must not be added on top.
+    const rb = P({ rec: 34, bonus_rec_rb: 34, rec_yd: 251, rush_yd: 389, rush_td: 8, fum_lost: 1 }, "RB");
+    const wr = P({ rec: 10, bonus_rec_wr: 10, rec_yd: 100 }, "WR");
+    const te = P({ rec: 10, bonus_rec_te: 10, rec_yd: 100 }, "TE");
+    const asRb = P({ rec: 10, rec_yd: 100 }, "RB");
+    const qb = P({ rec: 3, pass_yd: 300, pass_td: 2, pass_int: 1 }, "QB");
+    // Distance and yardage bonuses come from their own counters only; season-long fields add nothing.
+    const longs = P({ rec: 0, rec_lng: 75, rush_lng: 60, rec_yd: 0, rush_yd: 250 }, "RB");
+    const counters = P({ rec_40p: 2, rec_td_40p: 1, rush_td_40p: 1, rush_td_50p: 1, bonus_rush_yd_100: 2, bonus_rush_yd_200: 1, bonus_rec_yd_200: 1, bonus_pass_yd_400: 1 }, "WR");
+    const withRec = P({ rec: 4, bonus_rec_rb: 4 }, "RB", { ...sc, rec: 0.5 });
+    const unknown = P({ rec: 0, bonus_rush_rec_yd_100: 3, pts_ppr: 200, pos_rank_ppr: 1 }, "RB");
+    const ranks = rows => D.competitionRanks(rows.map((pts, i) => ({ name: "p" + i, pts }))).map(r => r.rank).join(",");
+    // The board itself on a synthetic stats file and player file, both shapes Sleeper has answered with.
+    const players = { 1: { position: "RB", full_name: "Aa Alpha", team: "AAA" }, 2: { position: "RB", full_name: "Bb Beta", team: "BBB" },
+      3: { position: "RB", full_name: "Cc Gamma" }, 4: { position: "K", full_name: "Kicker" } };
+    const stats = { 1: { rec: 10, rush_yd: 100, pos_rank_ppr: 3 }, 2: { rec: 10, rush_yd: 100 }, 3: { rush_yd: 300, gp: 2 }, 4: { fgm: 9 } };
+    const B1 = D.rankingsBoard(stats, players, sc, new Map([["1", "Some team"]]));
+    const B2 = D.rankingsBoard(Object.entries(stats).map(([player_id, s]) => ({ player_id, stats: s })), players, sc);
+    const srch = D.rankSearch(B1, "QB", "beta");
+    return { rb, wr, te, asRb, qb, longs, counters, withRec, unknown,
+      t1: ranks([10, 9, 9, 7]), t2: ranks([10, 9.999, 9.996, 8]), t3: ranks([5, 5, 5]), t4: ranks([3, 1, 2]),
+      norm: D.normName("Ja'Marr  Chase") === D.normName("jamarr chase") && D.normName("Smith-Njigba") === "smithnjigba",
+      board: B1.RB.map(r => `${r.pid}:${r.rank}:${r.pts}:${r.pprRank}:${r.owner || "FA"}:${r.team}`).join(","),
+      same: JSON.stringify(B1.RB.map(r => [r.pid, r.rank, r.pts])) === JSON.stringify(B2.RB.map(r => [r.pid, r.rank, r.pts])),
+      noK: !B1.K && Object.keys(B1).join() === "QB,RB,WR,TE",
+      srch: srch && srch.matches.length === 0 && srch.elsewhere.map(x => `${x.pos}${x.n}`).join() };
+  });
+  check("formula: RB receptions earn bonus_rec_rb once (Sleeper's bonus_rec_rb counter not double-added) — 127.00", u.rb === 127, `${u.rb}`);
+  check("formula: WR and TE receptions earn a full point each", u.wr === 20 && u.te === 20, `${u.wr}/${u.te}`);
+  check("formula: the same line as an RB earns half a point a catch", u.asRb === 15, `${u.asRb}`);
+  check("formula: a QB's catches earn no position PPR bonus here", u.qb === 19, `${u.qb}`);
+  check("formula: rec_lng / rush_lng never become distance bonuses; yardage bonuses need their own counter", u.longs === 25, `${u.longs}`);
+  check("formula: distance and yardage bonus counters times their settings", u.counters === 2 + 1 + 1 + 1 + 2 + 3 + 3 + 2, `${u.counters}`);
+  check("formula: a non-zero rec setting adds to the position bonus rather than replacing it", u.withRec === 4, `${u.withRec}`);
+  check("formula: counters with no scoring setting (and Sleeper's own PPR totals) score nothing", u.unknown === 0, `${u.unknown}`);
+  check("ties: competition ranking 1,2,2,4", u.t1 === "1,2,2,4", u.t1);
+  check("ties: decided at the two-place precision shown (10, 9.999, 9.996 all tie)", u.t2 === "1,1,1,4", u.t2);
+  check("ties: an all-tied field shares #1 and unsorted input is ordered", u.t3 === "1,1,1" && u.t4 === "1,2,3", `${u.t3} ${u.t4}`);
+  check("search key ignores case, spaces and punctuation", u.norm);
+  check("synthetic board: ranks, ties, Sleeper rank, owner and FA all carried", u.board === "3:1:30:null:FA:FA,1:2:15:3:Some team:AAA,2:2:15:null:FA:BBB", u.board);
+  check("synthetic board: map and list stat shapes rank the same; only QB/RB/WR/TE kept", u.same && u.noK);
+  check("search at the wrong position points to where the name is", u.srch === "RB1", String(u.srch));
+}
+} catch (e) {
+  check(`group ran to completion: ${"Rankings: league scoring formula and competition ties"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+try {
+group("Rankings: tab, routing and live board");
+{
+  const jj = u => fetch(u).then(r => r.json());
+  const lid = await page.evaluate(() => window.__CCUBED.DB.seasons[0].leagueId);
+  const sstate = await jj("https://api.sleeper.app/v1/state/nfl");
+  const rSeason = String(sstate.season);
+  // An independent recompute in Node from Sleeper's own endpoints — nothing on the page is trusted for this.
+  const [rStats, rLeague] = await Promise.all([jj(`https://api.sleeper.app/v1/stats/nfl/regular/${rSeason}`), jj(`https://api.sleeper.app/v1/league/${lid}`)]);
+  const SS = rLeague.scoring_settings || {};
+  const indep = (s, pos) => { let t = 0; for (const k of Object.keys(SS)) { if (/^bonus_rec_(rb|wr|te)$/.test(k)) continue; t += (Number(s[k]) || 0) * SS[k]; }
+    return Math.round((t + (Number(s.rec) || 0) * (SS["bonus_rec_" + pos.toLowerCase()] || 0)) * 100) / 100; };
+
+  const rctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const rp = await rctx.newPage();
+  const rErr = [];
+  rp.on("pageerror", e => rErr.push(String(e)));
+  // Rankings is lazy: nothing is fetched until the tab is opened.
+  const fetched = [];
+  // (Only Rankings reads the season stat lines; the player file has other, deferred readers.)
+  rp.on("request", q => { if (/\/stats\/nfl\/regular\//.test(q.url())) fetched.push(q.url()); });
+  await rp.goto(BASE, { waitUntil: "domcontentloaded" });
+  await rp.waitForFunction(() => document.body.dataset.ready, null, { timeout: 90000 });
+  await rp.waitForTimeout(1500);
+  check("Rankings fetches nothing until the tab is opened", fetched.length === 0 && await rp.evaluate(() => !document.body.dataset.rankingsReady), fetched.join(","));
+  await rp.goto(BASE + "?t=rankings", { waitUntil: "domcontentloaded" });
+  await rp.waitForFunction(() => document.body.dataset.ready, null, { timeout: 90000 });
+  const routed = await rp.evaluate(() => ({ hash: location.hash, sel: document.querySelector('#tabs button[aria-selected="true"]')?.dataset.tab,
+    vis: [...document.querySelectorAll("#app > [data-panel]")].filter(x => !x.hidden).map(x => x.dataset.panel).join(","),
+    label: document.querySelector('#tabs button[data-tab="rankings"]')?.textContent }));
+  check("?t=rankings opens the Rankings tab", routed.sel === "rankings" && routed.vis === "rankings" && routed.hash === "#rankings", JSON.stringify(routed));
+  check("the tab is labelled Rankings", routed.label === "Rankings", routed.label);
+  await rp.waitForFunction(() => document.body.dataset.rankingsReady === "1" || document.body.dataset.rankingsReady === "error", null, { timeout: 90000 });
+  const rReady = await rp.evaluate(() => document.body.dataset.rankingsReady);
+  check("rankings load from Sleeper", rReady === "1", rReady);
+  const shell = await rp.evaluate(() => {
+    const p = document.querySelector('[data-panel="rankings"]'), card = p.querySelector("#rkTitle")?.closest(".rk-card");
+    const q = p.querySelector("#rkQ"), lab = p.querySelector('label[for="rkQ"]');
+    return { h: p.querySelector(".rk-intro h2")?.textContent, title: card && card.querySelector("#rkTitle").textContent,
+      ph: q && q.placeholder, label: lab && lab.textContent.trim(), inCard: !!(card && card.contains(q) && card.contains(lab)),
+      clear: !!(card && card.querySelector(".rk-clear")), chips: [...p.querySelectorAll(".rk-chips button")].map(b => b.textContent + ":" + b.getAttribute("aria-pressed")).join(","),
+      side: [...p.querySelectorAll(".rk-side h3, .rk-side h4")].map(h => h.textContent).join("|"),
+      text: p.textContent };
+  });
+  check("headline: The rank that counts.", shell.h === "The rank that counts.", shell.h);
+  check("Position leaderboard card holds the Search players field and its Clear control", shell.title === "Position leaderboard" && shell.inCard && shell.clear && shell.label === "Search players", JSON.stringify({ t: shell.title, i: shell.inCard, l: shell.label }));
+  check("the search field's placeholder is Search players", shell.ph === "Search players", shell.ph);
+  check("QB/RB/WR/TE tabs, RB selected by default", shell.chips === "QB:false,RB:true,WR:false,TE:false", shell.chips);
+  check("side cards: Your league. Your finish. and Across the league", shell.side === "Your league. Your finish.|Across the league", shell.side);
+  check("no other league's name on the tab", !/\bDFFL\b/i.test(shell.text));
+  const pp = pos => ((SS.rec || 0) + (SS["bonus_rec_" + pos] || 0)).toFixed(1);
+  check(`scoring card reads the league's settings (RB ${pp("rb")}, WR ${pp("wr")}, TE ${pp("te")} PPR)`,
+    [pp("rb"), pp("wr"), pp("te")].every(v => shell.text.includes(`${v} PPR`))
+    && (!SS.rec_40p || shell.text.includes(`40+ yd reception${SS.rec_40p > 0 ? "+" : ""}${SS.rec_40p} point`)));
+
+  // Every position: top 12, ranks match an independent recompute, Sleeper full PPR rank is pos_rank_ppr.
+  const board = await rp.evaluate(() => { const B = window.__CCUBED.rankingsState().board; return Object.fromEntries(Object.entries(B).map(([k, v]) => [k, v.map(r => ({ pid: r.pid, name: r.name, pts: r.pts, rank: r.rank, pprRank: r.pprRank, owner: r.owner }))])); });
+  for (const pos of ["QB", "RB", "WR", "TE"]) {
+    await rp.click(`.rk-chips button[data-pos="${pos}"]`);
+    const dom = await rp.evaluate(() => [...document.querySelectorAll("#rkList .rk-row")].map(r => ({ pid: r.dataset.pid, rank: Number(r.dataset.rank),
+      shown: Number(r.querySelector(".rk-rank").textContent), pts: Number(r.querySelector(".rk-num").textContent), ppr: r.querySelector("[data-ppr]").dataset.ppr,
+      pprTxt: r.querySelector("[data-ppr]").textContent })));
+    const pressed = await rp.evaluate(p => document.querySelector(`.rk-chips button[data-pos="${p}"]`).getAttribute("aria-pressed"), pos);
+    const all = board[pos];
+    const mine = all.map(r => ({ pid: r.pid, v: indep(rStats[r.pid] || {}, pos) }));
+    const rankOf = v => 1 + mine.filter(x => x.v > v).length;
+    const bad = dom.filter(d => { const v = indep(rStats[d.pid] || {}, pos); const sp = Number(rStats[d.pid]?.pos_rank_ppr);
+      return d.pts !== v || d.rank !== rankOf(v) || d.shown !== d.rank || String(Number.isFinite(sp) && sp > 0 ? sp : "") !== d.ppr; });
+    check(`${pos}: tab selects and shows the top 12`, pressed === "true" && dom.length === Math.min(12, all.length), `${pressed} ${dom.length}`);
+    check(`${pos}: every row's points and rank match an independent recompute; Sleeper full PPR # is pos_rank_ppr`, dom.length > 0 && bad.length === 0, JSON.stringify(bad.slice(0, 2)));
+    check(`${pos}: rows run in rank order`, dom.every((d, i) => !i || (d.rank >= dom[i - 1].rank && d.pts <= dom[i - 1].pts)));
+    check(`${pos}: comparator is labelled Sleeper full PPR, never half PPR`, dom.every(d => /Sleeper full PPR/.test(d.pprTxt) && !/half/i.test(d.pprTxt)));
+    const allBad = mine.filter((m, i) => m.v !== all[i].pts || rankOf(m.v) !== all[i].rank).length;
+    check(`${pos}: the whole position universe (${all.length}) is ranked, not just the top 12`, all.length > 40 && allBad === 0, `${all.length} players, ${allBad} off`);
+  }
+  const fa = Object.fromEntries(Object.entries(board).map(([k, v]) => [k, v.filter(r => !r.owner).length]));
+  check("free agents are in the universe at every position", Object.values(fa).every(n => n > 10), JSON.stringify(fa));
+  const owned = Object.values(board).flat().filter(r => r.owner).length;
+  check("rostered players carry their team", owned > 0, `${owned}`);
+  check("live board uses competition ranks (a tie shares a rank and skips the next)", Object.values(board).every(v => v.every(r => r.rank === 1 + v.filter(x => x.pts > r.pts).length)));
+
+  // A uniquely named, well-ranked RB: hero above his own filtered row, both carrying his true league rank.
+  await rp.click('.rk-chips button[data-pos="RB"]');
+  const pick = board.RB.slice(2, 40).find(r => r.pts > 0 && Object.values(board).flat().filter(x => x.name === r.name).length === 1) || board.RB[0];
+  await rp.fill("#rkQ", pick.name);
+  const s1 = await rp.evaluate(() => {
+    const h = document.querySelector("#rkHero"), rows = [...document.querySelectorAll("#rkList .rk-row")];
+    const m = rows.find(r => r.dataset.pid === (h && h.dataset.pid));
+    return h && { pid: h.dataset.pid, big: h.querySelector(".rk-big").textContent, text: h.textContent.replace(/\s+/g, " "),
+      rowRank: m && Number(m.dataset.rank), match: !!(m && m.classList.contains("rk-match")),
+      above: !!(m && (h.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING) && h.getBoundingClientRect().bottom <= m.getBoundingClientRect().top),
+      heroPpr: h.querySelector(".rk-r [data-ppr]").dataset.ppr, status: document.querySelector("#rkStatus").textContent,
+      clearOn: !document.querySelector(".rk-clear").disabled };
+  });
+  const pickSleeper = Number(rStats[pick.pid]?.pos_rank_ppr);
+  check(`${pick.name}: the hero is above his matching row`, !!s1 && s1.above && s1.match, JSON.stringify(s1 && { a: s1.above, m: s1.match }));
+  check(`${pick.name}: hero leads with the big #rank, then TRUE LEAGUE RB RANK, then name`,
+    !!s1 && s1.pid === pick.pid && s1.big === `#${pick.rank}` && s1.text.indexOf(`#${pick.rank}`) < s1.text.search(/True league RB rank/i) && s1.text.search(/True league RB rank/i) < s1.text.indexOf(pick.name),
+    JSON.stringify(s1 && { big: s1.big, want: pick.rank }));
+  check(`${pick.name}: the filtered row keeps his real league rank (not re-ranked to 1)`, !!s1 && s1.rowRank === pick.rank, `${s1 && s1.rowRank} vs ${pick.rank}`);
+  check(`${pick.name}: hero shows league points, season to date and Sleeper full PPR pos_rank_ppr`,
+    !!s1 && s1.text.includes(pick.pts.toFixed(2)) && /League points/.test(s1.text) && /season to date/.test(s1.text) && /Sleeper full PPR RB/.test(s1.text)
+    && s1.heroPpr === (Number.isFinite(pickSleeper) && pickSleeper > 0 ? String(pickSleeper) : "") && !/half/i.test(s1.text), JSON.stringify(s1 && { ppr: s1.heroPpr, want: pickSleeper }));
+  check(`${pick.name}: status announces the match and Clear is enabled`, !!s1 && /matching RB/.test(s1.status) && s1.clearOn, s1 && s1.status);
+
+  // Multi-result search: the commonest surname among RBs; every match keeps its own rank, best first.
+  const counts = new Map();
+  for (const r of board.RB) { const k = r.name.split(" ").slice(-1)[0]; counts.set(k, (counts.get(k) || 0) + 1); }
+  const common = [...counts].sort((a, b) => b[1] - a[1])[0][0];
+  await rp.fill("#rkQ", common);
+  const multi = await rp.evaluate(() => ({ hero: document.querySelector("#rkHero")?.dataset.rank, rows: [...document.querySelectorAll("#rkList .rk-row")].map(r => Number(r.dataset.rank)) }));
+  check(`multi-match ("${common}"): hero is the best-ranked match and rows keep true ranks in order`,
+    multi.rows.length > 1 && Number(multi.hero) === multi.rows[0] && multi.rows.every((r, i) => !i || r >= multi.rows[i - 1]) && multi.rows.some(r => r > multi.rows.length), JSON.stringify(multi.rows.slice(0, 6)));
+
+  // A free agent is searchable.
+  const faRb = board.RB.find(r => !r.owner && r.pts > 0 && board.RB.filter(x => x.name === r.name).length === 1);
+  await rp.fill("#rkQ", faRb.name);
+  const faHero = await rp.evaluate(() => ({ pid: document.querySelector("#rkHero")?.dataset.pid, text: document.querySelector("#rkHero")?.textContent || "" }));
+  check(`a free agent (${faRb.name}, RB${faRb.rank}) is found by search and marked Free agent`, faHero.pid === faRb.pid && /Free agent/.test(faHero.text), JSON.stringify(faHero.pid));
+
+  // No results, then a match at another position, then Clear.
+  await rp.fill("#rkQ", "zzqxnobody");
+  const none = await rp.evaluate(() => ({ hero: !!document.querySelector("#rkHero"), rows: document.querySelectorAll("#rkList .rk-row").length, none: !!document.querySelector("#rkNone"), status: document.querySelector("#rkStatus").textContent }));
+  check("no results: no hero, no rows, a message and a status announcement", !none.hero && none.rows === 0 && none.none && /No RB matches/.test(none.status), JSON.stringify(none));
+  await rp.fill("#rkQ", pick.name);
+  await rp.click('.rk-chips button[data-pos="WR"]');
+  const sw = await rp.evaluate(() => ({ q: document.querySelector("#rkQ").value, btn: [...document.querySelectorAll("#rkNone [data-goto]")].map(b => b.dataset.goto).join(","), status: document.querySelector("#rkStatus").textContent }));
+  check("switching position keeps the query and points to positions where the name exists", sw.q === pick.name && sw.btn.includes("RB") && /No WR matches/.test(sw.status), JSON.stringify(sw));
+  if (await rp.$('#rkNone [data-goto="RB"]')) await rp.click('#rkNone [data-goto="RB"]');
+  check("the other-position shortcut switches the tab and shows the hero", await rp.evaluate(() => document.querySelector('.rk-chips [data-pos="RB"]').getAttribute("aria-pressed") === "true" && !!document.querySelector("#rkHero")));
+  await rp.click(".rk-clear");
+  const cleared = await rp.evaluate(() => ({ q: document.querySelector("#rkQ").value, focus: document.activeElement && document.activeElement.id, hero: !!document.querySelector("#rkHero"),
+    rows: [...document.querySelectorAll("#rkList .rk-row")].map(r => Number(r.dataset.rank)), dis: document.querySelector(".rk-clear").disabled }));
+  check("Clear empties the field, returns focus to it and restores the top-12 leaderboard", cleared.q === "" && cleared.focus === "rkQ" && !cleared.hero && cleared.rows.length === Math.min(12, board.RB.length) && cleared.rows[0] === 1 && cleared.dis, JSON.stringify(cleared));
+  await rp.fill("#rkQ", pick.name);
+  await rp.press("#rkQ", "Escape");
+  check("Escape in the field clears it too", await rp.evaluate(() => document.querySelector("#rkQ").value === "" && !document.querySelector("#rkHero")));
+  const leaders = await rp.evaluate(() => [...document.querySelectorAll("[data-lead]")].map(d => d.dataset.lead + ":" + d.querySelector("strong")?.textContent).join("|"));
+  check("Across the league shows each position's #1 in league scoring", leaders === ["QB", "RB", "WR", "TE"].map(p => `${p}:${board[p][0].name}`).join("|"), leaders);
+
+  // A hash load lands on the tab.
+  const hp = await rctx.newPage();
+  await hp.goto(BASE + "#rankings", { waitUntil: "domcontentloaded" });
+  await hp.waitForFunction(() => document.body.dataset.ready, null, { timeout: 90000 });
+  check("#rankings opens the Rankings tab", await hp.evaluate(() => !document.querySelector('[data-panel="rankings"]').hidden && document.querySelector('#tabs button[data-tab="rankings"]').getAttribute("aria-selected") === "true"));
+  await hp.close();
+  check("Rankings raised no page errors", rErr.length === 0, rErr.slice(0, 2).join(" | "));
+
+  // Phone: no horizontal overflow, text at least 11px, the hero unclipped.
+  for (const w of [390, 1280]) {
+    await rp.setViewportSize({ width: w, height: 900 });
+    await rp.fill("#rkQ", pick.name);
+    const lay = await rp.evaluate(() => {
+      const p = document.querySelector('[data-panel="rankings"]'), vw = document.documentElement.clientWidth;
+      const over = [...p.querySelectorAll("*")].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > vw + 1 || r.left < -1); }).map(e => e.className || e.tagName);
+      const small = [...p.querySelectorAll("*")].filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && !e.closest(".rk-sr") && parseFloat(getComputedStyle(e).fontSize) < 11).map(e => e.className || e.tagName);
+      const h = p.querySelector("#rkHero .rk-big"), hr = h.getBoundingClientRect();
+      const twoCol = (() => { const a = p.querySelector(".rk-primary").getBoundingClientRect(), b = p.querySelector(".rk-side").getBoundingClientRect(); return b.left >= a.right - 1; })();
+      return { doc: document.documentElement.scrollWidth <= vw, over: over.slice(0, 4), small: small.slice(0, 4), clipped: h.scrollWidth > h.clientWidth + 1 || hr.right > vw, twoCol };
+    });
+    check(`${w}px: no horizontal overflow on Rankings`, lay.doc && lay.over.length === 0, JSON.stringify(lay.over));
+    check(`${w}px: no Rankings text under 11px`, lay.small.length === 0, JSON.stringify(lay.small));
+    check(`${w}px: the hero rank is unclipped`, !lay.clipped);
+    check(`${w}px: ${w >= 800 ? "two columns" : "stacked columns"}`, w >= 800 ? lay.twoCol : !lay.twoCol);
+  }
+  await rctx.close();
+}
+} catch (e) {
+  check(`group ran to completion: ${"Rankings: tab, routing and live board"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
 }
 
 /* ================================================== the path tabs ===== */
