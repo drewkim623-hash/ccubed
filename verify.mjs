@@ -83,7 +83,7 @@ check("__CCUBED internals exposed", await page.evaluate(() => !!window.__CCUBED)
 }
 try {
 group("Tabs");
-var EXPECT = ["home", "scores", "managers", "records", "matchups", "power", "odds", "injuries", "standings", "tiebreakers", "picture", "toilet", "draft", "trades", "recaps"];
+var EXPECT = ["home", "scores", "managers", "records", "matchups", "power", "odds", "injuries", "standings", "tiebreakers", "picture", "toilet", "playoff-path", "toilet-path", "draft", "trades", "recaps"];
 check("every tab present and in order", JSON.stringify(meta.tabs) === JSON.stringify(EXPECT), meta.tabs.join(","));
 for (const id of EXPECT) {
   await page.click(`#tabs button[data-tab="${id}"]`);
@@ -8514,6 +8514,346 @@ group("Safety: nothing points at another league");
 
 } catch (e) {
   check(`group ran to completion: ${"Safety: nothing points at another league"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+/* ================================================== the path tabs ===== */
+// Path to Playoffs / Path to Toilet Bowl: the exact 2^games walk, its tier
+// grid, Games that matter / Bottom-N watch, Root for…, the Final state and the
+// Playoff Picture's Long shot chips. Fixtures are synthetic or read off the
+// live league's own settings (leagueRules) — never another league's teams.
+try {
+group("Path tabs: shell, links and lazy compute");
+{
+  const nav = await page.evaluate(() => {
+    const tabs = [...document.querySelectorAll("#tabs button")].map(b => b.dataset.tab);
+    const has = (panel, sel) => !!document.querySelector(`[data-panel="${panel}"] ${sel}`);
+    const link = id => { const a = document.querySelector(`[data-path-link="${id}"] a`); return a ? { href: a.getAttribute("href"), text: a.textContent } : null; };
+    return { tabs, after: tabs.indexOf("playoff-path") === tabs.indexOf("toilet") + 1 && tabs.indexOf("toilet-path") === tabs.indexOf("toilet") + 2,
+      labels: ["playoff-path", "toilet-path"].map(id => document.querySelector(`#tabs button[data-tab="${id}"]`)?.textContent),
+      playoffTab: has("playoff-path", "#playoffPathHost") && has("playoff-path", "#byePathHost") && has("playoff-path", "#playoffGamesHost") && !has("playoff-path", "#bowlPathHost"),
+      toiletTab: has("toilet-path", "#bowlPathHost") && has("toilet-path", "#bowlGamesHost") && has("toilet-path", "#toiletEscapeHost") && !has("toilet-path", "#playoffPathHost"),
+      toggle: [...document.querySelectorAll('[data-panel="playoff-path"] .pa-tog button')].map(b => b.textContent),
+      pictureLink: link("playoff-path"), toiletLink: link("toilet-path"),
+      linkHomes: [document.querySelector('[data-path-link="playoff-path"]')?.closest("[data-panel]")?.dataset.panel, document.querySelector('[data-path-link="toilet-path"]')?.closest("[data-panel]")?.dataset.panel] };
+  });
+  check("the two path tabs sit right after Toilet Bowl, in order", nav.after && nav.labels.join("|") === "Path to Playoffs|Path to Toilet Bowl", JSON.stringify(nav.tabs));
+  check("Path to Playoffs holds the playoff and bye paths and the games; Path to Toilet Bowl the bowl path, its watch and last place",
+    nav.playoffTab && nav.toiletTab && nav.toggle.join("|") === "Playoffs|First-round bye", JSON.stringify(nav));
+  check("Playoff Picture and Toilet Bowl each link to their path tab by hash",
+    nav.pictureLink?.href === "#playoff-path" && /Path to Playoffs/.test(nav.pictureLink?.text || "") && nav.toiletLink?.href === "#toilet-path"
+    && /Path to Toilet Bowl/.test(nav.toiletLink?.text || "") && nav.linkHomes.join() === "picture,toilet", JSON.stringify(nav));
+  // Playoffs / First-round bye toggle: one race's grid at a time, both kept in the DOM.
+  const tog = await page.evaluate(() => {
+    const t = document.querySelector('[data-panel="playoff-path"] .pa-tog'), po = document.querySelector("#playoffPathHost"), by = document.querySelector("#byePathHost");
+    const at = () => ({ po: po.hidden, by: by.hidden, pressed: [...t.querySelectorAll("button")].map(b => b.getAttribute("aria-pressed")).join() });
+    const a = at(); t.querySelector('[data-race="bye"]').click(); const b = at(); t.querySelector('[data-race="playoff"]').click(); const c = at();
+    return { a, b, c };
+  });
+  check("Playoffs / First-round bye toggle swaps the grid (both stay in the DOM)", !tog.a.po && tog.a.by && tog.b.po && !tog.b.by && tog.b.pressed === "false,true"
+    && !tog.c.po && tog.c.by && tog.c.pressed === "true,false", JSON.stringify(tog));
+}
+{
+  // A fresh home page walks nothing; Playoff Picture alone never runs the detail pass.
+  const lz = await ctx.newPage();
+  await lz.goto(BASE, { waitUntil: "domcontentloaded" });
+  await lz.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 90000 });
+  await lz.waitForTimeout(500);
+  const home = await lz.evaluate(() => ({ paths: document.body.dataset.pathsReady || null, PS: window.__PATHS !== undefined, detail: document.body.dataset.pathsDetail || null }));
+  check("home load: no path walk, no path detail", !home.paths && !home.PS && !home.detail, JSON.stringify(home));
+  await lz.click('#tabs button[data-tab="picture"]');
+  await lz.waitForFunction(() => document.body.dataset.pictureReady, null, { timeout: 120000 });
+  await lz.waitForTimeout(400);
+  const pic = await lz.evaluate(() => ({ detail: document.body.dataset.pathsDetail || null, draw: !!window.__PATH_DRAW }));
+  check("Playoff Picture alone never draws the path tabs (only the cheap long-shot tally may run)", !pic.detail && !pic.draw, JSON.stringify(pic));
+  await lz.click('[data-path-link="playoff-path"] a');
+  await lz.waitForTimeout(300);
+  const via = await lz.evaluate(() => ({ hash: location.hash, sel: document.querySelector('#tabs button[aria-selected="true"]')?.dataset.tab,
+    visible: !document.querySelector('[data-panel="playoff-path"]').hidden }));
+  check("the Playoff Picture's link opens Path to Playoffs", via.hash === "#playoff-path" && via.sel === "playoff-path" && via.visible, JSON.stringify(via));
+  await lz.close();
+}
+// Fresh pages booted straight on each path tab's hash: the tab opens and draws without a Playoff Picture visit.
+var pathLive = {};
+for (const hash of ["playoff-path", "toilet-path"]) {
+  const direct = await ctx.newPage();
+  await direct.goto(`${BASE}/#${hash}`, { waitUntil: "domcontentloaded" });
+  const done = await direct.waitForFunction(() => document.body.dataset.pathsDetail === "1" || document.body.dataset.pathsReady === "empty"
+    || document.body.dataset.pathsReady === "error" || document.body.dataset.pictureReady === "error", null, { timeout: 240000 }).then(() => true).catch(() => false);
+  const st = await direct.evaluate(h => {
+    const p = document.querySelector(`[data-panel="${h}"]`), host = document.querySelector(h === "playoff-path" ? "#playoffPathHost" : "#bowlPathHost");
+    const PP = window.__PICTURE && window.__PICTURE.full, D = window.__CCUBED;
+    return { ready: document.body.dataset.pathsReady || null, detail: document.body.dataset.pathsDetail || null, final: document.body.dataset.pathsFinal === "1",
+      visible: !!p && !p.hidden, picVisited: !document.querySelector('[data-panel="picture"]').hidden,
+      text: host ? host.textContent.replace(/\s+/g, " ").slice(0, 400) : "", tiers: host ? [...host.querySelectorAll(".pa-tier")].map(s => s.dataset.tier) : [],
+      rows: host ? host.querySelectorAll(".pa-row").length : 0, games: window.__PATHS ? window.__PATHS.games : null, PSnull: window.__PATHS === null,
+      rules: PP ? { P: PP.rules.playoffTeams, B: PP.rules.byes, NB: PP.rules.bowlByes, N: PP.rows.length } : null,
+      bottom: PP ? D.pathBottom(PP.rules, PP.rows.length) : null };
+  }, hash);
+  pathLive[hash] = st;
+  check(`#${hash} direct link: the tab opens and its paths draw (no Playoff Picture visit)`, done && st.visible && !st.picVisited
+    && (st.ready === "1" || st.ready === "empty"), JSON.stringify({ ...st, text: st.text.slice(0, 160) }));
+  if (st.ready === "1" && !st.final && !st.PSnull && (hash === "playoff-path" || (st.bottom && st.bottom.nb)))
+    check(`#${hash}: one row per team in the tier grid`, st.rows === (st.rules ? st.rules.N : -1), JSON.stringify({ rows: st.rows, rules: st.rules }));
+  if (hash === "toilet-path" && st.bottom && st.bottom.nb)
+    check("#toilet-path: the bowl's words carry its bottom count from leagueRules (number word, no fixed seeds)",
+      st.text.includes(st.bottom.bot) && [...st.text.matchAll(/[Ss]eeds (\d+)(?:–| and )(\d+)/g)].every(m => `seeds ${m[1]}–${m[2]}` === st.bottom.seeds), JSON.stringify({ bottom: st.bottom, text: st.text.slice(0, 200) }));
+  await direct.close();
+}
+} catch (e) {
+  check(`group ran to completion: ${"Path tabs: shell"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+try {
+group("Path tabs: the exact walk against node's LeagueTiebreak (synthetic, league-settings shaped)");
+{
+  const nodeTB = await (async () => { await import(new URL("./tiebreak.js", import.meta.url).href); return globalThis.LeagueTiebreak; })();
+  // The league's own shape: teams, divisions, playoff teams, byes and bowl byes from leagueRules.
+  const shape = await page.evaluate(() => {
+    const D = window.__CCUBED, s = D.DB.seasons[0], r = D.leagueRules(s);
+    const divs = s.rosters.map(x => s.divOf && s.divOf.get(x.roster_id)).map(d => d == null ? 1 : d);
+    return { N: s.rosters.length, divs, P: r.playoffTeams, B: r.byes, NB: r.bowlByes, bowlTeams: r.bowlTeams };
+  });
+  check("leagueRules gives the walk a full shape (teams, playoff spots, byes, bowl byes)", shape.N > shape.P && shape.P > 0 && shape.NB != null && shape.bowlTeams === shape.N - shape.P, JSON.stringify(shape));
+  // Node's brute force: every outcome seeded with LeagueTiebreak.tieOrder, the team's points pushed to the top and the bottom.
+  const brute = ({ teams, H, remaining, P, B, NB }) => {
+    const N = teams.length, R = remaining.length, div = i => teams[i].div, all = teams.map((_, i) => i);
+    const seedSets = (W, PF, Hm) => {
+      const tOrd = list => nodeTB.tieOrder(list, W, PF, Hm, div, all);
+      const ds = [...new Set(teams.map(t => t.div))].sort((a, b) => a - b);
+      const champs = tOrd(ds.map(d => tOrd(all.filter(i => div(i) === d))[0]).filter(i => i != null));
+      const rest = tOrd(all.filter(i => !champs.includes(i))), wilds = Math.max(0, P - champs.length);
+      const seeds = [...champs, ...rest.slice(0, wilds)], order = [...champs, ...rest];
+      const bowl = rest.slice(wilds);
+      return [new Set(seeds), new Set(order.slice(0, Math.min(B, P))), new Set(NB > 0 && bowl.length >= NB ? bowl.slice(-NB) : [])];
+    };
+    const tl = [0, 1, 2].map(() => teams.map(() => new Map()));
+    for (let m = 0; m < 2 ** R; m++) {
+      const W = teams.map(t => t.w), Hm = H.map(r => r.slice());
+      remaining.forEach(([a, b], g) => { if ((m >> g) & 1) { W[a]++; Hm[a][b]++; } else { W[b]++; Hm[b][a]++; } });
+      for (let i = 0; i < N; i++) {
+        const own = remaining.map(([a, b], g) => ((a === i && (m >> g) & 1) || (b === i && !((m >> g) & 1))) ? 1 : (a === i || b === i) ? 0 : null).filter(x => x != null);
+        const wins = own.reduce((s, x) => s + x, 0);
+        const PFh = teams.map((t, j) => j === i ? 1e9 : t.pf), PFl = teams.map((t, j) => j === i ? -1e9 : t.pf);
+        const hi = seedSets(W, PFh, Hm), lo = seedSets(W, PFl, Hm);
+        for (let k = 0; k < 3; k++) {
+          const v = hi[k].has(i) && lo[k].has(i) ? 2 : hi[k].has(i) || lo[k].has(i) ? 1 : 0;
+          const x = tl[k][i].get(wins) || { tot: 0, yes: 0, pts: 0 };
+          x.tot++; if (v === 2) x.yes++; else if (v === 1) x.pts++;
+          tl[k][i].set(wins, x);
+        }
+      }
+    }
+    return tl;
+  };
+  // Deterministic random leagues on the league's shape, each with a few games left (2^R, exact).
+  let seedN = 20261129;
+  const rnd = () => { seedN = (seedN * 1103515245 + 12345) % 2147483648; return seedN / 2147483648; };
+  const leagues = [];
+  for (let L = 0; L < 3; L++) {
+    const N = shape.N, R = [6, 5, 4][L];
+    const teams = Array.from({ length: N }, (_, i) => ({ rid: 100 + i, div: shape.divs[i], w: Math.floor(rnd() * 3) + 5, pf: Math.round(1200 + rnd() * 400) + i / 10 }));
+    const H = Array.from({ length: N }, () => new Array(N).fill(0));
+    for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (rnd() < 0.5) { if (rnd() < 0.5) H[a][b]++; else H[b][a]++; }
+    const used = new Set(), remaining = [];
+    while (remaining.length < R) { const a = Math.floor(rnd() * N), b = Math.floor(rnd() * N); if (a === b) continue; const k = `${Math.min(a, b)}-${Math.max(a, b)}-${remaining.length < R / 2 ? 1 : 2}`; if (used.has(k)) continue; used.add(k); remaining.push([a, b, remaining.length < R / 2 ? 13 : 14]); }
+    leagues.push({ teams, H, remaining });
+  }
+  const walks = await page.evaluate(async ({ leagues, shape }) => {
+    const D = window.__CCUBED, out = [];
+    for (const L of leagues) {
+      const PS = await D.pathScenarios({ ...L, playoffTeams: shape.P, byes: shape.B, bowlByes: shape.NB });
+      out.push({ outcomes: PS.outcomes, games: PS.games, teams: PS.teams.map(t => ({ playoff: t.playoff, bye: t.bye, bowlBye: t.bowlBye })) });
+    }
+    return out;
+  }, { leagues, shape });
+  let bad = [];
+  leagues.forEach((L, li) => {
+    const tl = brute({ ...L, P: shape.P, B: shape.B, NB: shape.NB });
+    const w = walks[li];
+    if (w.outcomes !== 2 ** L.remaining.length) bad.push(`L${li} outcomes ${w.outcomes}`);
+    ["playoff", "bye", "bowlBye"].forEach((k, ki) => w.teams.forEach((t, i) => t[k].forEach(x => {
+      const b = tl[ki][i].get(x.wins) || { tot: 0, yes: 0, pts: 0 };
+      if (b.tot !== x.tot || b.yes !== x.yes || b.pts !== x.pts) bad.push(`L${li} ${k} team ${i} ${x.wins}-${x.of - x.wins}: walk ${x.yes}/${x.pts}/${x.tot} brute ${b.yes}/${b.pts}/${b.tot}`);
+    })));
+  });
+  check("pathScenarios tallies match a node brute force on LeagueTiebreak.tieOrder (playoff, bye and bottom-N, every own record)", !bad.length, bad.slice(0, 5).join("; "));
+  // The fast seeder against tieOrder + seedField on random outcomes.
+  const seederAgree = await page.evaluate(({ shape }) => {
+    const D = window.__CCUBED, N = shape.N, div = shape.divs, bad = [];
+    let s = 7; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    const seed = D.makePathSeeder(N, div, shape.P, shape.B, shape.NB);
+    for (let k = 0; k < 400; k++) {
+      const W = new Float64Array(N), PF = new Array(N), Hm = new Float64Array(N * N);
+      for (let i = 0; i < N; i++) { W[i] = Math.floor(rnd() * 5) + 4; PF[i] = 1000 + rnd() * 300; }
+      for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (rnd() < 0.4) { if (rnd() < 0.5) Hm[a * N + b]++; else Hm[b * N + a]++; }
+      const pfOrder = [...Array(N).keys()].sort((a, b) => PF[b] - PF[a]);
+      const inS = new Uint8Array(N), bowlS = new Uint8Array(N), topS = new Uint8Array(N);
+      seed(pfOrder, W, Hm, inS, bowlS, topS);
+      const tOrd = list => D.tieOrder(list, Array.from(W), PF, Hm, i => div[i]);
+      const rank = tOrd([...Array(N).keys()]), f = D.seedField(rank, i => div[i], shape.P, tOrd);
+      const order = [...f.seeds, ...rank.filter(i => !f.seeds.includes(i))], bowl = order.slice(shape.P);
+      const wantBowl = new Set(shape.NB > 0 && bowl.length >= shape.NB ? bowl.slice(-shape.NB) : []);
+      for (let i = 0; i < N; i++) {
+        if (!!inS[i] !== f.seeds.includes(i) || !!topS[i] !== order.slice(0, shape.B).includes(i) || !!bowlS[i] !== wantBowl.has(i)) { bad.push(k); break; }
+      }
+    }
+    return bad;
+  }, { shape });
+  check("makePathSeeder agrees with tieOrder + seedField on 400 random outcomes (seeds, first-round byes, the bowl's bottom N)", !seederAgree.length, seederAgree.slice(0, 5).join(","));
+  check("the walk refuses to enumerate more than PATH_MAX_GAMES games", await page.evaluate(async () => {
+    const D = window.__CCUBED, N = 4, teams = Array.from({ length: N }, (_, i) => ({ rid: i, div: 1 + (i % 2), w: 0, pf: 0 }));
+    const remaining = Array.from({ length: D.PATH_MAX_GAMES + 1 }, (_, k) => [k % N, (k + 1) % N, 1 + Math.floor(k / 2)]);
+    return (await D.pathScenarios({ teams, H: teams.map(() => new Array(N).fill(0)), remaining, playoffTeams: 2 })) === null;
+  }));
+}
+} catch (e) {
+  check(`group ran to completion: ${"Path tabs: exact walk"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+
+try {
+group("Path tabs: tier grid, hero, games, strengths and Root for… (synthetic)");
+{
+  const syn = await page.evaluate(async () => {
+    const D = window.__CCUBED, s = D.DB.seasons[0], uids = [...s.uidOf.values()];
+    // Six teams, three divisions, three playoff spots, one first-round bye; the bowl's byes vary below.
+    const teams = [{ rid: 1, div: 1, w: 9, pf: 1500 }, { rid: 2, div: 1, w: 6, pf: 1400 }, { rid: 3, div: 2, w: 7, pf: 1450 },
+      { rid: 4, div: 2, w: 6, pf: 1300 }, { rid: 5, div: 3, w: 5, pf: 1350 }, { rid: 6, div: 3, w: 4, pf: 1200 }];
+    const N = teams.length, H = teams.map(() => new Array(N).fill(0));
+    const remAll = [[0, 1, 13], [2, 3, 13], [4, 5, 13], [0, 2, 14], [1, 4, 14], [3, 5, 14]];
+    const mkPP = (nb, PS) => ({ rules: { playoffTeams: 3, byes: 1, bowlByes: nb }, order: [0, 2, 4, 1, 3, 5],
+      rows: teams.map((t, i) => ({ i, rid: t.rid, uid: uids[i % uids.length], w: t.w, l: 13 - t.w, t: 0, todaySeed: [1, 4, 2, 5, 3, 6][i],
+        playoff: [1, .4, .9, .3, .5, .02][i], bye: [.9, 0, .1, 0, 0, 0][i], bowlBye: [0, .3, 0, .4, .2, .9][i] })) });
+    const out = {};
+    for (const [label, rem] of [["two", remAll], ["one", remAll.slice(3)], ["zero", []]]) {
+      const PS = rem.length ? await D.pathScenarios({ teams, H, remaining: rem, playoffTeams: 3, byes: 1, bowlByes: 2 }) : null;
+      const PP = mkPP(2, PS);
+      const hosts = ["playoff", "bye", "bowl"].map(() => { const h = document.createElement("div"); document.body.appendChild(h); return h; });
+      if (!rem.length) {
+        const F = D.pathFinal({ teams, H, playoffTeams: 3, byes: 1, bowlByes: 2 });
+        ["playoff", "bye", "bowl"].forEach((m, k) => D.renderPathsFinal(hosts[k], F, PP, m));
+        out[label] = { final: hosts.map(h => ({ head: h.querySelector("h2")?.textContent || "", sel: h.querySelector("[data-final]")?.dataset.final,
+          n: h.querySelectorAll(".pa-settled [data-rid]").length, text: h.textContent.replace(/\s+/g, " ") })), F: { playoff: F.playoff, bye: F.bye, bowlBye: F.bowlBye } };
+        hosts.forEach(h => h.remove());
+        continue;
+      }
+      const det = await D.pathDetails(PS), sw = await D.pathSwings(PS);
+      ["playoff", "bye", "bowl"].forEach((m, k) => D.renderPaths(hosts[k], PS, PP, m, det));
+      const gp = document.createElement("div"), gb = document.createElement("div"); document.body.append(gp, gb);
+      D.renderPathGames(gp, PS, PP, "playoff", sw); D.renderPathGames(gb, PS, PP, "bowl", sw);
+      const grid = h => ({ tiers: [...h.querySelectorAll(".pa-tier")].map(x => x.dataset.tier), eyes: [...h.querySelectorAll(".pa-tier > .pp-eye")].map(x => x.textContent),
+        rows: [...h.querySelectorAll(".pa-row")].map(r => ({ rid: r.dataset.rid, tier: r.dataset.tier, cells: r.querySelectorAll(".pa-c").length,
+          slices: [...r.querySelectorAll(".pa-c")].map(c => c.querySelectorAll(".pa-sl").length), kinds: [...r.querySelectorAll(".pa-c .pa-sl")].map(x => x.dataset.kind) })),
+        text: h.textContent.replace(/\s+/g, " ") });
+      const g = hosts.map(grid);
+      // Tap the first team: hero + full card open; tap a record cell: its line is highlighted.
+      const row = hosts[0].querySelector(".pa-row"), rb = row.querySelector(".pa-rb"); rb.click();
+      const opened = { hidden: row.querySelector(".pa-x").hidden, exp: rb.getAttribute("aria-expanded"), hero: !!row.querySelector(".pa-x .pp-hero .pa-hpct b"),
+        bar: row.querySelectorAll(".pa-x .pa-ob > span").length, card: !!row.querySelector(".pa-x .pa-card ul.pa-lines > li"), mus: row.querySelectorAll(".pa-x .pa-mu").length };
+      const cell = row.querySelector(".pa-c"); cell.click();
+      opened.hl = !!row.querySelector("ul.pa-lines > li.pa-hl");
+      const games = h => ({ title: h.querySelector("summary h2")?.textContent, weeks: [...h.querySelectorAll(".pa-gw")].map(d => ({ wk: d.dataset.wk, open: d.open, n: d.querySelectorAll(".pa-game").length })),
+        strs: [...new Set([...h.querySelectorAll(".pp-mg[data-str]")].map(x => x.textContent.trim()))],
+        pct: /\d%/.test([...h.querySelectorAll(".pa-gw, .pa-root")].map(x => x.textContent).join(" ")),
+        picks: h.querySelectorAll(".pa-pick button").length, roots: h.querySelectorAll(".pa-root").length, shown: h.querySelectorAll(".pa-root:not([hidden])").length,
+        races: [...new Set([...h.querySelectorAll(".pa-rr")].map(x => x.dataset.race))], reasons: [...h.querySelectorAll(".pa-rr")].slice(0, 2).map(x => x.textContent) });
+      const G = [games(gp), games(gb)];
+      // Root for…: picking a team shows its list alone.
+      const pick = gp.querySelectorAll(".pa-pick button")[1]; pick.click();
+      G[0].afterPick = { shown: [...gp.querySelectorAll(".pa-root:not([hidden])")].map(r => r.dataset.i), pressed: pick.getAttribute("aria-pressed") };
+      // Every race a team is in is listed with its reason (brute: pathRootFor on the swings).
+      const races = D.pathRaces("playoff", 1, 2);
+      const rootCover = PP.order.every(i => { const L = D.pathRootFor(sw, races, i); const el = gp.querySelector(`.pa-root[data-i="${i}"]`);
+        return L.every(x => el.querySelector(`li[data-g="${x.g}"][data-w="${x.w}"]`) && x.es.every(e => el.querySelector(`li[data-g="${x.g}"] .pa-rr[data-race="${e.race}"][data-str="${e.str}"]`))); });
+      // Bottom-one words: the same walk with a single bowl bye.
+      const one = document.createElement("div"); document.body.appendChild(one);
+      const PS1 = await D.pathScenarios({ teams, H, remaining: rem, playoffTeams: 3, byes: 1, bowlByes: 1 });
+      D.renderPaths(one, PS1, mkPP(1, PS1), "bowl", await D.pathDetails(PS1));
+      out[label] = { g, opened, G, rootCover, races, oneText: one.textContent.replace(/\s+/g, " "), games: PS.games, outcomes: PS.outcomes,
+        lock0: D.pathTierOf(PS.teams[0].playoff, "playoff"), bye0: D.pathTierOf(PS.teams[0].bye, "bye") };
+      [...hosts, gp, gb, one].forEach(h => h.remove());
+    }
+    return out;
+  });
+  const two = syn.two, one = syn.one, zero = syn.zero;
+  const tierIds = { playoff: ["lock", "control", "help", "long", "out"], bye: ["lock", "control", "help", "long", "out"], bowl: ["lock", "danger", "could", "out"] };
+  check("synthetic 2 weeks left: 2^6 outcomes walked", two.games === 6 && two.outcomes === 64, JSON.stringify([two.games, two.outcomes]));
+  check("tier grid: only the mode's tiers, every team in exactly one", two.g.every((x, k) => x.tiers.every(t => tierIds[["playoff", "bye", "bowl"][k]].includes(t)) && x.rows.length === 6),
+    JSON.stringify(two.g.map(x => x.tiers)));
+  check("tier grid: one cell per own record (games + 1), each with ≥1 slice of a known kind", two.g.every(x => x.rows.every(r => r.cells >= 1 && r.slices.every(n => n >= 1)
+    && r.kinds.every(k => ["yes", "no", "help", "pts"].includes(k)))), JSON.stringify(two.g[0].rows.slice(0, 2)));
+  check("tier grid: a team with two own games left has three record cells", two.g[0].rows.every(r => r.cells === 3), JSON.stringify(two.g[0].rows.map(r => r.cells)));
+  check("bowl tab: words read as a bad outcome with the number from bowlByes (bottom two)", /bottom two/.test(two.g[2].text) && !/Needs help/.test(two.g[2].text)
+    && two.g[2].eyes.every(e => !/Needs help|Long shot/.test(e)), two.g[2].eyes.join(" | "));
+  check("bowl tab with one bowl bye says bottom one", /bottom one/.test(two.oneText) && !/bottom two/.test(two.oneText), two.oneText.slice(0, 200));
+  check("synthetic: clinched a playoff spot but not the bye — Clinched on Playoffs, not on First-round bye", two.lock0 === "lock" && two.bye0 !== "lock"
+    && two.g[0].rows.find(r => r.rid === "1")?.tier === "lock" && two.g[1].rows.find(r => r.rid === "1")?.tier !== "lock", JSON.stringify([two.lock0, two.bye0]));
+  check("tapping a team opens its hero (big sim %, outcome bar, top results) above the full path card; a record highlights its line",
+    !two.opened.hidden && two.opened.exp === "true" && two.opened.hero && two.opened.bar === 3 && two.opened.card && two.opened.mus <= 3 && two.opened.hl, JSON.stringify(two.opened));
+  check("Games that matter / Bottom-two watch: weeks nested, current week open, later ones closed",
+    two.G[0].title === "Games that matter" && two.G[1].title === "Bottom-two watch" && two.G.every(x => x.weeks.length === 2 && x.weeks[0].open && !x.weeks[1].open && x.weeks.every(w => w.n === 3)),
+    JSON.stringify(two.G.map(x => [x.title, x.weeks])));
+  check("strength labels are scenario counts only: MUST / ▲▲ / ▲, never a %", two.G.every(x => x.strs.every(t => ["MUST", "▲▲", "▲"].includes(t)) && !x.pct), JSON.stringify(two.G.map(x => x.strs)));
+  check("Root for…: one picker button and list per team, one shown, picking swaps it", two.G[0].picks === 6 && two.G[0].roots === 6 && two.G[0].shown === 1
+    && two.G[0].afterPick.shown.length === 1 && two.G[0].afterPick.pressed === "true", JSON.stringify(two.G[0].afterPick));
+  check("Root for… covers every race a team is still in (playoff spot, first-round bye, staying out of the bottom N) with the reason",
+    two.rootCover && two.races.join() === "playoff,bye,bowlBye" && two.G[0].races.every(r => two.races.includes(r)), JSON.stringify([two.races, two.G[0].races, two.G[0].reasons]));
+  check("synthetic 1 week left: 2^3 outcomes, one week of games, open", one.games === 3 && one.outcomes === 8 && one.G.every(x => x.weeks.length === 1 && x.weeks[0].open)
+    && one.g[0].rows.every(r => r.cells === 2), JSON.stringify([one.games, one.G.map(x => x.weeks)]));
+  check("synthetic 0 weeks left: the Final state — who made it, the bye and the bottom two, in seed order",
+    zero.final.every(x => / · Final/.test(x.head)) && zero.final.map(x => x.sel).join() === "playoff,bye,bowl"
+    && zero.final[0].n === 3 && zero.final[1].n === 1 && zero.final[2].n === 2 && /bottom two/.test(zero.final[2].text) && !/seeds 11–12/.test(zero.final[2].text),
+    JSON.stringify(zero.final.map(x => [x.head, x.n])));
+}
+{
+  // A team alive only through a points-for tie: Needs help before the walk, Long shot after.
+  const ls = await page.evaluate(async () => {
+    const D = window.__CCUBED;
+    const teams = [{ rid: 1, div: 1, w: 5, pf: 1000 }, { rid: 2, div: 1, w: 3, pf: 900 }, { rid: 3, div: 2, w: 5, pf: 950 }, { rid: 4, div: 2, w: 2, pf: 800 }];
+    const remaining = [[3, 0, 12], [1, 2, 12]];
+    const c = D.exactClinch({ teams, remaining: remaining.map(g => g.slice(0, 2)), playoffTeams: 3, byes: 1 })[3];
+    const mg = D.magicNumbers({ teams, remaining: remaining.map(g => g.slice(0, 2)), playoffTeams: 3 })[3];
+    const PS = await D.pathScenarios({ teams, H: teams.map(() => [0, 0, 0, 0]), remaining, playoffTeams: 3, byes: 1, bowlByes: 0 });
+    const longs = D.pathLongShots(PS);
+    const uids = [...D.DB.seasons[0].uidOf.values()];
+    const PP = { rules: { playoffTeams: 3, byes: 1, bowlByes: 0 }, order: [0, 2, 1, 3],
+      rows: teams.map((t, i) => ({ rid: t.rid, uid: uids[i], w: t.w, l: 0, t: 0, todaySeed: [1, 3, 2, 4][i], playoff: 0.5, bye: 0.2, bowlBye: 0 })) };
+    const host = document.createElement("div");
+    D.renderPaths(host, PS, PP, "playoff", await D.pathDetails(PS));
+    const bowlHost = document.createElement("div");
+    D.renderPaths(bowlHost, PS, PP, "bowl", null);
+    return { elim: c.eliminated, before: D.ppMagicHTML({ ...c, winsNeeded: mg.wins }), after: D.ppMagicHTML({ ...c, winsNeeded: mg.wins }, longs.has("4")),
+      longs: [...longs], listed: !!host.querySelector('.pa-long [data-rid="4"]'), noElim: !/Eliminated/.test(host.textContent), noBowl: /No toilet-bowl byes/.test(bowlHost.textContent) };
+  });
+  check("synthetic: a points-for-only team is not eliminated; Needs help before the walk, Long shot after", ls.elim === false
+    && /data-magic="help"/.test(ls.before) && /data-magic="longshot"/.test(ls.after), JSON.stringify(ls));
+  check("synthetic: the path lists it under Long shot, never Eliminated", ls.longs.join() === "4" && ls.listed && ls.noElim, JSON.stringify(ls));
+  check("a league with no bowl byes says so on the bowl path instead of inventing a bottom", ls.noBowl, JSON.stringify(ls));
+}
+{
+  // Long shot chips on a fresh #picture load: the background tally upgrades them, no path-tab visit.
+  const fresh = await ctx.newPage();
+  await fresh.goto(`${BASE}/#picture`, { waitUntil: "domcontentloaded" });
+  await fresh.waitForFunction(() => document.body.dataset.pictureReady, null, { timeout: 180000 }).catch(() => {});
+  await fresh.waitForFunction(() => document.body.dataset.longShotsReady || document.body.dataset.pictureReady !== "1", null, { timeout: 240000 }).catch(() => {});
+  const fr = await fresh.evaluate(async () => {
+    const D = window.__CCUBED, PP = window.__PICTURE && window.__PICTURE.full;
+    if (!PP) return { ready: document.body.dataset.pictureReady || null };
+    const PS = PP.pathIn.remaining.length ? await D.pathsFor(PP) : null;
+    const want = PS ? D.pathLongShots(PS) : new Set();
+    const chips = [...document.querySelectorAll('#pictureHost [data-rid] .pp-mg[data-magic="help"], #pictureHost [data-rid] .pp-mg[data-magic="longshot"]')]
+      .map(c => ({ rid: c.closest("[data-rid]").dataset.rid, m: c.dataset.magic }));
+    return { ready: document.body.dataset.pictureReady, longReady: !!document.body.dataset.longShotsReady, PSnull: PS === null && PP.pathIn.remaining.length > 0,
+      tab: document.querySelector('#tabs button[aria-selected="true"]')?.dataset.tab, detail: document.body.dataset.pathsDetail || null, pathDraw: !!window.__PATH_DRAW,
+      bad: chips.filter(c => (c.m === "longshot") !== want.has(c.rid)).map(c => `${c.rid}:${c.m}`), want: [...want], n: chips.length };
+  });
+  await fresh.close();
+  if (fr.ready === "1" && !fr.PSnull)
+    check("fresh #picture load: Long shot chips come from the background tally — no path-tab visit, no detail pass", fr.longReady && fr.tab === "picture"
+      && !fr.detail && !fr.pathDraw && !fr.bad.length, JSON.stringify(fr));
+  else check("fresh #picture load: the board drew (or the walk is too early to map)", fr.ready === "1" || fr.ready === "empty", JSON.stringify(fr));
+}
+} catch (e) {
+  check(`group ran to completion: ${"Path tabs: synthetic"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
 }
 /* -------------------------------------------------------------- done */
 await browser.close();
