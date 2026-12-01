@@ -1165,6 +1165,35 @@
     .pp td,.pp th{padding-top:8px;padding-bottom:8px}
   }
   #pictureHost .av.sm,#pictureHost th{font-size:11px}
+  /* Standings and Tiebreakers */
+  .st-note{color:var(--muted);font-size:12.5px;margin:6px 0 14px}
+  .st-divs{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:22px}
+  .st-divs.tb-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+  .st-div{min-width:0}
+  .st-dh{font-family:var(--disp);font-size:16px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px}
+  .st .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+  .st .ppn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+  .st .ppn .badge{font-size:11px;padding:1px 6px}
+  .st td.st-rk{color:var(--muted);width:28px}
+  .st tr.st-lead td{background:rgba(var(--a-rgb),.05)}
+  .st tr.st-cut td{border-bottom:2px dashed rgba(var(--a-rgb),.55)}
+  .st tr.st-cut-bye td{border-bottom:2px dashed var(--edge)}
+  .st tr.st-out td{color:var(--ink-2)}
+  .st-tie{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+  .tb-rules{padding:16px 18px;margin-bottom:6px}
+  .tb-rules ol{margin:0 0 10px;padding-left:20px;line-height:1.7}
+  .tb-rules p{margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.55}
+  .tb-rules p.tb-src{margin-top:8px;color:var(--muted);font-size:12.5px}
+  .tb-ties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:22px}
+  .tb-tie{padding:14px 16px}
+  .tb-tie.hot{border-color:rgba(var(--a-rgb),.55)}
+  .tb-tie .k{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .tb-who{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin-bottom:8px;font-weight:700}
+  .tb-who .gt{color:var(--muted);margin:0 6px}
+  .tb-why{font-size:13px;color:var(--ink-2);line-height:1.5}
+  .tb-h2h td.num{text-align:center;min-width:52px}
+  .tb-h2h td.tb-self{color:var(--muted)}
+  .tb-left{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
 
   /* if the season ended today: hero cards, bracket, seed list */
   .ppv{font-size:15px;line-height:1.4;margin-bottom:8px}
@@ -1538,6 +1567,7 @@
 
 <div class="tip" id="tip"></div>
 
+<script src="tiebreak.js"></script>
 <script>
 /* =========================================================================
    C Cubed League Record Book — pure client-side, reads the public Sleeper API.
@@ -2195,6 +2225,8 @@ const TABS = [
   { id: "power", label: "Power" },
   { id: "odds", label: "Odds" },
   { id: "injuries", label: "Injuries" },
+  { id: "standings", label: "Standings" },
+  { id: "tiebreakers", label: "Tiebreakers" },
   { id: "picture", label: "Playoff Picture" },
   { id: "draft", label: "Draft" },
   { id: "trades", label: "Trades" },
@@ -2285,6 +2317,7 @@ function show(id) {
   if (id === "picture") ensurePicture();
   if (id === "odds") { ensureLiveOdds(); ensureGameLines(); }
   if (id === "injuries") ensureInjuries();
+  if (id === "standings" || id === "tiebreakers") ensureStandings();
   const dp = $('[data-panel="draft"]');
   if (id === "draft" && dp && dp._draw && !dp.dataset.drawn) { dp.dataset.drawn = "1"; dp._draw(); }
   for (const b of $("#tabs").children) b.setAttribute("aria-selected", String(b.dataset.tab === id));
@@ -4818,14 +4851,53 @@ async function oddsModel() {
  * `rank` is every team already ordered best to worst; `divOfIdx` returns a
  * team's division.
  */
-function seedField(rank, divOfIdx, playoffTeams) {
+function seedField(rank, divOfIdx, playoffTeams, order = null) {
   const pos = new Map(rank.map((i, k) => [i, k]));
+  // `order` re-ranks a subset with the tie rule applied inside that subset — a
+  // tie that is three-way league-wide can be two-way inside a division, or once
+  // the division winners are lifted out. Without it, the overall rank stands.
+  const ord = order || (list => list.slice().sort((a, b) => pos.get(a) - pos.get(b)));
   const divs = [...new Set(rank.map(divOfIdx))].sort((a, b) => a - b);
-  const champs = divs.map(d => rank.find(i => divOfIdx(i) === d))
-    .filter(i => i != null).sort((a, b) => pos.get(a) - pos.get(b));
-  const rest = rank.filter(i => !champs.includes(i));
+  const divRank = new Map(divs.map(d => [d, ord(rank.filter(i => divOfIdx(i) === d))]));
+  const champs = ord(divs.map(d => divRank.get(d)[0]).filter(i => i != null));
+  const rest = ord(rank.filter(i => !champs.includes(i)));
   const wilds = Math.max(0, playoffTeams - champs.length);
-  return { champs, rest, wilds, pos, seeds: [...champs, ...rest.slice(0, wilds)] };
+  return { champs, rest, wilds, pos, divRank, seeds: [...champs, ...rest.slice(0, wilds)] };
+}
+
+/**
+ * The league's standings order — the one rule every ranking on the site uses,
+ * kept in tiebreak.js (shared with the data writers): wins (a tie half); two
+ * teams level go to head to head, then — when the two share a division —
+ * division record over all their division games, then points for; three or
+ * more level: if all share a division, combined head to head (win % in games
+ * among the tied teams only; none played = .500), then division record, then
+ * points for — otherwise straight to points for. A step that separates some
+ * (points for included) places them and restarts the rule (by size) for each
+ * group still level; a step that separates nobody passes to the next step.
+ * Applied to whichever subset is being ranked (a division, the wild-card pool,
+ * the division winners), so the tie is sized inside that subset; division
+ * record always counts the full season's division games.
+ *
+ * H is an N×N matrix (rows or flat) or a function (a, b) => a's wins over b, a
+ * tied game counting half to each. `all` = every team index (defaults to
+ * 0..W.length-1). Returns a new array, best first.
+ */
+function tieOrder(list, W, PF, H, divOf = null, all = null, trace = null) {
+  return LeagueTiebreak.tieOrder(list, W, PF, H, divOf, all, trace);
+}
+
+/** Head-to-head wins from a list of decided games ({a:{rid,pts}, b:{rid,pts}}), as an N×N matrix. */
+function h2hFrom(games, idxOf, N) {
+  const H = Array.from({ length: N }, () => new Array(N).fill(0));
+  for (const g of games) {
+    const a = idxOf(g.a.rid), b = idxOf(g.b.rid);
+    if (a == null || b == null) continue;
+    if (g.a.pts > g.b.pts) H[a][b]++;
+    else if (g.b.pts > g.a.pts) H[b][a]++;
+    else { H[a][b] += 0.5; H[b][a] += 0.5; }
+  }
+  return H;
 }
 
 /**
@@ -4873,6 +4945,12 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
   const hasPending = !!(live && live.pending && live.pending.length);
   const forceWeek = F && !hasPending && slate.length ? slate[0] : null;
   const isForced = (a, b) => (a === F.a && b === F.b) || (a === F.b && b === F.a);
+  // Real head-to-head so far, flattened. A preseason run starts from nothing.
+  let H0 = null;
+  if (live && live.H2H0) {
+    H0 = new Float64Array(N * N);
+    for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) H0[a * N + b] = live.H2H0[a][b] || 0;
+  }
 
   for (let s = 0; s < sims; s++) {
     // Preseason: the roster nobody has drafted yet, one draw per manager per
@@ -4881,6 +4959,8 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
     const lvl = teams.map(t => gau(t.mean, live ? t.levelSd : seasonSd));
     const W = live ? live.W0.slice() : zeros();
     const PF = live ? live.PF0.slice() : zeros();
+    // Head to head, flat N×N: H[a*N+b] = a's wins over b, real games banked first.
+    const H = H0 ? H0.slice() : new Float64Array(N * N);
     // The week in flight, drawn from where the lineups actually stand: a side
     // with nothing left to play has no spread and simply banks its score.
     for (const g of (live && live.pending) || []) {
@@ -4888,8 +4968,8 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
       const forced = F && isForced(g.a, g.b);
       if (forced && (F.winner === g.a) !== (sa > sb)) { const t = sa; sa = sb; sb = t; }
       PF[g.a] += sa; PF[g.b] += sb;
-      if (forced) W[F.winner]++;
-      else if (sa > sb) W[g.a]++; else W[g.b]++;
+      const win = forced ? F.winner : sa > sb ? g.a : g.b;
+      W[win]++; H[win * N + (win === g.a ? g.b : g.a)]++;
     }
     for (const wk of slate) {
       // The injury plan's per-week cuts when there is one; otherwise (a rewound
@@ -4908,8 +4988,8 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
       }
       for (let i = 0; i < N; i++) PF[i] += sc[i];
       for (const [a, b] of wk.pairs) {
-        if (fw && isForced(a, b)) W[F.winner]++;
-        else if (sc[a] > sc[b]) W[a]++; else W[b]++;
+        const win = fw && isForced(a, b) ? F.winner : sc[a] > sc[b] ? a : b;
+        W[win]++; H[win * N + (win === a ? b : a)]++;
       }
     }
     for (let i = 0; i < N; i++) {
@@ -4919,13 +4999,15 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
       C.winDist[i][b]++;
     }
 
-    const rank = ids.slice().sort((a, b) => W[b] - W[a] || PF[b] - PF[a]);
+    const hh = (a, b) => H[a * N + b];
+    const order = list => tieOrder(list, W, PF, hh, i => teams[i].div, ids);
+    const rank = order(ids);
     for (let i = 0; i < N; i++) pos[rank[i]] = i;
 
-    const { champs, rest, wilds, seeds } = seedField(rank, i => teams[i].div, playoffTeams);
+    const { champs, rest, wilds, seeds, divRank } = seedField(rank, i => teams[i].div, playoffTeams, order);
     for (const i of champs) C.divWin[i]++;
     for (const d of divs) {
-      const m = rank.filter(i => teams[i].div === d);
+      const m = divRank.get(d);
       C.divLast[m[m.length - 1]]++;
     }
     for (const i of seeds) C.playoff[i]++;
@@ -5961,6 +6043,7 @@ function liveState(model, season, R, avail, board, throughWeek = null, plan = nu
     }
   }
   const weeks = weeksOf((R.upcoming || []).filter(g => g.week !== liveWk), idx);
+  const H2H0 = h2hFrom(R.decided, rid => idx.get(rid), N);
   // Nothing banked and nothing in flight means there is nothing to reprice from.
   if (!played && !pending.length) return null;
   if (!weeks.length && !pending.length) return null;
@@ -5988,7 +6071,7 @@ function liveState(model, season, R, avail, board, throughWeek = null, plan = nu
     for (let w = (season.pws || 15); w <= (season.pws || 15) + 2; w++) put(w);
   }
   return {
-    teams, idx, W0, PF0, weeks, mult, multByWeek, lostByWeek, plan, pending, liveWeek: liveWk, throughWeek,
+    teams, idx, W0, PF0, H2H0, weeks, mult, multByWeek, lostByWeek, plan, pending, liveWeek: liveWk, throughWeek,
     pws: season.pws || 15,
     // Injuries bite on the next week nobody has started. A week already in
     // flight is priced off who has actually played, not off a status.
@@ -8481,7 +8564,7 @@ function panelOdds(model, sim) {
        keeps the opening line.</p>
     <h3>The simulation</h3>
     <p>${n.toLocaleString()} seasons on the real format: ${model.weeks} weeks, a full
-       round robin plus intra-division rematches, wins then points-for for seeding, the
+       round robin plus intra-division rematches, seeding on the league tiebreak (${esc(LeagueTiebreak.RULE_TEXT)}), the
        three division winners at seeds 1-3, byes for the top two, and weeks 15-17 for the
        bracket. The schedule shape was checked against what Sleeper has actually posted
        for C Cubed, and the seeding rule is Sleeper's own for this format. It runs on a fixed seed, so the board posts
@@ -9535,7 +9618,7 @@ function leagueRules(season) {
     roundType: st.playoff_round_type ?? null,
     seedType: st.playoff_seed_type ?? null,
     rosterDivisions: season && season.divOf ? season.divOf.size : 0,
-    tiebreak: "wins, then points for",
+    tiebreak: LeagueTiebreak.RULE_TEXT,
   };
 }
 
@@ -9662,6 +9745,7 @@ function pictureJob(model, live, whatIfSims = WHATIF_SIMS, sims = ODDS_SIMS) {
     teams: live.teams.map(t => ({ mean: t.mean, levelSd: t.levelSd, div: t.div })),
     weeks: live.weeks.map(w => ({ week: w.week, pairs: w.pairs.map(p => p.slice()) })),
     W0: live.W0.slice(), PF0: live.PF0.slice(), mult: live.mult.slice(), adjWeek: live.adjWeek,
+    H2H0: live.H2H0 ? live.H2H0.map(r => r.slice()) : null,
     pending: (live.pending || []).map(g => ({ a: g.a, b: g.b, eA: g.eA, eB: g.eB, sdA: g.sdA, sdB: g.sdB })),
     // The injury plan as the simulator reads it: a cut per week, bracket weeks
     // included (a Map survives the post to the worker). The plan itself is not
@@ -9710,7 +9794,8 @@ function pictureWorkerSource() {
   return [
     `const ODDS_SEED = ${ODDS_SEED};`, `const ODDS_SIMS = ${ODDS_SIMS};`,
     rng.toString(), `const gaussFrom = ${gaussFrom.toString()};`,
-    seedField.toString(), simulateSeason.toString(), pictureRun.toString(),
+    `const LeagueTiebreak = { tieOrder: ${LeagueTiebreak.tieOrder.toString()} };`,
+    seedField.toString(), tieOrder.toString(), simulateSeason.toString(), pictureRun.toString(),
     `onmessage = e => {
       let msg;
       try { msg = { id: e.data.id, ok: true, out: pictureRun(e.data.job) }; }
@@ -9837,10 +9922,11 @@ async function computePicture(model, live, R, season, { main = false, whatIfSims
   const whatIf = whatIfOf(out);
   // Teams whose game this week is already final: no what-if, but not "no game" either.
   const final = new Set(currentGames(job.model, job.live).filter(g => g.final).flatMap(g => [g.a, g.b]));
-  // Seeds as of today: the standings the simulator ranks by (wins, then points
-  // for) run through the same seedField every simulated season uses.
-  const rank = live.teams.map((_, i) => i).sort((a, b) => live.W0[b] - live.W0[a] || live.PF0[b] - live.PF0[a]);
-  const field = seedField(rank, i => live.teams[i].div, rules.playoffTeams);
+  // Seeds as of today: the standings the simulator ranks by (the league
+  // tiebreak in tiebreak.js) through the same seedField every simulated season uses.
+  const tOrd = list => tieOrder(list, live.W0, live.PF0, live.H2H0, i => live.teams[i].div);
+  const rank = tOrd(live.teams.map((_, i) => i));
+  const field = seedField(rank, i => live.teams[i].div, rules.playoffTeams, tOrd);
   const order = [...field.seeds, ...rank.filter(i => !field.seeds.includes(i))];
   const todaySeed = new Array(N);
   order.forEach((i, k) => { todaySeed[i] = k + 1; });
@@ -10005,7 +10091,7 @@ function pictureBoard(PP) {
   if (hunt.length) list += `<div class="pp-hh">In the hunt</div>${hunt.map(li).join("")}`;
 
   const note = `Seeds = today, odds = full season. Seeds are today's standings — division leaders first,
-    then the best records left, ties by record and then points for — so the odds won't always follow
+    then the best records left, ties broken by the league tiebreak (see the Tiebreakers tab) — so the odds won't always follow
     seed order. Every percentage is the Odds tab's ${PP.sims.toLocaleString()}-season run: Playoff % is
     the Odds tab's number, and Bye % is how often that run finishes a team in the top ${B} seed${B === 1 ? "" : "s"}.
     The sims still reseed after round one, which affects only playoff-round and title odds, not Bye % or Playoff %.`;
@@ -10109,7 +10195,7 @@ function renderPicture(host, PP) {
        division), playoff_round_type ${esc(String(r.roundType ?? "not set"))}, playoff_seed_type
        ${esc(String(r.seedType ?? "not set"))}, and ${r.byes} first-round bye${r.byes === 1 ? "" : "s"}
        ${r.byesFrom === "bracket" ? "(read off Sleeper's winners bracket)" : "(Sleeper hasn't drawn the bracket yet, so the standard two for a six-team bracket)"}.</p>
-    <p><b>Assumed:</b> ties in the standings go to record, then points for (Sleeper's default).
+    <p><b>Assumed:</b> ties in the standings go to ${esc(r.tiebreak)} (the rule in tiebreak.js, spelled out on the Tiebreakers tab).
        Division winners are seeded first, in record order, then the best records left — Sleeper's own
        rule for this format. C Cubed has not seeded a playoff yet; its first one will confirm it. The
        bracket above is drawn fixed; the sims still reseed after round one, which affects only
@@ -10218,6 +10304,321 @@ function panelPicture() {
   p.appendChild(honest);
   const host = el("div"); host.id = "pictureHost";
   host.appendChild(el("div", "empty", "<b>Working out the playoff picture…</b>Reading the rest of the schedule and simulating it."));
+  p.appendChild(host);
+  return p;
+}
+
+/* ===================================== STANDINGS AND TIEBREAKERS ===== */
+/*
+ * Two tabs off one table. Final games only, the way Sleeper keeps standings: a
+ * week still being played moves nothing here until it is over.
+ *
+ * The order is the league rule in tiebreak.js, the same tieOrder/seedField the
+ * simulator seeds every season with: wins; two teams level go to head to head,
+ * then division record if the two share a division, then points for; three
+ * or more level: if all share a division, combined head to head among them,
+ * then division record, then points for — otherwise straight to points for
+ * (still-level subgroups start the rule over). A tie is sized inside the
+ * group being ranked — a division, the division winners, the wild-card pool.
+ * Division names, the playoff field and the byes all come from Sleeper
+ * (season.divNames, leagueRules()).
+ */
+function standingsData(season, upcoming = []) {
+  if (!season || !season.rosters || !season.divOf || !season.divOf.size) return null;
+  const rules = leagueRules(season);
+  const lastReg = rules.playoffWeekStart - 1;
+  const rids = season.rosters.map(r => r.roster_id);
+  const idx = new Map(rids.map((r, i) => [r, i]));
+  const N = rids.length;
+  const games = (season.games || []).filter(g => !g.playoff && g.week <= lastReg)
+    .slice().sort((a, b) => a.week - b.week);
+  const div = rids.map(r => season.divOf.get(r));
+  const z = () => new Array(N).fill(0);
+  const W = z(), L = z(), T = z(), PF = z(), PA = z(), DW = z(), DL = z(), DT = z();
+  const res = rids.map(() => []);                  // "W" | "L" | "T", in week order
+  for (const g of games) {
+    const a = idx.get(g.a.rid), b = idx.get(g.b.rid);
+    if (a == null || b == null) continue;
+    PF[a] += g.a.pts; PF[b] += g.b.pts; PA[a] += g.b.pts; PA[b] += g.a.pts;
+    const inDiv = div[a] === div[b];
+    const r = g.a.pts > g.b.pts ? 1 : g.b.pts > g.a.pts ? -1 : 0;
+    if (r > 0) { W[a]++; L[b]++; res[a].push("W"); res[b].push("L"); if (inDiv) { DW[a]++; DL[b]++; } }
+    else if (r < 0) { W[b]++; L[a]++; res[b].push("W"); res[a].push("L"); if (inDiv) { DW[b]++; DL[a]++; } }
+    else { T[a]++; T[b]++; res[a].push("T"); res[b].push("T"); if (inDiv) { DT[a]++; DT[b]++; } }
+  }
+  const Wt = W.map((w, i) => w + T[i] / 2);
+  const H = h2hFrom(games, rid => idx.get(rid), N);
+  const order = list => tieOrder(list, Wt, PF, H, i => div[i]);
+  const ids = rids.map((_, i) => i);
+  const rank = order(ids);
+  const field = seedField(rank, i => div[i], rules.playoffTeams, order);
+  const seedOrder = [...field.seeds, ...field.rest.slice(field.wilds)];
+  const seed = z(); seedOrder.forEach((i, k) => { seed[i] = k + 1; });
+  const streak = res.map(r => {
+    if (!r.length) return "";
+    const last = r[r.length - 1]; let n = 0;
+    for (let k = r.length - 1; k >= 0 && r[k] === last; k--) n++;
+    return last + n;
+  });
+  // Meetings still to come, by pair — the live week counts as still to come.
+  const left = new Map();
+  const pk = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
+  for (const u of upcoming) {
+    const a = idx.get(u.a), b = idx.get(u.b);
+    if (a == null || b == null) continue;
+    const k = pk(a, b); if (!left.has(k)) left.set(k, []); left.get(k).push(u.week);
+  }
+  const teams = ids.map(i => ({
+    i, rid: rids[i], uid: season.uidOf.get(rids[i]), div: div[i],
+    w: W[i], l: L[i], t: T[i], wt: Wt[i], pf: PF[i], pa: PA[i],
+    dw: DW[i], dl: DL[i], dt: DT[i], streak: streak[i], seed: seed[i],
+    champ: field.champs.includes(i),
+  }));
+  return {
+    season, rules, teams, H, Wt, PF, order, field, seedOrder, rank, games: games.length,
+    weeksDone: new Set(games.map(g => g.week)).size, lastReg,
+    divs: field.divRank, divNames: season.divNames || new Map(),
+    meetLeft: (a, b) => left.get(pk(a, b)) || [],
+    playoffTeams: rules.playoffTeams, byes: rules.byes,
+  };
+}
+
+/** Teams in `list` (already ordered) that share a win total, as groups of 2+. */
+function tieGroupsOf(list, Wt) {
+  const out = [];
+  for (let k = 0; k < list.length;) {
+    let e = k + 1;
+    while (e < list.length && Wt[list[e]] === Wt[list[k]]) e++;
+    if (e - k > 1) out.push(list.slice(k, e));
+    k = e;
+  }
+  return out;
+}
+
+const recStr = (w, l, t) => `${w}–${l}${t ? `–${t}` : ""}`;
+const h2hStr = (S, a, b) => {
+  const aw = S.H[a][b], bw = S.H[b][a];
+  const ties = Math.min(aw, bw) % 1 ? 1 : 0;     // a tied meeting adds ½ to both
+  return recStr(Math.floor(aw), Math.floor(bw), ties);
+};
+
+/**
+ * Why a tie group comes out in the order it does, in a sentence. The
+ * division-record step applies to any two-team tie between teams in the same
+ * division, wherever it falls (the third argument is no longer used).
+ * Returns { how: the deciding steps ("Head to head", "Points for → Head to head"…), text }.
+ */
+function tieReason(S, group, _unused = false) {
+  const nm = i => nameOf(S.teams[i].uid);
+  const pts = i => f1(S.PF[i]);
+  if (group.length === 2) {
+    const [a, b] = group, d = S.H[a][b] - S.H[b][a];
+    const left = S.meetLeft(a, b);
+    const more = left.length ? ` They meet again in week ${left.join(" and ")}.` : "";
+    if (d !== 0) return { how: "Head to head", text: `${nm(d > 0 ? a : b)} won the season series ${d > 0 ? h2hStr(S, a, b) : h2hStr(S, b, a)}.${more}` };
+    const met = S.H[a][b] + S.H[b][a] > 0;
+    const even = met ? `Season series even at ${h2hStr(S, a, b)}` : "They haven't played yet";
+    if (S.teams[a].div != null && S.teams[a].div === S.teams[b].div) {
+      const ta = S.teams[a], tb = S.teams[b];
+      const dp = t => { const g = t.dw + t.dl + t.dt; return g ? (t.dw + t.dt / 2) / g : 0.5; };
+      const drec = t => recStr(t.dw, t.dl, t.dt);
+      if (dp(ta) !== dp(tb))
+        return { how: "Division record", text: `${even}, and they share a division, so it goes to division record: ${nm(a)} ${drec(ta)}, ${nm(b)} ${drec(tb)}.${more}` };
+      return { how: "Points for", text: `${even} and division records level at ${drec(ta)}, so it goes to points for: ${pts(a)} to ${pts(b)}.${more}` };
+    }
+    return { how: "Points for", text: `${even}, so it goes to points for: ${pts(a)} to ${pts(b)}.${more}` };
+  }
+  // Three or more: replay the shared rule with a trace and say each step taken.
+  // All in one division: combined head to head first. Not all in one division:
+  // straight to points for (a pair left exactly level then takes the two-team rule).
+  const trace = [];
+  const oneDiv = ts => ts.every(i => S.teams[i].div != null && S.teams[i].div === S.teams[ts[0]].div);
+  const cross = t => t.step === "pf" && t.teams.length > 2 && !oneDiv(t.teams);
+  tieOrder(group, S.Wt, S.PF, S.H, i => S.teams[i].div, S.teams.map((_, i) => i), trace);
+  const pct = v => v.toFixed(3).replace(/^0/, "");
+  const label = { h2h: "Head to head", div: "Division record", pf: "Points for" };
+  const used = [];
+  const parts = trace.map((t, k) => {
+    const who = t.teams.length === group.length ? "" : `Between ${t.teams.map(nm).join(" and ")}: `;
+    const val = i => t.step === "pf" ? pts(i) : t.step === "div" ? `${recStr(S.teams[i].dw, S.teams[i].dl, S.teams[i].dt)}` : pct(t.vals.get(i));
+    const list = t.teams.slice().sort((a, b) => t.vals.get(b) - t.vals.get(a)).map(i => `${nm(i)} ${val(i)}`).join(", ");
+    if (!t.level && !used.includes(label[t.step])) used.push(label[t.step]);
+    const name = t.step === "h2h" ? (t.teams.length === 2 ? "head to head" : "combined head to head (win % in games among them; none played = .500)")
+      : t.step === "div" ? (t.teams.length === 2 ? "same division, so division record" : "all in one division, so division record")
+      : cross(t) ? "not all in one division, so it goes to points for" : "points for";
+    const lvl = t.level ? (cross(t) ? ", which is level" : " is level") : "";
+    // The opening cross-division step reads on from the "A 3-way tie" header.
+    if (!k && !who && cross(t)) return `, ${name}${lvl}: ${list}.`;
+    const s = `${k ? who || "Then " : who}${name}${lvl}: ${list}.`;
+    return (k ? " " : ". ") + s[0].toUpperCase() + s.slice(1);
+  });
+  return { how: used.join(" → ") || "Points for", text: `A ${group.length}-way tie${parts.join("")}` };
+}
+
+function standingsNote(S) {
+  const wk = DB.live && DB.live.length ? DB.live[0].week : null;
+  return `${S.weeksDone ? `Through week ${S.weeksDone}` : "No weeks final yet"} · final games only${wk ? ` — week ${wk} is still being played and moves nothing here until it's over` : ""}.`;
+}
+
+const divLabel = (S, d) => S.divNames.get(d) || `Division ${d}`;
+
+function renderStandings(host, S) {
+  host.innerHTML = "";
+  const P = S.playoffTeams, byes = S.byes;
+  host.appendChild(el("p", "st-note", esc(standingsNote(S))));
+  const nameCell = (t, extra = "") => `<td><span class="nmcell">${avatarHTML(t.uid, "sm")}<span class="ppn"><span class="nm" title="${esc(nameOf(t.uid))}">${esc(nameOf(t.uid))}</span>${extra}</span></span></td>`;
+  const grid = el("div", "st-divs");
+  for (const [d, list] of [...S.divs.entries()].sort((a, b) => a[0] - b[0])) {
+    const lead = S.teams[list[0]];
+    const box = el("div", "st-div");
+    box.appendChild(el("h3", "st-dh", esc(divLabel(S, d))));
+    const rows = list.map((i, k) => {
+      const t = S.teams[i];
+      const gb = (lead.wt - t.wt) || 0;
+      return `<tr class="${k === 0 ? "st-lead" : ""}">
+        <td class="num st-rk">${k + 1}</td>
+        ${nameCell(t, k === 0 ? `<span class="badge gold">Leads division</span>` : "")}
+        <td class="num"><b>${recStr(t.w, t.l, t.t)}</b></td>
+        <td class="num">${k === 0 ? "—" : f1(gb).replace(/\.0$/, "")}</td>
+        <td class="num">${recStr(t.dw, t.dl, t.dt)}</td>
+        <td class="num">${f1(t.pf)}</td>
+        <td class="num">${f1(t.pa)}</td>
+        <td class="num">${esc(t.streak || "—")}</td>
+        <td class="num">${t.seed <= P ? `<b>${t.seed}</b>` : t.seed}</td></tr>`;
+    });
+    box.appendChild(tableCard([{ label: "#", num: 1 }, { label: "Manager" }, { label: "Record", num: 1 },
+      { label: "GB", num: 1, title: "Games behind the division leader" },
+      { label: "Div", num: 1, title: "Record inside the division" },
+      { label: "PF", num: 1, title: "Points for" }, { label: "PA", num: 1, title: "Points against" },
+      { label: "Strk", num: 1, title: "Current streak" }, { label: "Seed", num: 1, title: "League seed if the season ended today" }], rows, "st"));
+    const ties = tieGroupsOf(list, S.Wt).map(g => tieReason(S, g, g[0] === list[0]));
+    if (ties.length) box.appendChild(el("div", "st-tie", ties.map(r => `<b>Tie · ${esc(r.how)}:</b> ${esc(r.text)}`).join("<br>")));
+    grid.appendChild(box);
+  }
+  host.appendChild(grid);
+
+  const nc = S.field.champs.length;
+  host.appendChild(sechead("League standings", `If the season ended today. The ${nc} division leaders take seeds 1–${nc}, then the best ${S.field.wilds} records left${byes ? `; seed${byes === 1 ? "" : "s"} 1${byes > 1 ? `–${byes}` : ""} get a bye` : ""}.`));
+  const lrows = S.seedOrder.map((i, k) => {
+    const t = S.teams[i];
+    const cls = [byes && k === byes - 1 ? "st-cut-bye" : "", k === P - 1 ? "st-cut" : "", k >= P ? "st-out" : ""].join(" ").trim();
+    return `<tr class="${cls}">
+      <td class="num st-rk">${k + 1}</td>
+      ${nameCell(t, t.champ ? `<span class="badge gold">${esc(divLabel(S, t.div))} leader</span>` : k < P ? `<span class="badge blue">Wild card</span>` : "")}
+      <td class="num"><b>${recStr(t.w, t.l, t.t)}</b></td>
+      <td class="num">${f1(t.pf)}</td><td class="num">${f1(t.pa)}</td>
+      <td>${esc(divLabel(S, t.div))}</td></tr>`;
+  });
+  host.appendChild(tableCard([{ label: "Seed", num: 1 }, { label: "Manager" }, { label: "Record", num: 1 },
+    { label: "PF", num: 1 }, { label: "PA", num: 1 }, { label: "Division" }], lrows, "st st-league"));
+  host.appendChild(el("p", "st-note", `Dashed lines: ${byes ? `the bye line after seed ${byes}, ` : ""}the playoff line after seed ${P}. Ties are broken on the league's rule — see the Tiebreakers tab.`));
+}
+
+function renderTiebreakers(host, S) {
+  host.innerHTML = "";
+  const nc = S.field.champs.length;
+  const rules = el("div", "card tb-rules");
+  rules.innerHTML = `<ol>
+      <li><b>Wins.</b> A tied game counts as half a win.</li>
+      <li><b>Two teams tied:</b> head to head — their record against each other this regular season.</li>
+      <li><b>Still level, and the two are in the same division:</b> division record — their record in every division game this regular season. This applies to any two division rivals level on wins, for the division lead, a wild card or anywhere else.</li>
+      <li><b>Still level</b> (series split or not played yet, and division records level — or two teams from different divisions): points for.</li>
+      <li><b>Three or more tied, all in the same division:</b> combined head to head — each team's win percentage in its games against the other tied teams only (a tied game counts half; a team that hasn't played any of the others counts as .500). Then division record. Then points for.</li>
+      <li><b>Three or more tied, not all in the same division:</b> straight to points for — no combined head to head.</li>
+      <li><b>Partly separated:</b> when a step (points for included) separates some teams but not all, the ones it separates are placed in order and each group still level starts the rule over by its own size — two left go to the two-team rule (head to head, division record if they share a division, points for); three or more go to the three-or-more rule for just them (combined head to head only if all of them share a division, otherwise points for). A step that separates nobody passes the group to the next step.</li>
+    </ol>
+    <p>The same rule decides division titles, playoff seeding, wild cards, the standings table, the toilet bowl field and last place. A tie is
+      sized inside the group being ranked: two teams level inside a division is a two-way tie even if a
+      team in another division has the same record. Division winners are seeded 1–${nc} among themselves,
+      then the rule runs again over everyone left for the wild cards.</p>
+    <p class="tb-src">In one line: ${esc(LeagueTiebreak.RULE_TEXT)}.</p>`;
+  host.appendChild(rules);
+  host.appendChild(el("p", "st-note", esc(standingsNote(S))));
+
+  // Every tie on the board right now, at each level the rule is applied.
+  host.appendChild(sechead("Ties right now", "Every group of teams level on wins, and what's separating them."));
+  const nm = i => nameOf(S.teams[i].uid);
+  const items = [];
+  for (const [d, list] of [...S.divs.entries()].sort((a, b) => a[0] - b[0]))
+    for (const g of tieGroupsOf(list, S.Wt)) items.push({ where: `${divLabel(S, d)} race`, g, forFirst: g[0] === list[0] });
+  for (const g of tieGroupsOf(S.field.champs, S.Wt)) items.push({ where: "Seeding the division winners", g });
+  const pool = S.field.rest;
+  for (const g of tieGroupsOf(pool, S.Wt)) {
+    const at = pool.indexOf(g[0]) + 1, end = at + g.length - 1;
+    const crosses = at <= S.field.wilds && end > S.field.wilds;
+    items.push({ where: crosses ? "Wild card — on the playoff line" : at <= S.field.wilds ? "Wild-card order" : "Outside the playoffs", g, hot: crosses });
+  }
+  if (!items.length) host.appendChild(el("div", "empty", "<b>No ties</b>Nobody is level on wins with anyone they're being ranked against."));
+  else {
+    const list = el("div", "tb-ties");
+    for (const it of items) {
+      const r = tieReason(S, it.g, !!it.forFirst);
+      list.appendChild(el("div", `card tb-tie${it.hot ? " hot" : ""}`, `
+        <div class="k">${esc(it.where)} · ${esc(recStr(S.teams[it.g[0]].w, S.teams[it.g[0]].l, S.teams[it.g[0]].t))}</div>
+        <div class="tb-who">${it.g.map((i, k) => `<span class="nmcell">${k ? '<span class="gt">›</span>' : ""}${avatarHTML(S.teams[i].uid, "sm")}<span class="nm">${esc(nm(i))}</span></span>`).join("")}</div>
+        <div class="tb-why"><span class="badge ${r.how === "Points for" ? "blue" : "gold"}">${esc(r.how)}</span> ${esc(r.text)}</div>`));
+    }
+    host.appendChild(list);
+  }
+
+  // Inside each division: who has the head-to-head edge, and the meetings left.
+  host.appendChild(sechead("Head to head inside each division",
+    "Row team's record against the column team this regular season, and the weeks they still meet."));
+  const grid = el("div", "st-divs tb-grid");
+  for (const [d, list] of [...S.divs.entries()].sort((a, b) => a[0] - b[0])) {
+    const box = el("div", "st-div");
+    box.appendChild(el("h3", "st-dh", esc(divLabel(S, d))));
+    const heads = [{ label: "" }, ...list.map(i => ({ label: initials(nm(i)), num: 1, title: nm(i) }))];
+    const rows = list.map(a => `<tr><td><span class="nmcell">${avatarHTML(S.teams[a].uid, "sm")}<span class="nm">${esc(nm(a))}</span></span></td>${list.map(b => {
+      if (a === b) return `<td class="num tb-self">·</td>`;
+      const played = S.H[a][b] + S.H[b][a] > 0, d2 = S.H[a][b] - S.H[b][a], left = S.meetLeft(a, b);
+      const cls = d2 > 0 ? "pos-t" : d2 < 0 ? "neg-t" : "";
+      return `<td class="num"><b class="${cls}">${played ? h2hStr(S, a, b) : "—"}</b>${left.length ? `<span class="tb-left">wk ${left.join(", ")}</span>` : ""}</td>`;
+    }).join("")}</tr>`);
+    box.appendChild(tableCard(heads, rows, "st tb-h2h"));
+    grid.appendChild(box);
+  }
+  host.appendChild(grid);
+}
+
+let STANDINGS_P = null;
+function ensureStandings() {
+  if (STANDINGS_P) return STANDINGS_P;
+  return (STANDINGS_P = (async () => {
+    const hosts = [$("#standingsHost"), $("#tiebreakHost")];
+    try {
+      const season = DB.seasons[0];
+      // The remaining schedule only adds "they meet again in week N"; standings draw without it.
+      const R = await raceDataOnce().catch(() => null);
+      const S = standingsData(season, (R && R.upcoming) || []);
+      if (!S) throw new Error("This season has no divisions on Sleeper yet.");
+      window.__STANDINGS = S;
+      renderStandings(hosts[0], S);
+      renderTiebreakers(hosts[1], S);
+      document.body.dataset.standingsReady = "1";
+    } catch (e) {
+      for (const h of hosts) if (h) { h.innerHTML = ""; h.appendChild(el("div", "empty", `<b>Couldn't build the standings</b>${esc(e.message)}`)); }
+      document.body.dataset.standingsReady = "error";
+      STANDINGS_P = null;
+      console.error(e);
+    }
+  })());
+}
+
+function panelStandings() {
+  const p = el("div", "panel"); p.dataset.panel = "standings";
+  p.appendChild(sechead("Division Standings", `Every division, then the league table as it would seed today — ${LeagueTiebreak.RULE_TEXT}.`));
+  const host = el("div"); host.id = "standingsHost";
+  host.appendChild(el("div", "empty", "<b>Building the standings…</b>"));
+  p.appendChild(host);
+  return p;
+}
+
+function panelTiebreakers() {
+  const p = el("div", "panel"); p.dataset.panel = "tiebreakers";
+  p.appendChild(sechead("Tiebreakers", "How C Cubed breaks a tie in the standings, every tie on the board right now, and the head-to-head series that will decide the next ones."));
+  const host = el("div"); host.id = "tiebreakHost";
+  host.appendChild(el("div", "empty", "<b>Working out the tiebreakers…</b>"));
   p.appendChild(host);
   return p;
 }
@@ -11164,6 +11565,8 @@ async function boot() {
     app.appendChild(panelPower(ODDS, SIM));
     app.appendChild(panelOdds(ODDS, SIM));
     app.appendChild(panelInjuries());
+    app.appendChild(panelStandings());
+    app.appendChild(panelTiebreakers());
     app.appendChild(panelPicture());
     app.appendChild(panelDraft());
     app.appendChild(panelTrades());
@@ -11230,6 +11633,7 @@ async function boot() {
       POWER_W, FORM_WEEKS, JARGON,
       positionRooms: roomsOnce().rows, positionRoomsOf, roomsOnce, roomsSection, ROOMS,
       raceData, raceAsOf, seedField, pairSchedule,
+      tieOrder, h2hFrom, standingsData, ensureStandings, renderStandings, renderTiebreakers, tieReason, tieGroupsOf,
       ensurePicture, renderPicture, pictureBoard, pictureEmpty, computePicture, exactClinch, leagueRules, pictureJob, pictureRun, pictureSig,
       runPicture, runPictureWorker, runPictureMain, pictureWorkerSource, whatIfOf, swingBoard,
       currentGames, WHATIF_SIMS, ENUM_WEEKS,
