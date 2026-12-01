@@ -2025,6 +2025,12 @@
     background:var(--blue);box-shadow:0 0 16px rgba(var(--a-rgb),.40);
     transition:transform .45s var(--ease),width .45s var(--ease),opacity .2s}
   .tabind.off{opacity:0}
+  /* Desktop only: when even the tightest padding won't fit every tab on one line,
+     fitTabs() adds .wrap2 and the row breaks onto a second line instead of scrolling.
+     Tabs keep their TABS order; the More button stays at the end of the row. */
+  @media (min-width:1024px){
+    nav.tabs .tabrow.wrap2{flex-wrap:wrap;overflow-x:visible}
+  }
   .taball{flex:none;height:44px;padding:0 14px 0 12px;gap:7px;display:flex;align-items:center;border-radius:var(--r-pill);cursor:pointer;
     font:600 14px var(--body);color:var(--ink-2);background:rgba(255,255,255,.04);border:1px solid var(--card-line);
     transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease),transform var(--t-press) var(--ease)}
@@ -2951,13 +2957,17 @@ function tabHint() {
  * Desktop: every tab fits the row without scrolling, however many TABS there
  * are. The side padding is whatever the row has room for, shared evenly, between
  * a tight floor and the roomy default; if even the floor will not fit, the row
- * scrolls as it does on a phone. Phones keep the default padding and the scroll.
+ * wraps onto a second line (.wrap2) and the padding is re-shared across both
+ * lines, so nothing scrolls. Phones keep the default padding and the scroll.
  */
-const TAB_FIT_MIN = 1024, TAB_PAD_MIN = 4, TAB_PAD_MAX = 15;
+const TAB_FIT_MIN = 1024, TAB_PAD_MIN = 4, TAB_PAD_MAX = 15, TAB_LINES_MAX = 2;
+/** How many lines the tab row's visible buttons sit on. */
+function tabLines(btns) { return new Set(btns.map(b => b.offsetTop)).size; }
 function fitTabs() {
   const bar = $("#tabs"); if (!bar) return;
   const btns = [...bar.querySelectorAll('button[role="tab"]')].filter(b => b.offsetParent !== null);
   bar.style.removeProperty("--tabpad");
+  bar.classList.remove("wrap2");
   if (innerWidth >= TAB_FIT_MIN && btns.length) {
     bar.style.setProperty("--tabpad", "0px");
     const bare = btns.reduce((t, b) => t + b.getBoundingClientRect().width, 0);
@@ -2965,6 +2975,14 @@ function fitTabs() {
     const room = bar.clientWidth - gap * (btns.length - 1) - 2;
     const pad = Math.floor((room - bare) / (2 * btns.length));
     bar.style.setProperty("--tabpad", Math.max(TAB_PAD_MIN, Math.min(TAB_PAD_MAX, pad)) + "px");
+    if (pad < TAB_PAD_MIN && bar.scrollWidth > bar.clientWidth + 2) {
+      // Too many tabs for one line even at the floor: wrap, and share two lines'
+      // room. Greedy line breaks waste a little, so step down until it's two lines.
+      bar.classList.add("wrap2");
+      let p = Math.max(TAB_PAD_MIN, Math.min(TAB_PAD_MAX, Math.floor((TAB_LINES_MAX * (room + gap) - bare) / (2 * btns.length))));
+      bar.style.setProperty("--tabpad", p + "px");
+      while (p > TAB_PAD_MIN && tabLines(btns) > TAB_LINES_MAX) bar.style.setProperty("--tabpad", --p + "px");
+    }
   }
   tabHint();
   placeTabInd(false);
@@ -3123,9 +3141,11 @@ function placeTabInd(animate = true) {
   // The button is a 44px tap target; the pill drawn inside it is 36px.
   const inset = Math.max(0, (b.offsetHeight - 36) / 2);
   ind.style.width = b.offsetWidth + "px";
-  ind.style.top = (b.offsetTop + inset) + "px";
+  // Both axes go through the transform, so the pill glides between lines when
+  // a wrapped desktop row puts the open tab on its second line.
+  ind.style.top = "0px";
   ind.style.height = (b.offsetHeight - inset * 2) + "px";
-  ind.style.transform = `translateX(${b.offsetLeft}px)`;
+  ind.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop + inset}px)`;
   ind.classList.remove("off");
   if (ind.style.transition === "none") { void ind.offsetWidth; ind.style.transition = ""; }
 }

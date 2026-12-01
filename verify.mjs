@@ -7723,6 +7723,36 @@ group("UI pass: tap targets, the tab row fits, More lists every tab, the score t
     check(`tabs at ${width}: every tab fits the row without scrolling`, !row.over, JSON.stringify(row));
     check(`tabs at ${width}: every tab is a 44px+ tap target`, row.small.length === 0, row.small.join(","));
     check(`tabs at ${width}: the More button sits at the end of the row, on screen`, row.allIn && row.doc <= 0, JSON.stringify(row));
+    // Too many tabs for one line wraps the row (at most two lines); every tab stays
+    // fully on screen, unclipped by the bar, in TABS order.
+    const lay = await pg.evaluate(() => {
+      const bar = document.querySelector("#tabs"), br = bar.getBoundingClientRect();
+      const btns = [...bar.querySelectorAll('button[role="tab"]')];
+      const out = btns.filter(b => {
+        const r = b.getBoundingClientRect();
+        return r.left < Math.max(0, br.left) - 1 || r.right > Math.min(innerWidth, br.right) + 1 ||
+          r.top < Math.max(0, br.top) - 1 || r.bottom > Math.min(innerHeight, br.bottom) + 1;
+      }).map(b => b.dataset.tab);
+      const tops = [...new Set(btns.map(b => Math.round(b.getBoundingClientRect().top)))].sort((a, b) => a - b);
+      return { out, lines: tops.length, wrap: bar.classList.contains("wrap2"), order: btns.map(b => b.dataset.tab),
+        second: tops.length > 1 ? (btns.find(b => Math.round(b.getBoundingClientRect().top) === tops[1]) || {}).dataset?.tab || null : null };
+    });
+    check(`tabs at ${width}: every tab button is fully on screen, not clipped by the bar`, lay.out.length === 0, JSON.stringify(lay));
+    check(`tabs at ${width}: the row uses at most 2 lines, tabs in TABS order`,
+      lay.lines >= 1 && lay.lines <= 2 && (lay.lines === 1 || lay.wrap) && JSON.stringify(lay.order) === JSON.stringify(ids), JSON.stringify(lay));
+    if (lay.second) {
+      // The lit pill follows the open tab onto the second line.
+      await pg.click(`#tabs button[data-tab="${lay.second}"]`);
+      await pg.waitForTimeout(700);
+      const ind2 = await pg.evaluate(() => {
+        const b = document.querySelector('#tabs button[aria-selected="true"]'), i = document.querySelector("#tabs .tabind");
+        const r = b.getBoundingClientRect(), q = i.getBoundingClientRect();
+        return { tab: b.dataset.tab, dl: Math.abs(r.left - q.left), dw: Math.abs(r.width - q.width),
+          dy: Math.abs((r.top + r.height / 2) - (q.top + q.height / 2)), h: q.height, off: i.classList.contains("off") };
+      });
+      check(`tabs at ${width}: the lit pill sits under a tab on the second line, 36px tall and centred in its target`,
+        ind2.tab === lay.second && !ind2.off && ind2.dl <= 2 && ind2.dw <= 2 && ind2.dy <= 1 && Math.abs(ind2.h - 36) <= 1, JSON.stringify(ind2));
+    }
     if (width === 1280) {
       // Synthetic: two more tabs arrive (as other work adds them). The padding is
       // recomputed from the real count, and the row still fits or sits at its floor.
@@ -7791,6 +7821,14 @@ group("UI pass: tap targets, the tab row fits, More lists every tab, the score t
   check("tap targets at 390: a small explainer label gets an invisible 44px hit area, its visible size unchanged",
     tap.jx.after.w >= 44 && tap.jx.after.h >= 44 && tap.jx.vis.h < 44 && tap.jx.hit, JSON.stringify(tap.jx));
   check("no horizontal overflow at 390 on Home", tap.doc <= 0, `${tap.doc}px`);
+  // The desktop wrap never reaches a phone: one line that scrolls sideways.
+  const one = await mp.evaluate(() => {
+    const bar = document.querySelector("#tabs"), btns = [...bar.querySelectorAll('button[role="tab"]')];
+    return { lines: new Set(btns.map(b => b.offsetTop)).size, wrap: getComputedStyle(bar).flexWrap, cls: bar.classList.contains("wrap2"),
+      ox: getComputedStyle(bar).overflowX, scrolls: bar.scrollWidth > bar.clientWidth + 2 };
+  });
+  check("tabs at 390: the row is still a single scrolling line (no wrap)",
+    one.lines === 1 && one.wrap === "nowrap" && !one.cls && one.ox === "auto" && one.scrolls, JSON.stringify(one));
 
   // ---- the score ticker ----
   const tk = await mp.evaluate(() => {
