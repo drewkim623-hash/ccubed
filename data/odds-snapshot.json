@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-01T11:12:50.668Z",
- "at": 1796123570668,
+ "generated": "2026-12-01T14:30:11.622Z",
+ "at": 1796135411622,
  "season": "2026",
  "week": 13,
  "liveWeek": null,
@@ -13,10 +13,10 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12545,
-   "titleNow": 0.2615,
+   "titleNow": 0.2613,
    "playoffWas": 0.6402,
    "playoffNow": 1,
-   "wins": 9.26185,
+   "wins": 9.2624,
    "titleOdds": 260,
    "titleOddsOpen": 650,
    "playoffOdds": -19900
@@ -26,26 +26,26 @@
    "rid": 12,
    "manager": "bigmoneyjos",
    "titleWas": 0.05745,
-   "titleNow": 0.0008,
+   "titleNow": 0.00085,
    "playoffWas": 0.4198,
-   "playoffNow": 0.0128,
-   "wins": 5.88215,
-   "titleOdds": 117820,
+   "playoffNow": 0.013,
+   "wins": 5.88835,
+   "titleOdds": 110890,
    "titleOddsOpen": 1540,
-   "playoffOdds": 7270
+   "playoffOdds": 7160
   },
   {
    "uid": "646481339029475328",
    "rid": 1,
    "manager": "drewkim",
    "titleWas": 0.04115,
-   "titleNow": 0.0004,
+   "titleNow": 0.0003,
    "playoffWas": 0.35375,
-   "playoffNow": 0.00415,
-   "wins": 6.094,
-   "titleOdds": 235750,
+   "playoffNow": 0.0038,
+   "wins": 6.0832,
+   "titleOdds": 314370,
    "titleOddsOpen": 2190,
-   "playoffOdds": 22630
+   "playoffOdds": 24730
   },
   {
    "uid": "1257789215605788672",
@@ -54,21 +54,21 @@
    "titleWas": 0.03905,
    "titleNow": 0.0005,
    "playoffWas": 0.35045,
-   "playoffNow": 0.0118,
-   "wins": 5.762,
+   "playoffNow": 0.01205,
+   "wins": 5.76605,
    "titleOdds": 188580,
    "titleOddsOpen": 2320,
-   "playoffOdds": 7890
+   "playoffOdds": 7730
   },
   {
    "uid": "1002352049469693952",
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09495,
-   "titleNow": 0.1203,
+   "titleNow": 0.1211,
    "playoffWas": 0.5597,
    "playoffNow": 0.87635,
-   "wins": 8.0758,
+   "wins": 8.07185,
    "titleOdds": 680,
    "titleOddsOpen": 890,
    "playoffOdds": -1310
@@ -78,10 +78,10 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0849,
-   "titleNow": 0.04745,
+   "titleNow": 0.0473,
    "playoffWas": 0.53305,
-   "playoffNow": 0.52445,
-   "wins": 7.0063,
+   "playoffNow": 0.52295,
+   "wins": 7.0005,
    "titleOdds": 1890,
    "titleOddsOpen": 1010,
    "playoffOdds": -125
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.518,
    "playoffNow": 0,
-   "wins": 5.07075,
+   "wins": 5.08055,
    "titleOdds": null,
    "titleOddsOpen": 1030,
    "playoffOdds": null
@@ -104,11 +104,11 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.0455,
-   "titleNow": 0.0451,
+   "titleNow": 0.0449,
    "playoffWas": 0.36245,
-   "playoffNow": 0.6837,
-   "wins": 7.84715,
-   "titleOdds": 1990,
+   "playoffNow": 0.68445,
+   "wins": 7.8471,
+   "titleOdds": 2000,
    "titleOddsOpen": 1970,
    "playoffOdds": -260
   },
@@ -117,10 +117,10 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1517,
-   "titleNow": 0.17125,
+   "titleNow": 0.1714,
    "playoffWas": 0.6862,
-   "playoffNow": 0.957,
-   "wins": 8.03855,
+   "playoffNow": 0.9572,
+   "wins": 8.0393,
    "titleOdds": 450,
    "titleOddsOpen": 520,
    "playoffOdds": -19900
@@ -130,10 +130,10 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.1335,
-   "titleNow": 0.19275,
+   "titleNow": 0.19195,
    "playoffWas": 0.65145,
-   "playoffNow": 0.9683,
-   "wins": 8.04345,
+   "playoffNow": 0.9684,
+   "wins": 8.04065,
    "titleOdds": 390,
    "titleOddsOpen": 610,
    "playoffOdds": -19900
@@ -143,10 +143,10 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0954,
-   "titleNow": 0.15995,
+   "titleNow": 0.1604,
    "playoffWas": 0.5477,
-   "playoffNow": 0.96145,
-   "wins": 8.1933,
+   "playoffNow": 0.9618,
+   "wins": 8.19165,
    "titleOdds": 490,
    "titleOddsOpen": 890,
    "playoffOdds": -19900
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.37725,
    "playoffNow": 0,
-   "wins": 4.7247,
+   "wins": 4.7284,
    "titleOdds": null,
    "titleOddsOpen": 1890,
    "playoffOdds": null
@@ -167,6 +167,20 @@
  ],
  "games": [],
  "hurt": [
+  {
+   "manager": "nikhil1123",
+   "cost": 0.07981931519320251,
+   "players": [
+    {
+     "name": "Tee Higgins",
+     "status": "Out"
+    },
+    {
+     "name": "Ollie Gordon II",
+     "status": "Questionable"
+    }
+   ]
+  },
   {
    "manager": "edyun1",
    "cost": 0.07313128399538482,
@@ -272,6 +286,14 @@
  "nfl": null,
  "articles": [
   {
+   "slug": "a-162-44-lost-in-the-highest-scoring-week-of-the-season",
+   "kicker": "2026 · week 12",
+   "headline": "A 162.44 Lost in the Highest-Scoring Week of the Season",
+   "dek": "Tshough (tonypng) posted the highest losing score of the season and fell to Team Meta/Bloomberg (jiddyyyyyy), 164.76 to 162.44, after the board's last weekend reading had it 96.0 percent to win. Week 12's 1,668.84 points topped week 5's 1,664.72. Every game in full, below.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-01"
+  },
+  {
    "slug": "two-teams-hold-51-665-percent-of-the-title-and-nobody-else-is-above-14-425",
    "kicker": "2026 · week 12",
    "headline": "Two Teams Hold 51.665 Percent of the Title, and Nobody Else Is Above 14.425",
@@ -286,14 +308,6 @@
    "dek": "All six week 12 matchups replay week 1 and all six are priced, with favorites between 53.0 and 93.3 percent. Uzzz uzz uzz (jjnhwg) trails by 11.74 and has gained 11.655 points of playoff chance since Wednesday; Team Meta/Bloomberg (jiddyyyyyy) has lost 8.095. Every game, below.",
    "byline": "C Cubed desk",
    "date": "2026-11-27"
-  },
-  {
-   "slug": "two-teams-are-0-01325-projected-wins-apart-and-28-7-points-of-playoff-chance-apart",
-   "kicker": "2026 · week 11",
-   "headline": "Two Teams Are 0.01325 Projected Wins Apart and 28.7 Points of Playoff Chance Apart",
-   "dek": "The board projects Uzzz uzz uzz (jjnhwg), 6-4, for 7.3256 wins and n² (nikhil1123), 5-5, for 7.33885, and prices them at 44.035 and 72.735 percent to make the playoffs. Since Nov 12 one lost 25.715 points of chance and the other gained 26.795.",
-   "byline": "C Cubed desk",
-   "date": "2026-11-21"
   }
  ]
 }
