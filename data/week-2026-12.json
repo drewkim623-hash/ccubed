@@ -2,8 +2,8 @@
  "_comment": "Written by build-week.mjs in GitHub Actions. The weekly writing job reads this instead of calling Sleeper, which it cannot reach. Everything is already resolved to manager and player names — no ids need looking up.",
  "season": "2026",
  "week": 12,
- "generated": "2026-12-01T04:41:27.815Z",
- "generated_at": "2026-12-01T04:41:27.815Z",
+ "generated": "2026-12-01T05:43:34.165Z",
+ "generated_at": "2026-12-01T05:43:34.165Z",
  "final": true,
  "standings_through_week": 12,
  "standings_folded": true,
@@ -1231,17 +1231,6 @@
    "waiver_budget_used": 63
   },
   {
-   "manager": "yojarshh",
-   "team": "S2? #jtw #imwallin",
-   "roster_id": 3,
-   "wins": 4,
-   "losses": 8,
-   "ties": 0,
-   "points_for": 1451.72,
-   "points_against": 1553.38,
-   "waiver_budget_used": 50
-  },
-  {
    "manager": "edyun1",
    "team": "Tshough",
    "roster_id": 5,
@@ -1251,6 +1240,17 @@
    "points_for": 1426.5,
    "points_against": 1659.02,
    "waiver_budget_used": 12
+  },
+  {
+   "manager": "yojarshh",
+   "team": "S2? #jtw #imwallin",
+   "roster_id": 3,
+   "wins": 4,
+   "losses": 8,
+   "ties": 0,
+   "points_for": 1451.72,
+   "points_against": 1553.38,
+   "waiver_budget_used": 50
   }
  ],
  "transactions": [
