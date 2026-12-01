@@ -1,6 +1,6 @@
 {
  "_comment": "Written by build-odds-history.mjs from data/odds-snapshot.json: every committed copy git can see plus the working-tree one. weeks rows are merged across runs and never removed or rewritten. One row per matchup per snapshot; pA is the chance manager a beats manager b as the site priced it at that moment. teams holds one row per team per finalized week: playoff and title are the site's playoffNow and titleNow from a snapshot taken between weeks, and a week there is replaced whole when read again.",
- "generated": "2026-11-29T20:54:37.876Z",
+ "generated": "2026-12-01T04:42:00.964Z",
  "weeks": {
   "2026-6": [
    {
@@ -6692,6 +6692,168 @@
     "aPts": 111.14,
     "bPts": 137,
     "settled": false
+   },
+   {
+    "at": "2026-11-30T11:09:59.330Z",
+    "a": "jiddyyyyyy",
+    "b": "tonypng",
+    "pA": 0.03969172903731527,
+    "aPts": 135.06,
+    "bPts": 162.44,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T11:09:59.330Z",
+    "a": "drewkim",
+    "b": "asierbelay",
+    "pA": 0.9919125429949167,
+    "aPts": 139.94,
+    "bPts": 94.42,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T11:09:59.330Z",
+    "a": "edyun1",
+    "b": "Lee284",
+    "pA": 0.000003938193870955953,
+    "aPts": 101.14,
+    "bPts": 146.32,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T11:09:59.330Z",
+    "a": "andychoe03",
+    "b": "bigmoneyjos",
+    "pA": 0,
+    "aPts": 119.62,
+    "bPts": 125.24,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T11:09:59.330Z",
+    "a": "yojarshh",
+    "b": "jjnhwg",
+    "pA": 0,
+    "aPts": 113.54,
+    "bPts": 156.8,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T11:09:59.330Z",
+    "a": "nikhil1123",
+    "b": "saiky7",
+    "pA": 0,
+    "aPts": 123.5,
+    "bPts": 135.22,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T14:27:28.095Z",
+    "a": "jiddyyyyyy",
+    "b": "tonypng",
+    "pA": 0.039567945838166474,
+    "aPts": 135.06,
+    "bPts": 162.44,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T14:27:28.095Z",
+    "a": "drewkim",
+    "b": "asierbelay",
+    "pA": 0.9919025247864774,
+    "aPts": 139.94,
+    "bPts": 94.42,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T14:27:28.095Z",
+    "a": "edyun1",
+    "b": "Lee284",
+    "pA": 0.00000390616141304756,
+    "aPts": 101.14,
+    "bPts": 146.32,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T14:27:28.095Z",
+    "a": "andychoe03",
+    "b": "bigmoneyjos",
+    "pA": 0,
+    "aPts": 119.62,
+    "bPts": 125.24,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T14:27:28.095Z",
+    "a": "yojarshh",
+    "b": "jjnhwg",
+    "pA": 0,
+    "aPts": 113.54,
+    "bPts": 156.8,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T14:27:28.095Z",
+    "a": "nikhil1123",
+    "b": "saiky7",
+    "pA": 0,
+    "aPts": 123.5,
+    "bPts": 135.22,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T23:24:39.061Z",
+    "a": "jiddyyyyyy",
+    "b": "tonypng",
+    "pA": 0.03956753133520391,
+    "aPts": 135.06,
+    "bPts": 162.44,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T23:24:39.061Z",
+    "a": "drewkim",
+    "b": "asierbelay",
+    "pA": 0.9919025247864774,
+    "aPts": 139.94,
+    "bPts": 94.42,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T23:24:39.061Z",
+    "a": "edyun1",
+    "b": "Lee284",
+    "pA": 0.000003903443647534921,
+    "aPts": 101.14,
+    "bPts": 146.32,
+    "settled": false
+   },
+   {
+    "at": "2026-11-30T23:24:39.061Z",
+    "a": "andychoe03",
+    "b": "bigmoneyjos",
+    "pA": 0,
+    "aPts": 119.62,
+    "bPts": 125.24,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T23:24:39.061Z",
+    "a": "yojarshh",
+    "b": "jjnhwg",
+    "pA": 0,
+    "aPts": 113.54,
+    "bPts": 156.8,
+    "settled": true
+   },
+   {
+    "at": "2026-11-30T23:24:39.061Z",
+    "a": "nikhil1123",
+    "b": "saiky7",
+    "pA": 0,
+    "aPts": 123.5,
+    "bPts": 135.22,
+    "settled": true
    }
   ]
  },
@@ -7296,6 +7458,92 @@
     "manager": "yojarshh",
     "playoff": 0.12035,
     "title": 0.01595
+   }
+  ],
+  "2026-12": [
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "1002352049469693952",
+    "manager": "saiky7",
+    "playoff": 0.8652,
+    "title": 0.1048
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "1018665525720920064",
+    "manager": "bigmoneyjos",
+    "playoff": 0.0002,
+    "title": 0
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "1035404182708203520",
+    "manager": "jiddyyyyyy",
+    "playoff": 0.96805,
+    "title": 0.1707
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "1057211129820213248",
+    "manager": "Lee284",
+    "playoff": 0.9864,
+    "title": 0.18195
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "1257789215605788672",
+    "manager": "andychoe03",
+    "playoff": 0,
+    "title": 0
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "1260403115740368896",
+    "manager": "edyun1",
+    "playoff": 0,
+    "title": 0
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "1264454496394674176",
+    "manager": "asierbelay",
+    "playoff": 1,
+    "title": 0.2218
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "466018540445495296",
+    "manager": "nikhil1123",
+    "playoff": 0.60595,
+    "title": 0.0776
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "646481339029475328",
+    "manager": "drewkim",
+    "playoff": 0.005,
+    "title": 0.00055
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "809500620536004608",
+    "manager": "jjnhwg",
+    "playoff": 0.5804,
+    "title": 0.0315
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "809957555957813248",
+    "manager": "tonypng",
+    "playoff": 0.9888,
+    "title": 0.2111
+   },
+   {
+    "at": "2026-12-01T04:42:00.883Z",
+    "uid": "997714306332491776",
+    "manager": "yojarshh",
+    "playoff": 0,
+    "title": 0
    }
   ]
  }
