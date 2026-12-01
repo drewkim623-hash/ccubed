@@ -68,7 +68,7 @@
   nav.tabs .wrap::after{right:var(--pad);background:linear-gradient(90deg,transparent,var(--plane) 70%)}
   nav.tabs .wrap.more::after,nav.tabs .wrap.less::before{opacity:1}
   /* Arrow buttons: real controls that page the row, right while there is more, left once scrolled. */
-  .tabarr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;padding:0;
+  .tabarr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;padding:0;
     border-radius:999px;display:grid;place-items:center;font-family:inherit;font-weight:700;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;
     background:var(--raised);border:1px solid var(--ring);box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
   .tabarr:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -78,7 +78,8 @@
   .tabarr-l{left:calc(var(--pad) - 6px)}
   .tabrow button{
     background:transparent;border:1px solid transparent;border-radius:999px;color:var(--muted);
-    font-weight:650;font-size:14.5px;padding:8px 15px;cursor:pointer;white-space:nowrap;transition:.14s}
+    font-weight:650;font-size:14.5px;padding:8px 15px;cursor:pointer;white-space:nowrap;transition:.14s;
+    box-sizing:border-box;min-height:44px;min-width:44px;flex:none}
   .tabrow button:hover{color:var(--ink-2);background:var(--raised)}
   .tabrow button[aria-selected="true"]{color:var(--on-a);background:var(--blue);border-color:var(--blue)}
 
@@ -1529,6 +1530,19 @@
       font-size:12.5px;font-weight:500;line-height:1.45;letter-spacing:0;text-transform:none;text-align:left;
       color:var(--ink);box-shadow:0 8px 26px rgba(0,0,0,.7)}
   .jx-pop[hidden]{display:none}
+  /* Invisible 44px hit areas on small text controls; visible size and layout unchanged.
+     Anchored right and grown leftward: overflow to the left never adds to scrollWidth,
+     so a short label at a table cell's right edge doesn't widen its cell. */
+  .jx,.pl-dec summary,.injkey summary{position:relative}
+  .jx::after,.pl-dec summary::after,.injkey summary::after{content:"";position:absolute;
+      right:0;top:50%;transform:translateY(-50%);width:max(100%,44px);height:max(100%,44px);background:transparent}
+  /* Where a hit area would spill onto a neighbouring control, the neighbour wins. */
+  .dboard .bc .jx::after{content:none}
+  .gside{position:relative;z-index:1}
+  /* Injuries key: explainers in running prose stay one line tall so they don't cover the
+     next line; the summary grows upward only, into plain text, never into the open details. */
+  .injkey p .jx::after,.injkey details > *:not(summary) .jx::after{height:100%}
+  .injkey summary::after{top:auto;bottom:0;transform:none;height:max(100%,44px)}
 
   /* ============ blend theme ============
      Gold on aubergine with a violet counter-glow; Space Grotesk for headlines and
@@ -1976,6 +1990,186 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   }
+
+  /* ===================================================================
+     DASHBOARD LAYER — shared tokens, then nav, the More sheet, cards and
+     motion. Colours, fonts and radii stay the blend theme's own; this layer
+     sets tap targets, depth and timing.
+     =================================================================== */
+  :root{
+    --r-pill:999px;
+    --ease:cubic-bezier(.2,.8,.2,1); --ease-pop:cubic-bezier(.2,.8,.2,1.2);
+    --t-press:150ms; --t-hover:200ms; --t-enter:500ms; --t-bar:700ms; --t-count:900ms;
+    --card-a:#1d1429; --card-b:#170f22;
+    --card-line:var(--edge); --card-line-hi:rgba(var(--a-rgb),.34);
+    --card-shadow:0 1px 0 rgba(255,255,255,.045) inset,0 14px 34px -18px rgba(0,0,0,.75);
+  }
+
+  /* ---- nav: 36px pills inside 44px tap targets, the lit one slides ---- */
+  nav.tabs .wrap{display:flex;align-items:center;gap:6px}
+  nav.tabs .tabrow{flex:1 1 auto;min-width:0;position:relative;gap:2px}
+  /* The fade and right arrow sit just left of the More button, whatever its width (set by tabHint). */
+  nav.tabs .wrap::after{right:calc(var(--pad) + var(--allw,50px))}
+  .tabarr-r{right:calc(var(--pad) + var(--allw,50px) - 6px)}
+  /* Transparent 4px top and bottom borders make the 44px target around a 36px pill;
+     no side borders, so every pixel of width goes to the label and its padding. */
+  .tabrow button{position:relative;z-index:1;border:4px solid transparent;border-left-width:0;border-right-width:0;background-clip:padding-box;
+    padding:0 var(--tabpad,15px);font-size:14px;
+    transition:color var(--t-hover) var(--ease),background-color var(--t-hover) var(--ease),transform var(--t-press) var(--ease)}
+  .tabrow button:hover{background-color:rgba(255,255,255,.05);color:var(--ink)}
+  .tabrow button:active{transform:scale(.97)}
+  .tabrow button[aria-selected="true"]{border-color:transparent}
+  /* The lit pill is one element that travels; the button it sits under goes clear. */
+  .tabrow.has-ind button[aria-selected="true"]{background-color:transparent;box-shadow:none;color:var(--on-a)}
+  .tabind{position:absolute;z-index:0;left:0;top:0;height:36px;width:0;border-radius:var(--r-pill);pointer-events:none;
+    background:var(--blue);box-shadow:0 0 16px rgba(var(--a-rgb),.40);
+    transition:transform .45s var(--ease),width .45s var(--ease),opacity .2s}
+  .tabind.off{opacity:0}
+  /* Desktop only: when even the tightest padding won't fit every tab on one line,
+     fitTabs() adds .wrap2 and the row breaks onto a second line instead of scrolling.
+     Tabs keep their TABS order; the More button stays at the end of the row. */
+  @media (min-width:1024px){
+    nav.tabs .tabrow.wrap2{flex-wrap:wrap;overflow-x:visible}
+  }
+  .taball{flex:none;height:44px;padding:0 14px 0 12px;gap:7px;display:flex;align-items:center;border-radius:var(--r-pill);cursor:pointer;
+    font:600 14px var(--body);color:var(--ink-2);background:rgba(255,255,255,.04);border:1px solid var(--card-line);
+    transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease),transform var(--t-press) var(--ease)}
+  .taball svg{width:16px;height:16px;flex:none}
+  .taball:hover{background:rgba(var(--a-rgb),.12);color:var(--a);border-color:rgba(var(--a-rgb),.4)}
+  .taball[aria-expanded="true"]{background:rgba(var(--a-rgb),.15);color:var(--a);border-color:rgba(var(--a-rgb),.4)}
+  .taball:active{transform:scale(.97)}
+  .taball:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+  @media (max-width:640px){
+    .taball span{display:none}
+    .taball{padding:0;width:44px;justify-content:center}
+  }
+
+  /* ---- More: every tab, grouped and searchable; fits the window and scrolls inside ---- */
+  .secbg{position:fixed;inset:0;z-index:90;background:rgba(6,3,10,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    opacity:0;transition:opacity 250ms var(--ease)}
+  .secbg.on{opacity:1}
+  .secbg[hidden],.secsheet[hidden]{display:none}
+  .secsheet{position:fixed;z-index:91;right:var(--right,16px);top:var(--top,76px);width:min(600px,calc(100vw - 24px));
+    transform:translateY(-8px);opacity:0;border-radius:var(--r);border:1px solid var(--card-line);padding:0 14px 16px;
+    background:linear-gradient(180deg,var(--card-a),var(--card-b));box-shadow:0 30px 70px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.05) inset;
+    max-height:calc(100dvh - var(--top,76px) - 16px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+    transition:transform 280ms var(--ease),opacity 200ms var(--ease)}
+  .secsheet.on{transform:none;opacity:1}
+  .sechd{display:flex;align-items:center;justify-content:space-between;font-family:var(--disp);font-weight:700;font-size:16px;
+    position:sticky;top:0;z-index:2;background:var(--card-a);margin:0 -14px;padding:14px 16px 10px}
+  .secx{width:44px;height:44px;border-radius:50%;border:0;background:var(--raised);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .secx svg{width:16px;height:16px}
+  .secsearch{position:sticky;top:68px;z-index:2;display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:0 6px 0 12px;height:44px;
+    border-radius:12px;background:var(--plane);border:1px solid var(--card-line);transition:border-color var(--t-hover) var(--ease);
+    box-shadow:0 -12px 0 var(--card-a),0 10px 16px -6px var(--card-a)}
+  .secsearch:focus-within{border-color:rgba(var(--a-rgb),.55)}
+  .secsearch svg{width:17px;height:17px;color:var(--muted);flex:none}
+  .secsearch input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--ink);font:500 16px var(--body);outline:none}
+  .secsearch input::-webkit-search-cancel-button{display:none}
+  .secclear{height:32px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--card-line);background:var(--raised);color:var(--ink-2);
+    font:600 12.5px var(--body);cursor:pointer;position:relative}
+  .secclear::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:max(100%,44px);height:44px}
+  .secclear[hidden]{display:none}
+  .secgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .secgrp{grid-column:1/-1;margin:10px 4px 2px;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .secgrp:first-child{margin-top:0}
+  .secgrp[hidden]{display:none}
+  .secgrid button{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:60px;padding:9px 10px;border-radius:var(--rs);
+    text-align:left;cursor:pointer;color:var(--ink);font:inherit;background:transparent;border:1px solid transparent;
+    transition:background-color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease),transform var(--t-press) var(--ease)}
+  .secgrid button[hidden]{display:none}
+  .secgrid button:hover,.secgrid button:focus-visible{background:rgba(255,255,255,.05);border-color:var(--card-line)}
+  .secgrid button:active{transform:scale(.97)}
+  .secgrid button[aria-current="true"]{background:rgba(var(--a-rgb),.10);border-color:rgba(var(--a-rgb),.4)}
+  .secic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(var(--a-rgb),.16),rgba(185,140,255,.10));border:1px solid var(--card-line)}
+  .secic svg{width:20px;height:20px;color:var(--a-lt)}
+  .sectx{display:flex;flex-direction:column;min-width:0}
+  .sectx b{font:700 14.5px/1.2 var(--disp)}
+  .sectx span{font-size:12px;line-height:1.35;color:var(--muted)}
+  .secnone{margin:16px 4px 8px;color:var(--muted);font-size:13.5px;text-align:center}
+  .secsheet.on .secgrid button{animation:secin var(--t-enter) var(--ease) both;animation-delay:calc(min(var(--i),10) * 20ms)}
+  @keyframes secin{from{opacity:0;transform:translateY(10px)}}
+  @media (min-width:641px) and (max-height:820px){
+    .secgrid button{min-height:52px;padding:6px 10px}
+    .secic{width:34px;height:34px;border-radius:10px}
+  }
+  @media (max-width:640px){
+    /* On a phone it is a bottom sheet, under the thumb. */
+    .secsheet{left:0;right:0;top:auto;bottom:0;width:auto;transform:translateY(100%);opacity:1;max-height:88dvh;
+      border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:max(18px,env(safe-area-inset-bottom));transition:transform 380ms var(--ease)}
+    .secsheet.on{transform:none}
+    .sechd{padding-top:18px}
+    .sechd::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--mid)}
+    .secsearch{top:72px}
+    .secgrid button{min-height:56px;gap:9px;padding:8px}
+    .secic{width:34px;height:34px;border-radius:10px}
+    .sectx b{font-size:13.5px}
+    .sectx span{font-size:11px}
+  }
+  body.sec-open{overflow:hidden}
+
+  /* ---- the score ticker ---- */
+  .sticker{display:flex;align-items:stretch;margin:0 0 18px;border-radius:var(--r);overflow:hidden;cursor:pointer;
+    background:linear-gradient(90deg,var(--surface),var(--raised));border:1px solid var(--card-line);box-shadow:var(--card-shadow);height:48px}
+  .sticker[hidden]{display:none}
+  .tklab{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border:0;cursor:pointer;
+    padding:0 14px;min-width:44px;background:var(--a);color:var(--on-a);font-family:var(--disp);font-weight:700;font-size:14px;
+    letter-spacing:.06em;text-transform:uppercase;line-height:1.05;position:relative;z-index:2}
+  .tklab small{font-size:10.5px;letter-spacing:.08em;opacity:.75}
+  .tklab .livedot{margin-right:5px;vertical-align:1px;background:var(--on-a)}
+  .sticker.live .tklab{background:var(--red);color:#fff}
+  .sticker.live .tklab .livedot{background:#fff}
+  .tkview{position:relative;flex:1;min-width:0;overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);
+            mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+  .tktrack{display:flex;width:max-content;height:100%;animation:tkcrawl var(--tkdur,40s) linear infinite}
+  .sticker:hover .tktrack,.sticker:focus-within .tktrack{animation-play-state:paused}
+  @keyframes tkcrawl{to{transform:translateX(-50%)}}
+  .tkrun{display:flex;align-items:center;height:100%}
+  .tkgame{display:flex;align-items:center;gap:8px;padding:0 22px;height:100%;white-space:nowrap;position:relative}
+  .tkgame::after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:1px;background:var(--edge)}
+  .tkside{display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:13.5px}
+  .tkside .av{width:22px;height:22px}
+  .tkpt{font-family:var(--disp);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .tkside.win .tknm,.tkside.lead .tknm{color:var(--ink);font-weight:600}
+  .tkside.win .tkpt{color:var(--a)}
+  .tkside.lead .tkpt{color:var(--a2)}
+  .tkvs{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .tktag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--on-a);background:var(--a);
+    border-radius:var(--r-pill);padding:2px 7px}
+  .tkpt.tkflash{animation:tkflash .9s ease-out}
+  @keyframes tkflash{0%{color:#fff;transform:scale(1.18)}100%{transform:none}}
+  @media (max-width:560px){
+    .sticker{margin:0 0 14px;height:44px}
+    .tklab{padding:0 11px;font-size:12.5px}
+    .tkgame{padding:0 16px}
+    .tkside{font-size:12.5px}
+    .tkpt{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tkview{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+    .tkrun[aria-hidden="true"]{display:none}
+  }
+
+  /* ---- cards: one glass treatment, hairline edge, lift and press ---- */
+  .tile,.mcard,.rowc,.teaser,.acard,.wgame,.card,.dcard,.game,.rec,.recap,.trade,.compare,.method,.board{
+    border-color:var(--card-line);box-shadow:var(--card-shadow)}
+  .mcard,.rowc,.card,.dcard,.game,.rec,.recap,.trade,.board,.compare,.method{
+    background-color:var(--card-b);background-image:linear-gradient(180deg,var(--card-a),var(--card-b))}
+  .mcard,.rowc,.teaser,.wgame,.game,.trade{
+    transition:transform var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease),background-color var(--t-hover) var(--ease)}
+  @media (hover:hover){
+    .mcard:hover,.rowc:hover,.teaser:hover,.wgame:hover,.game:hover,.trade:hover{
+      transform:translateY(-2px);border-color:var(--card-line-hi);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 38px -16px rgba(0,0,0,.8)}
+  }
+  .mcard:active,.rowc:active,.wgame:active,.teaser:active{transform:scale(.97)}
+  .tile .v,.mcard .rec,.wp,.tkpt,.price .o{font-variant-numeric:tabular-nums}
+
+  /* ---- count-ups paint over the real figure; the text underneath never changes ---- */
+  .counting{position:relative;color:transparent !important;-webkit-text-fill-color:transparent}
+  .counting::after{content:attr(data-c);position:absolute;inset:0;color:var(--cc);-webkit-text-fill-color:var(--cc);white-space:nowrap;text-align:inherit}
+  @media (prefers-reduced-motion:reduce){.tabind,.secsheet,.secbg{transition:none}}
 </style>
 </head>
 <body>
@@ -1989,7 +2183,17 @@
   </div>
 </header>
 
-<nav class="tabs"><div class="wrap"><div class="tabrow" id="tabs" role="tablist"></div><button type="button" class="tabarr tabarr-l" aria-label="Scroll tabs left" aria-controls="tabs" hidden>‹</button><button type="button" class="tabarr tabarr-r" aria-label="Scroll tabs right" aria-controls="tabs" hidden>›</button></div></nav>
+<nav class="tabs"><div class="wrap"><div class="tabrow" id="tabs" role="tablist"></div><button type="button" class="tabarr tabarr-l" aria-label="Scroll tabs left" aria-controls="tabs" hidden>‹</button><button type="button" class="tabarr tabarr-r" aria-label="Scroll tabs right" aria-controls="tabs" hidden>›</button><button type="button" class="taball" id="tabAll" aria-label="All pages" aria-haspopup="dialog" aria-expanded="false" aria-controls="secSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>More</span></button></div></nav>
+<div class="secbg" id="secBg" hidden></div>
+<div class="secsheet" id="secSheet" role="dialog" aria-modal="true" aria-label="All pages" hidden>
+  <div class="sechd"><span>All pages</span><button type="button" class="secx" id="secX" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="secsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" id="secQ" placeholder="Search pages" autocomplete="off" aria-label="Search pages" aria-controls="secGrid">
+    <button type="button" class="secclear" id="secClear" hidden>Clear</button></div>
+  <div class="secgrid" id="secGrid"></div>
+  <p class="secnone" id="secNone" hidden>No page matches that.</p>
+</div>
 
 <main class="wrap">
   <div id="loader">
@@ -2711,11 +2915,15 @@ function buildTabs() {
     b.onclick = () => show(t.id);
     bar.appendChild(b);
   });
-  tabHint();
+  bar.appendChild(el("span", "tabind off"));
+  bar.classList.add("has-ind");
+  buildSections();
+  fitTabs();
   if (!bar.dataset.hint) {
     bar.dataset.hint = "1";
     bar.addEventListener("scroll", tabHint, { passive: true });
-    window.addEventListener("resize", tabHint, { passive: true });
+    window.addEventListener("resize", fitTabs, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTabs);
     // Each arrow pages the row by most of its width.
     const page = dir => bar.scrollBy({ left: dir * Math.max(120, bar.clientWidth * 0.8), behavior: "smooth" });
     $(".tabarr-r").onclick = () => page(1);
@@ -2730,6 +2938,8 @@ function buildTabs() {
  */
 function tabHint() {
   const bar = $("#tabs"), w = bar.parentElement;
+  const all = $("#tabAll");
+  if (all) w.style.setProperty("--allw", (all.offsetWidth + 6) + "px");
   const over = bar.scrollWidth > bar.clientWidth + 2;
   w.classList.toggle("over", over);
   w.classList.toggle("more", over && bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 2);
@@ -2742,6 +2952,40 @@ function tabHint() {
   l.hidden = !w.classList.contains("less");
   if (had === r && r.hidden && !l.hidden) l.focus();
   else if (had === l && l.hidden && !r.hidden) r.focus();
+}
+/**
+ * Desktop: every tab fits the row without scrolling, however many TABS there
+ * are. The side padding is whatever the row has room for, shared evenly, between
+ * a tight floor and the roomy default; if even the floor will not fit, the row
+ * wraps onto a second line (.wrap2) and the padding is re-shared across both
+ * lines, so nothing scrolls. Phones keep the default padding and the scroll.
+ */
+const TAB_FIT_MIN = 1024, TAB_PAD_MIN = 4, TAB_PAD_MAX = 15, TAB_LINES_MAX = 2;
+/** How many lines the tab row's visible buttons sit on. */
+function tabLines(btns) { return new Set(btns.map(b => b.offsetTop)).size; }
+function fitTabs() {
+  const bar = $("#tabs"); if (!bar) return;
+  const btns = [...bar.querySelectorAll('button[role="tab"]')].filter(b => b.offsetParent !== null);
+  bar.style.removeProperty("--tabpad");
+  bar.classList.remove("wrap2");
+  if (innerWidth >= TAB_FIT_MIN && btns.length) {
+    bar.style.setProperty("--tabpad", "0px");
+    const bare = btns.reduce((t, b) => t + b.getBoundingClientRect().width, 0);
+    const gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
+    const room = bar.clientWidth - gap * (btns.length - 1) - 2;
+    const pad = Math.floor((room - bare) / (2 * btns.length));
+    bar.style.setProperty("--tabpad", Math.max(TAB_PAD_MIN, Math.min(TAB_PAD_MAX, pad)) + "px");
+    if (pad < TAB_PAD_MIN && bar.scrollWidth > bar.clientWidth + 2) {
+      // Too many tabs for one line even at the floor: wrap, and share two lines'
+      // room. Greedy line breaks waste a little, so step down until it's two lines.
+      bar.classList.add("wrap2");
+      let p = Math.max(TAB_PAD_MIN, Math.min(TAB_PAD_MAX, Math.floor((TAB_LINES_MAX * (room + gap) - bare) / (2 * btns.length))));
+      bar.style.setProperty("--tabpad", p + "px");
+      while (p > TAB_PAD_MIN && tabLines(btns) > TAB_LINES_MAX) bar.style.setProperty("--tabpad", --p + "px");
+    }
+  }
+  tabHint();
+  placeTabInd(false);
 }
 /** Scrolls the tab row (only the row, never the page) so the selected tab sits in the middle. */
 function revealTab(id, smooth) {
@@ -2769,7 +3013,198 @@ function tabNudge() {
   bar.scrollTo({ left: start + 40, behavior: "smooth" });
   setTimeout(() => bar.scrollTo({ left: start, behavior: "smooth" }), 550);
 }
+/* -------------------------------------------- every page, one tap away */
+// Line icons for the More sheet, on a 24-unit grid with a 1.8 stroke. A tab
+// with no icon here gets the generic list icon, so new tabs never break it.
+const TAB_ICONS = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
+  scores: "M4 5h16v14H4zM12 5v14M4 12h3M17 12h3",
+  managers: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6",
+  records: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3",
+  matchups: "M7 4 3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8",
+  power: "M13 2 4 14h7l-1 8 9-12h-7z",
+  odds: "M3 3v18h18M7 15l4-4 3 3 6-7",
+  injuries: "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
+  picture: "M3 5h5v5H3zM3 14h5v5H3zM8 7.5h3v9H8M11 12h4M15 9.5h6v5h-6z",
+  toilet: "M12 3v14M6 11l6 6 6-6M5 21h14",
+  draft: "M4 4h16v16H4zM4 9.5h16M4 15h16M9.5 4v16M15 4v16",
+  trades: "M17 3l4 4-4 4M21 7H7M7 21l-4-4 4-4M3 17h14",
+  stats: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  rankings: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  recaps: "M5 3h11l3 3v15H5zM9 8h6M9 12h6M9 16h4",
+  ask: "M4 5h16v11H9l-5 4z",
+};
+const TAB_DESC = {
+  home: "This week at a glance", scores: "Every matchup, every week", managers: "Career profiles",
+  records: "Trophies and the record book", matchups: "Head-to-head and rivalries", power: "This week's power board",
+  odds: "Title, playoff and game prices", injuries: "Who's hurt, and what it costs", picture: "Seeds and the bracket",
+  toilet: "The race for last", draft: "Draft board and grades", trades: "Every trade, graded",
+  stats: "Every game, drawn", rankings: "Position ranks", recaps: "Columns and weekly write-ups", ask: "Ask anything about the league",
+};
+// The More sheet groups its pages so the list reads like a menu, not a pile.
+// A tab not listed here lands in the last group; a group with no tab in it never shows.
+const SEC_GROUPS = [
+  { name: "This week", ids: ["home", "scores", "power", "odds", "injuries", "picture", "toilet"] },
+  { name: "League history", ids: ["managers", "records", "matchups", "draft", "trades"] },
+  { name: "Numbers", ids: ["stats", "rankings"] },
+  { name: "Reads", ids: ["recaps", "ask"] },
+];
+const icon24 = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const REDUCED = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+function buildSections() {
+  const grid = $("#secGrid"); if (!grid) return;
+  grid.innerHTML = "";
+  const groupOf = id => SEC_GROUPS.find(g => g.ids.includes(id)) || SEC_GROUPS[SEC_GROUPS.length - 1];
+  const order = [...TABS].sort((a, b) => SEC_GROUPS.indexOf(groupOf(a.id)) - SEC_GROUPS.indexOf(groupOf(b.id)));
+  let lastG = null;
+  order.forEach((t, i) => {
+    const g = groupOf(t.id);
+    if (g !== lastG) { const h = el("h3", "secgrp", esc(g.name)); h.dataset.grp = g.name; grid.appendChild(h); lastG = g; }
+    const b = el("button", null, `<i class="secic">${icon24(TAB_ICONS[t.id] || "M4 6h16M4 12h16M4 18h16")}</i><span class="sectx"><b>${esc(t.label)}</b><span>${esc(TAB_DESC[t.id] || "")}</span></span>`);
+    b.dataset.find = `${t.label} ${TAB_DESC[t.id] || ""} ${t.id}`.toLowerCase();
+    b.type = "button"; b.dataset.go = t.id; b.dataset.grp = g.name; b.style.setProperty("--i", i);
+    b.onclick = () => { closeSections(true); show(t.id); };
+    grid.appendChild(b);
+  });
+  const q = $("#secQ"), clr = $("#secClear");
+  const filter = () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const b of grid.querySelectorAll("button")) { const on = !v || b.dataset.find.includes(v); b.hidden = !on; if (on) b.style.setProperty("--i", n++); }
+    for (const h of grid.querySelectorAll(".secgrp")) h.hidden = !grid.querySelector(`button[data-grp="${CSS.escape(h.dataset.grp)}"]:not([hidden])`);
+    $("#secNone").hidden = n > 0;
+    clr.hidden = !v;
+  };
+  q.oninput = filter;
+  q.onkeydown = e => {
+    if (e.key !== "Enter") return;
+    const first = [...grid.querySelectorAll("button")].find(b => !b.hidden);
+    if (first) { e.preventDefault(); first.click(); }
+  };
+  clr.onclick = () => { q.value = ""; filter(); q.focus(); };
+  const all = $("#tabAll");
+  all.onclick = () => all.getAttribute("aria-expanded") === "true" ? closeSections() : openSections();
+  $("#secBg").onclick = () => closeSections();
+  $("#secX").onclick = () => closeSections();
+  $("#secSheet").onkeydown = e => {
+    if (e.key === "Escape") { e.preventDefault(); closeSections(); return; }
+    if (e.key !== "Tab") return;
+    // Keep focus inside the sheet while it is open.
+    const f = [...$("#secSheet").querySelectorAll("button:not([hidden]),input")], a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  };
+  if (!grid.dataset.wired) {
+    grid.dataset.wired = "1";
+    $("#tabs").addEventListener("scroll", () => placeTabInd(false), { passive: true });
+    addEventListener("keydown", e => { if (e.key === "Escape") closeSections(); });
+  }
+}
+let SEC_T = 0;
+function openSections() {
+  const sh = $("#secSheet"), bg = $("#secBg");
+  clearTimeout(SEC_T);
+  const cur = $('#tabs button[aria-selected="true"]');
+  for (const b of $("#secGrid").querySelectorAll("button")) b.setAttribute("aria-current", String(!!cur && b.dataset.go === cur.dataset.tab));
+  const q = $("#secQ"); q.value = ""; q.dispatchEvent(new Event("input"));
+  // On a wide screen the sheet drops from the More button; on a phone it rises from the bottom.
+  const r = $("#tabAll").getBoundingClientRect();
+  sh.style.setProperty("--top", Math.round(r.bottom + 8) + "px");
+  sh.style.setProperty("--right", Math.max(12, Math.round(innerWidth - r.right)) + "px");
+  sh.hidden = false; bg.hidden = false;
+  void sh.offsetWidth;
+  sh.classList.add("on"); bg.classList.add("on");
+  document.body.classList.add("sec-open");
+  $("#tabAll").setAttribute("aria-expanded", "true");
+  // A phone keyboard would cover the sheet, so only a real keyboard gets the search box focused.
+  if (matchMedia("(hover:hover)").matches) q.focus({ preventScroll: true });
+  else { const f = $('#secGrid button[aria-current="true"]') || $("#secGrid button"); if (f) f.focus({ preventScroll: true }); }
+}
+function closeSections(quiet) {
+  const sh = $("#secSheet"), bg = $("#secBg");
+  if (!sh || sh.hidden) return;
+  sh.classList.remove("on"); bg.classList.remove("on");
+  document.body.classList.remove("sec-open");
+  $("#tabAll").setAttribute("aria-expanded", "false");
+  SEC_T = setTimeout(() => { sh.hidden = true; bg.hidden = true; }, REDUCED() ? 0 : 320);
+  if (!quiet) $("#tabAll").focus({ preventScroll: true });
+}
+
+/** Move the lit pill under whichever tab is open; hide it when none is. */
+function placeTabInd(animate = true) {
+  const ind = $("#tabs .tabind"); if (!ind) return;
+  const b = $('#tabs button[aria-selected="true"]');
+  if (!b || !b.offsetWidth) { ind.classList.add("off"); return; }
+  const was = ind.classList.contains("off");
+  if (!animate || was || REDUCED()) ind.style.transition = "none";
+  // The button is a 44px tap target; the pill drawn inside it is 36px.
+  const inset = Math.max(0, (b.offsetHeight - 36) / 2);
+  ind.style.width = b.offsetWidth + "px";
+  // Both axes go through the transform, so the pill glides between lines when
+  // a wrapped desktop row puts the open tab on its second line.
+  ind.style.top = "0px";
+  ind.style.height = (b.offsetHeight - inset * 2) + "px";
+  ind.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop + inset}px)`;
+  ind.classList.remove("off");
+  if (ind.style.transition === "none") { void ind.offsetWidth; ind.style.transition = ""; }
+}
+
+/* ============================================================== MOTION */
+/*
+ * Big numbers count up once, when they come into view. The resting state is
+ * always the finished one: nothing waits hidden, so a page with no script, no
+ * IntersectionObserver or reduced motion just shows the real figure.
+ */
+const REVEAL_SEL = ".whero,.tiles,.astat,.acards";
+const REVEAL = ("IntersectionObserver" in window && !REDUCED())
+  ? new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      REVEAL.unobserve(e.target);
+      playReveal(e.target);
+    }), { threshold: 0.15 })
+  : null;
+function armReveals(root) {
+  if (!REVEAL || !root) return;
+  root.querySelectorAll(REVEAL_SEL).forEach(n => {
+    if (n.dataset.rv) return;
+    n.dataset.rv = "wait";
+    REVEAL.observe(n);
+  });
+}
+function playReveal(n) {
+  n.dataset.rv = "go";
+  if (n.matches(".whero")) n.querySelectorAll(".big").forEach(countUp);
+  if (n.matches(".tiles")) n.querySelectorAll(".v").forEach(countUp);
+  if (n.matches(".astat")) n.querySelectorAll(".n").forEach(countUp);
+  if (n.matches(".acards")) n.querySelectorAll(".cb").forEach(countUp);
+}
+/** Run a single figure up from zero, painted over the real text. */
+function countUp(n) {
+  if (n.dataset.counted) return;
+  n.dataset.counted = "1";
+  const m = n.textContent.trim().match(/^([^\d]{0,3}?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([^\d]{0,6})$/);
+  if (!m) return;
+  const [, pre, whole, frac = "", suf] = m;
+  const target = parseFloat(whole.replace(/,/g, "") + frac), dec = frac ? frac.length - 1 : 0;
+  if (!isFinite(target) || target === 0) return;
+  const fmt = v => pre + (whole.includes(",")
+    ? v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v.toFixed(dec)) + suf;
+  n.style.setProperty("--cc", getComputedStyle(n).color);
+  n.dataset.c = fmt(0);
+  n.classList.add("counting");
+  const t0 = performance.now(), D = 900;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / D), e = k >= 1 ? 1 : 1 - Math.pow(2, -10 * k);
+    n.dataset.c = fmt(target * e);
+    if (k < 1) requestAnimationFrame(step);
+    else { n.classList.remove("counting"); delete n.dataset.c; }
+  };
+  requestAnimationFrame(step);
+}
+
 function show(id) {
+  closeSections(true);
   const prof = $('[data-panel="profile"]');
   if (prof) prof.remove();
   const art = $('[data-panel="article"]');
@@ -2798,6 +3233,7 @@ function show(id) {
   askChat.dock(id === "ask");
   for (const b of $("#tabs").children) b.setAttribute("aria-selected", String(b.dataset.tab === id));
   revealTab(id, document.body.dataset.ready === "1");
+  placeTabInd(document.body.dataset.ready === "1");
   for (const p of $("#app").children) p.hidden = p.dataset.panel !== id;
   history.replaceState(null, "", "#" + id);
   scrollTo(0, 0);
@@ -3296,6 +3732,53 @@ function injuryStrip(model, avail) {
  * it changes on its own every week, which is the point — the rest of the home
  * page is history and history does not move.
  */
+/* ------------------------------------------------------- the score ticker */
+/*
+ * A broadcast crawl across the top of the home page: every game of the latest
+ * week, live while it is being played and final once it is not. A live update
+ * changes the numbers in place, so the crawl never jumps back to the start.
+ */
+let TICKER_SUB = null;
+function paintTicker() {
+  const box = $("#scoreTicker");
+  if (!box) return;
+  const w = allWeeks()[0];
+  if (!w || !w.games.length) { box.hidden = true; return; }
+  const sig = `${w.season}|${w.week}|${w.live}|` + w.games.map(g => g.a.uid + g.b.uid).join(",");
+  const best = Math.max(...w.games.flatMap(g => [g.a.pts, g.b.pts]));
+  const side = (s, o) => {
+    const up = s.pts > o.pts, cls = up ? (w.live ? "lead" : "win") : "";
+    return `<span class="tkside ${cls}">${avatarHTML(s.uid, "xs")}<span class="tknm">${esc(teamNameText(s.uid))}</span>
+      <b class="tkpt" data-uid="${esc(s.uid)}">${f2(s.pts)}</b></span>`;
+  };
+  const items = w.games.map(g => `<span class="tkgame">${side(g.a, g.b)}<span class="tkvs">${w.live ? "vs" : "–"}</span>${side(g.b, g.a)}${
+    !w.live && (g.a.pts === best || g.b.pts === best) ? `<span class="tktag">Top score</span>` : ""}</span>`).join("");
+  if (box.dataset.sig === sig) {
+    // Same games: only the numbers and who leads change.
+    for (const g of w.games) for (const [s, o] of [[g.a, g.b], [g.b, g.a]])
+      box.querySelectorAll(`.tkpt[data-uid="${CSS.escape(String(s.uid))}"]`).forEach(n => {
+        const v = f2(s.pts);
+        if (n.textContent !== v) { n.textContent = v; n.classList.remove("tkflash"); void n.offsetWidth; n.classList.add("tkflash"); }
+        n.parentNode.classList.toggle(w.live ? "lead" : "win", s.pts > o.pts);
+      });
+    return;
+  }
+  box.dataset.sig = sig;
+  box.classList.toggle("live", !!w.live);
+  box.innerHTML = `<button type="button" class="tklab" aria-label="Week ${w.week} ${w.live ? "live scores" : "final scores"}: open the scoreboard">
+      ${w.live ? `<span class="livedot"></span>Live` : "Final"}<small>Week ${w.week}</small></button>
+    <div class="tkview" role="region" aria-label="Week ${w.week} ${w.live ? "live" : "final"} scores">
+      <div class="tktrack"><div class="tkrun">${items}</div><div class="tkrun" aria-hidden="true">${items}</div></div></div>`;
+  box.hidden = false;
+  box.querySelector(".tklab").onclick = () => show("scores");
+  box.querySelector(".tkview").onclick = () => show("scores");
+  // Constant speed whatever the week holds: about 55px a second.
+  requestAnimationFrame(() => {
+    const run = box.querySelector(".tkrun");
+    if (run) box.style.setProperty("--tkdur", Math.max(18, run.offsetWidth / 55).toFixed(1) + "s");
+  });
+}
+
 async function ensureHomeWeek() {
   const host = $("#homeWeek");
   if (!host) return;
@@ -3309,6 +3792,8 @@ async function ensureHomeWeek() {
     // probabilities on first paint rather than flashing in a second later.
     if (w && w.live) { try { await liveOnce(); } catch (e) { /* draw it plain */ } }
 
+    paintTicker();
+    if (!TICKER_SUB) TICKER_SUB = onLive(paintTicker);
     if (w && String(w.season) === String(season.season)) {
       const hero = weekHero(w);
       if (hero) host.appendChild(hero);
@@ -3383,6 +3868,9 @@ function panelHome(AT, RB, model, sim) {
 
   // The front page leads with the season being played, not with a trophy
   // everybody already knows about. Filled in just after first paint.
+  // The ticker: every game of the week, live or final, running across the top.
+  const tick = el("div", "sticker"); tick.id = "scoreTicker"; tick.hidden = true;
+  p.appendChild(tick);
   const week = el("div"); week.id = "homeWeek";
   week.appendChild(el("div", "wskel", "Reading this week\u2026"));
   p.appendChild(week);
@@ -3538,6 +4026,7 @@ function openProfile(uid) {
   $("#app").appendChild(p);
   for (const c of $("#app").children) c.hidden = c !== p;
   for (const b of $("#tabs").children) b.setAttribute("aria-selected", "false");
+  placeTabInd();
   scrollTo(0, 0);
 }
 
@@ -5003,6 +5492,7 @@ function openArticle(a, keepHash) {
   $("#app").appendChild(p);
   for (const c of $("#app").children) c.hidden = c !== p;
   for (const b of $("#tabs").children) b.setAttribute("aria-selected", "false");
+  placeTabInd();
   if (!keepHash && a.slug) history.replaceState(null, "", "#news/" + encodeURIComponent(a.slug));
   scrollTo(0, 0);
 }
@@ -14945,6 +15435,15 @@ async function boot() {
     app.appendChild(el("div", "panel")).dataset.panel = "ask";
 
     buildTabs();
+    {
+      // Count-ups arm on whatever lands in the app, including panels drawn later.
+      armReveals(app);
+      let armRaf = 0;
+      new MutationObserver(() => {
+        cancelAnimationFrame(armRaf);
+        armRaf = requestAnimationFrame(() => armReveals(app));
+      }).observe(app, { childList: true, subtree: true });
+    }
     // Deliberately not awaited: the front page paints, then fills itself in.
     ensureHomeWeek();
     $("#loader").hidden = true;
