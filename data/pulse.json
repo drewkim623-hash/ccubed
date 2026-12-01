@@ -1,9 +1,9 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-11-30T11:09:33.107Z",
- "at": 1796036973107,
+ "generated": "2026-12-01T05:20:18.905Z",
+ "at": 1796102418906,
  "season": "2026",
- "nfl_week": 12,
+ "nfl_week": 13,
  "season_type": "regular",
  "week_in_progress": true,
  "standings": [
@@ -54,7 +54,9 @@
    "points_for": 1418.82,
    "points_against": 1465.94,
    "faab_spent": 59,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Kyren Williams (Questionable)"
+   ]
   },
   {
    "manager": "jiddyyyyyy",
@@ -139,97 +141,77 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 139.94,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "asierbelay",
-    "points": 94.42,
-    "startersLeftToPlay": 2
+    "manager": "bigmoneyjos",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "andychoe03",
-    "points": 119.62,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "bigmoneyjos",
-    "points": 125.24,
-    "startersLeftToPlay": 0
+    "manager": "asierbelay",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 113.54,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "jjnhwg",
-    "points": 156.8,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
     "manager": "nikhil1123",
-    "points": 123.5,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "saiky7",
-    "points": 135.22,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "edyun1",
-    "points": 101.14,
-    "startersLeftToPlay": 1
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "Lee284",
-    "points": 146.32,
-    "startersLeftToPlay": 1
+    "manager": "tonypng",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "saiky7",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "jjnhwg",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "jiddyyyyyy",
-    "points": 135.06,
-    "startersLeftToPlay": 1
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "tonypng",
-    "points": 162.44,
-    "startersLeftToPlay": 0
+    "manager": "Lee284",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   }
  ],
  "trades": [],
- "waivers": [
-  {
-   "week": 11,
-   "type": "waiver",
-   "managers": [
-    "nikhil1123"
-   ],
-   "adds": [
-    {
-     "name": "Washington Commanders",
-     "pos": "DEF",
-     "team": "WAS",
-     "status": null,
-     "to": "nikhil1123"
-    }
-   ],
-   "drops": [],
-   "faab": 2,
-   "picks": []
-  }
- ],
- "free_agent_moves": 33
+ "waivers": [],
+ "free_agent_moves": 17
 }
