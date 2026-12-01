@@ -1,11 +1,11 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-11-30T11:09:33.107Z",
- "at": 1796036973107,
+ "generated": "2026-12-01T04:41:31.483Z",
+ "at": 1796100091483,
  "season": "2026",
  "nfl_week": 12,
  "season_type": "regular",
- "week_in_progress": true,
+ "week_in_progress": false,
  "standings": [
   {
    "manager": "asierbelay",
@@ -54,7 +54,9 @@
    "points_for": 1418.82,
    "points_against": 1465.94,
    "faab_spent": 59,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Kyren Williams (Questionable)"
+   ]
   },
   {
    "manager": "jiddyyyyyy",
@@ -144,8 +146,8 @@
    },
    "b": {
     "manager": "asierbelay",
-    "points": 94.42,
-    "startersLeftToPlay": 2
+    "points": 138.42,
+    "startersLeftToPlay": 0
    }
   },
   {
@@ -187,20 +189,20 @@
   {
    "a": {
     "manager": "edyun1",
-    "points": 101.14,
-    "startersLeftToPlay": 1
+    "points": 129.34,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "Lee284",
-    "points": 146.32,
-    "startersLeftToPlay": 1
+    "points": 160.02,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "jiddyyyyyy",
-    "points": 135.06,
-    "startersLeftToPlay": 1
+    "points": 164.76,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "tonypng",
