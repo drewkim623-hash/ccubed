@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-02T14:33:08.310Z",
+ "generated": "2026-12-02T17:17:36.651Z",
  "week": 13,
  "entries": {
   "2133": {
@@ -328,6 +328,16 @@
    "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 13).",
    "retChecked": "2026-11-28"
   },
+  "12506": {
+   "n": "Harold Fannin Jr.",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-02"
+  },
   "12517": {
    "n": "Colston Loveland",
    "s": "Out",
@@ -352,7 +362,7 @@
   "12545": {
    "n": "Tyler Shough",
    "s": "Out",
-   "ret": "2027-01-03",
+   "ret": "2027-12-27",
    "retWeeks": null,
    "retSource": "espn-return-date",
    "retEstimated": false,

@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-02T11:12:18.147Z",
- "at": 1796209938148,
+ "generated": "2026-12-02T17:17:38.260Z",
+ "at": 1796231858260,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -112,7 +112,8 @@
    "points_against": 1456.74,
    "faab_spent": 63,
    "starters_hurt": [
-    "Deebo Samuel Sr. (Questionable)"
+    "Deebo Samuel Sr. (Questionable)",
+    "Harold Fannin Jr. (Questionable)"
    ]
   },
   {
@@ -262,5 +263,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 18
+ "free_agent_moves": 19
 }
