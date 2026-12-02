@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-02T19:33:43.626Z",
- "at": 1796240023626,
+ "generated": "2026-12-02T19:49:50.185Z",
+ "at": 1796240990185,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -100,7 +100,8 @@
    "points_against": 1529.94,
    "faab_spent": 58,
    "starters_hurt": [
-    "Colston Loveland (Out)"
+    "Colston Loveland (Out)",
+    "Mike Evans (Questionable)"
    ]
   },
   {
@@ -263,5 +264,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 20
+ "free_agent_moves": 22
 }

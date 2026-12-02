@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-02T19:34:15.633Z",
- "at": 1796240055633,
+ "generated": "2026-12-02T19:50:34.781Z",
+ "at": 1796241034782,
  "season": "2026",
  "week": 13,
  "liveWeek": null,
@@ -183,7 +183,7 @@
   },
   {
    "manager": "tonypng",
-   "cost": 0.04278186409046003,
+   "cost": 0.04399847580337868,
    "players": [
     {
      "name": "Joe Burrow",
