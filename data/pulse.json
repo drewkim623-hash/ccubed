@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-01T11:12:23.687Z",
- "at": 1796123543688,
+ "generated": "2026-12-02T05:36:07.157Z",
+ "at": 1796189767157,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -77,7 +77,10 @@
    "points_for": 1564.5,
    "points_against": 1546.58,
    "faab_spent": 67,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Ollie Gordon II (Questionable)",
+    "Tee Higgins (Out)"
+   ]
   },
   {
    "manager": "drewkim",

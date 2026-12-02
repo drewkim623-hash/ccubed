@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-01T14:29:43.851Z",
+ "generated": "2026-12-02T05:36:05.946Z",
  "week": 13,
  "entries": {
   "2133": {
@@ -16,13 +16,14 @@
   },
   "4017": {
    "n": "Deshaun Watson",
-   "s": "Out",
+   "s": "IR",
    "ret": null,
    "retWeeks": 5,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
-   "retChecked": "2026-11-30"
+   "retChecked": "2026-11-30",
+   "irSince": 13
   },
   "4866": {
    "n": "Saquon Barkley",
@@ -53,7 +54,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-01"
+   "retChecked": "2026-12-02"
   },
   "5850": {
    "n": "Josh Jacobs",
@@ -94,7 +95,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-01"
+   "retChecked": "2026-12-02"
   },
   "6801": {
    "n": "Tee Higgins",
@@ -104,7 +105,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-01"
+   "retChecked": "2026-12-02"
   },
   "6806": {
    "n": "J.K. Dobbins",
@@ -114,7 +115,7 @@
    "retSource": "espn-outlook",
    "retEstimated": true,
    "retNote": "eligible to be activated from IR ahead of Week 13",
-   "retChecked": "2026-12-01"
+   "retChecked": "2026-12-02"
   },
   "7002": {
    "n": "Juwan Johnson",
@@ -180,7 +181,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-01"
+   "retChecked": "2026-12-02"
   },
   "8151": {
    "n": "Kenneth Walker III",
@@ -200,7 +201,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-01"
+   "retChecked": "2026-12-02"
   },
   "8183": {
    "n": "Brock Purdy",
@@ -231,7 +232,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-01"
+   "retChecked": "2026-12-02"
   },
   "9487": {
    "n": "Parker Washington",
@@ -306,13 +307,14 @@
   },
   "11610": {
    "n": "Malik Washington",
-   "s": "Out",
+   "s": "IR",
    "ret": null,
    "retWeeks": 5,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
-   "retChecked": "2026-11-30"
+   "retChecked": "2026-11-30",
+   "irSince": 13
   },
   "12481": {
    "n": "Cam Skattebo",
@@ -389,13 +391,13 @@
   },
   "12545": {
    "n": "Tyler Shough",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-01"
+   "s": "Out",
+   "ret": "2027-01-03",
+   "retWeeks": null,
+   "retSource": "espn-return-date",
+   "retEstimated": false,
+   "retNote": "ESPN return date",
+   "retChecked": "2026-12-02"
   },
   "13276": {
    "n": "Omar Cooper Jr.",
