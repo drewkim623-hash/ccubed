@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-02T18:41:41.820Z",
- "at": 1796236901820,
+ "generated": "2026-12-02T19:17:00.040Z",
+ "at": 1796239020040,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -26,7 +26,7 @@
    "starters_hurt": [
     "Joe Burrow (Questionable)",
     "DeVonta Smith (Questionable)",
-    "Antonio Williams (Out)"
+    "Bhayshul Tuten (Questionable)"
    ]
   },
   {
@@ -55,7 +55,6 @@
    "points_against": 1589.44,
    "faab_spent": 59,
    "starters_hurt": [
-    "Kyren Williams (Questionable)",
     "Josh Jacobs (Questionable)"
    ]
   },
