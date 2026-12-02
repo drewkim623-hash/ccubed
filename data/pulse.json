@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-02T19:49:50.185Z",
- "at": 1796240990185,
+ "generated": "2026-12-02T21:51:08.444Z",
+ "at": 1796248268444,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -45,7 +45,11 @@
    "points_for": 1569.72,
    "points_against": 1505.34,
    "faab_spent": 40,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Malik Nabers (Questionable)",
+    "Carnell Tate (Questionable)",
+    "KC Concepcion Jr. (Questionable)"
+   ]
   },
   {
    "manager": "saiky7",
@@ -66,7 +70,6 @@
    "points_against": 1471.24,
    "faab_spent": 1,
    "starters_hurt": [
-    "Caleb Williams (Questionable)",
     "Brenton Strange (Questionable)"
    ]
   },
@@ -264,5 +267,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 22
+ "free_agent_moves": 23
 }
