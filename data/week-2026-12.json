@@ -2,8 +2,8 @@
  "_comment": "Written by build-week.mjs in GitHub Actions. The weekly writing job reads this instead of calling Sleeper, which it cannot reach. Everything is already resolved to manager and player names — no ids need looking up.",
  "season": "2026",
  "week": 12,
- "generated": "2026-12-01T11:12:20.902Z",
- "generated_at": "2026-12-01T11:12:20.902Z",
+ "generated": "2026-12-02T11:12:15.425Z",
+ "generated_at": "2026-12-02T11:12:15.425Z",
  "final": true,
  "standings_through_week": 12,
  "standings_folded": false,
@@ -1129,7 +1129,7 @@
    "ties": 0,
    "points_for": 1682.94,
    "points_against": 1480.04,
-   "waiver_budget_used": 0
+   "waiver_budget_used": 25
   },
   {
    "manager": "tonypng",
@@ -1206,7 +1206,7 @@
    "ties": 0,
    "points_for": 1472,
    "points_against": 1593.34,
-   "waiver_budget_used": 11
+   "waiver_budget_used": 20
   },
   {
    "manager": "bigmoneyjos",
@@ -1254,6 +1254,47 @@
   }
  ],
  "transactions": [
+  {
+   "type": "waiver",
+   "managers": [
+    "drewkim"
+   ],
+   "adds": [
+    {
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "team": "SEA",
+     "to": "drewkim"
+    }
+   ],
+   "drops": [],
+   "faab": 9,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "asierbelay"
+   ],
+   "adds": [
+    {
+     "name": "Malachi Fields",
+     "pos": "WR",
+     "team": "NYG",
+     "to": "asierbelay"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Ja'Kobi Lane",
+     "pos": "WR",
+     "team": "BAL",
+     "from": "asierbelay"
+    }
+   ],
+   "faab": 25,
+   "picks": []
+  },
   {
    "type": "free_agent",
    "managers": [
