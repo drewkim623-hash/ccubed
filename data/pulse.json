@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-02T05:36:07.157Z",
- "at": 1796189767157,
+ "generated": "2026-12-02T08:24:26.135Z",
+ "at": 1796199866135,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -13,7 +13,7 @@
    "losses": 4,
    "points_for": 1682.94,
    "points_against": 1480.04,
-   "faab_spent": 0,
+   "faab_spent": 25,
    "starters_hurt": []
   },
   {
@@ -26,7 +26,7 @@
    "starters_hurt": [
     "Joe Burrow (Questionable)",
     "DeVonta Smith (Questionable)",
-    "Antonio Williams (Questionable)"
+    "Antonio Williams (Doubtful)"
    ]
   },
   {
@@ -67,7 +67,7 @@
    "faab_spent": 1,
    "starters_hurt": [
     "Caleb Williams (Questionable)",
-    "Brenton Strange (Out)"
+    "Brenton Strange (Questionable)"
    ]
   },
   {
@@ -78,8 +78,7 @@
    "points_against": 1546.58,
    "faab_spent": 67,
    "starters_hurt": [
-    "Ollie Gordon II (Questionable)",
-    "Tee Higgins (Out)"
+    "Tee Higgins (Questionable)"
    ]
   },
   {
@@ -88,9 +87,9 @@
    "losses": 7,
    "points_for": 1472,
    "points_against": 1593.34,
-   "faab_spent": 11,
+   "faab_spent": 20,
    "starters_hurt": [
-    "Christian Watson (Out)"
+    "Christian Watson (Questionable)"
    ]
   },
   {
@@ -101,7 +100,6 @@
    "points_against": 1529.94,
    "faab_spent": 58,
    "starters_hurt": [
-    "Zach Charbonnet (Questionable)",
     "Colston Loveland (Out)"
    ]
   },
@@ -215,6 +213,53 @@
   }
  ],
  "trades": [],
- "waivers": [],
+ "waivers": [
+  {
+   "week": 12,
+   "type": "waiver",
+   "managers": [
+    "asierbelay"
+   ],
+   "adds": [
+    {
+     "name": "Malachi Fields",
+     "pos": "WR",
+     "team": "NYG",
+     "status": null,
+     "to": "asierbelay"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Ja'Kobi Lane",
+     "pos": "WR",
+     "team": "BAL",
+     "status": null,
+     "from": "asierbelay"
+    }
+   ],
+   "faab": 25,
+   "picks": []
+  },
+  {
+   "week": 12,
+   "type": "waiver",
+   "managers": [
+    "drewkim"
+   ],
+   "adds": [
+    {
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "team": "SEA",
+     "status": null,
+     "to": "drewkim"
+    }
+   ],
+   "drops": [],
+   "faab": 9,
+   "picks": []
+  }
+ ],
  "free_agent_moves": 17
 }

@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-02T05:36:05.946Z",
+ "generated": "2026-12-02T08:24:24.045Z",
  "week": 13,
  "entries": {
   "2133": {
@@ -48,17 +48,17 @@
   },
   "5022": {
    "n": "Dallas Goedert",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Out = coming week only",
+   "retNote": "default: Questionable = coming week only",
    "retChecked": "2026-12-02"
   },
   "5850": {
    "n": "Josh Jacobs",
-   "s": "Out",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
@@ -99,27 +99,17 @@
   },
   "6801": {
    "n": "Tee Higgins",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-02"
-  },
-  "6806": {
-   "n": "J.K. Dobbins",
-   "s": "Sus",
-   "ret": "2026-12-06",
-   "retWeeks": null,
-   "retSource": "espn-outlook",
-   "retEstimated": true,
-   "retNote": "eligible to be activated from IR ahead of Week 13",
+   "retNote": "default: Questionable = coming week only",
    "retChecked": "2026-12-02"
   },
   "7002": {
    "n": "Juwan Johnson",
-   "s": "Out",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
@@ -183,29 +173,19 @@
    "retNote": "default: Questionable = coming week only",
    "retChecked": "2026-12-02"
   },
-  "8151": {
-   "n": "Kenneth Walker III",
-   "s": "Out",
-   "ret": "2026-12-06",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 12).",
-   "retChecked": "2026-11-26"
-  },
   "8167": {
    "n": "Christian Watson",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Out = coming week only",
+   "retNote": "default: Questionable = coming week only",
    "retChecked": "2026-12-02"
   },
   "8183": {
    "n": "Brock Purdy",
-   "s": "Out",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
@@ -226,17 +206,17 @@
   },
   "9480": {
    "n": "Brenton Strange",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Out = coming week only",
+   "retNote": "default: Questionable = coming week only",
    "retChecked": "2026-12-02"
   },
   "9487": {
    "n": "Parker Washington",
-   "s": "Out",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
@@ -255,19 +235,9 @@
    "retChecked": "2026-11-13",
    "irSince": 10
   },
-  "9753": {
-   "n": "Zach Charbonnet",
-   "s": "Questionable",
-   "ret": "2026-12-06",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet — Knee - ACL (Jan 2026 tear) rehab, PUP. Practice window open, limited; long shot for Week 6 TNF, Week 7 Oct 25 more likely. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-24"
-  },
   "9756": {
    "n": "Jordan Addison",
-   "s": "Out",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
@@ -350,23 +320,13 @@
   },
   "12490": {
    "n": "Bhayshul Tuten",
-   "s": "Out",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 12).",
    "retChecked": "2026-11-28"
-  },
-  "12495": {
-   "n": "Ollie Gordon II",
-   "s": "Questionable",
-   "ret": "2026-12-06",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-14"
   },
   "12517": {
    "n": "Colston Loveland",
@@ -422,7 +382,7 @@
   },
   "13301": {
    "n": "Antonio Williams",
-   "s": "Questionable",
+   "s": "Doubtful",
    "ret": null,
    "retWeeks": 2,
    "retSource": "report",
@@ -432,7 +392,7 @@
   },
   "13346": {
    "n": "Denzel Boston",
-   "s": "Out",
+   "s": "Questionable",
    "ret": "2026-12-06",
    "retWeeks": null,
    "retSource": "report",
