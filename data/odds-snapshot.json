@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-02T08:24:53.260Z",
- "at": 1796199893260,
+ "generated": "2026-12-02T09:53:19.039Z",
+ "at": 1796205199039,
  "season": "2026",
  "week": 13,
  "liveWeek": null,
@@ -13,10 +13,10 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12545,
-   "titleNow": 0.2643,
+   "titleNow": 0.2648,
    "playoffWas": 0.6402,
    "playoffNow": 1,
-   "wins": 9.2594,
+   "wins": 9.26065,
    "titleOdds": 260,
    "titleOddsOpen": 650,
    "playoffOdds": -19900
@@ -26,63 +26,63 @@
    "rid": 12,
    "manager": "bigmoneyjos",
    "titleWas": 0.05745,
-   "titleNow": 0.00085,
+   "titleNow": 0.0009,
    "playoffWas": 0.4198,
-   "playoffNow": 0.0137,
-   "wins": 5.90025,
-   "titleOdds": 110890,
+   "playoffNow": 0.0136,
+   "wins": 5.88685,
+   "titleOdds": 104720,
    "titleOddsOpen": 1540,
-   "playoffOdds": 6790
+   "playoffOdds": 6840
   },
   {
    "uid": "646481339029475328",
    "rid": 1,
    "manager": "drewkim",
    "titleWas": 0.04115,
-   "titleNow": 0.0003,
+   "titleNow": 0.00035,
    "playoffWas": 0.35375,
-   "playoffNow": 0.00385,
-   "wins": 6.08235,
-   "titleOdds": 314370,
+   "playoffNow": 0.0042,
+   "wins": 6.1092,
+   "titleOdds": 269440,
    "titleOddsOpen": 2190,
-   "playoffOdds": 24400
+   "playoffOdds": 22360
   },
   {
    "uid": "1257789215605788672",
    "rid": 2,
    "manager": "andychoe03",
    "titleWas": 0.03905,
-   "titleNow": 0.0006,
+   "titleNow": 0.00055,
    "playoffWas": 0.35045,
-   "playoffNow": 0.01205,
-   "wins": 5.758,
-   "titleOdds": 157130,
+   "playoffNow": 0.01165,
+   "wins": 5.7433,
+   "titleOdds": 171430,
    "titleOddsOpen": 2320,
-   "playoffOdds": 7730
+   "playoffOdds": 8000
   },
   {
    "uid": "1002352049469693952",
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09495,
-   "titleNow": 0.1238,
+   "titleNow": 0.12335,
    "playoffWas": 0.5597,
-   "playoffNow": 0.88145,
-   "wins": 8.0892,
+   "playoffNow": 0.8805,
+   "wins": 8.0874,
    "titleOdds": 660,
    "titleOddsOpen": 890,
-   "playoffOdds": -1420
+   "playoffOdds": -1400
   },
   {
    "uid": "466018540445495296",
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0849,
-   "titleNow": 0.0502,
+   "titleNow": 0.05,
    "playoffWas": 0.53305,
-   "playoffNow": 0.53335,
-   "wins": 7.00935,
-   "titleOdds": 1780,
+   "playoffNow": 0.53345,
+   "wins": 7.0086,
+   "titleOdds": 1790,
    "titleOddsOpen": 1010,
    "playoffOdds": -130
   },
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.518,
    "playoffNow": 0,
-   "wins": 5.09005,
+   "wins": 5.09135,
    "titleOdds": null,
    "titleOddsOpen": 1030,
    "playoffOdds": null
@@ -104,10 +104,10 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.0455,
-   "titleNow": 0.04375,
+   "titleNow": 0.0437,
    "playoffWas": 0.36245,
-   "playoffNow": 0.6675,
-   "wins": 7.8114,
+   "playoffNow": 0.66785,
+   "wins": 7.81265,
    "titleOdds": 2060,
    "titleOddsOpen": 1970,
    "playoffOdds": -240
@@ -117,9 +117,9 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1517,
-   "titleNow": 0.17255,
+   "titleNow": 0.1725,
    "playoffWas": 0.6862,
-   "playoffNow": 0.9551,
+   "playoffNow": 0.95545,
    "wins": 8.0137,
    "titleOdds": 450,
    "titleOddsOpen": 520,
@@ -130,9 +130,9 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.1335,
-   "titleNow": 0.1967,
+   "titleNow": 0.1969,
    "playoffWas": 0.65145,
-   "playoffNow": 0.96995,
+   "playoffNow": 0.9703,
    "wins": 8.04055,
    "titleOdds": 380,
    "titleOddsOpen": 610,
@@ -145,7 +145,7 @@
    "titleWas": 0.0954,
    "titleNow": 0.14695,
    "playoffWas": 0.5477,
-   "playoffNow": 0.96305,
+   "playoffNow": 0.963,
    "wins": 8.2062,
    "titleOdds": 540,
    "titleOddsOpen": 890,
@@ -168,20 +168,6 @@
  "games": [],
  "hurt": [
   {
-   "manager": "nikhil1123",
-   "cost": 0.07981931519320251,
-   "players": [
-    {
-     "name": "Tee Higgins",
-     "status": "Out"
-    },
-    {
-     "name": "Ollie Gordon II",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "edyun1",
    "cost": 0.07313128399538482,
    "players": [
@@ -196,67 +182,77 @@
    ]
   },
   {
-   "manager": "drewkim",
-   "cost": 0.06948131115157874,
-   "players": [
-    {
-     "name": "Christian Watson",
-     "status": "Out"
-    }
-   ]
-  },
-  {
-   "manager": "jjnhwg",
-   "cost": 0.056244788095547005,
-   "players": [
-    {
-     "name": "Brenton Strange",
-     "status": "Out"
-    },
-    {
-     "name": "Caleb Williams",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "tonypng",
-   "cost": 0.04526086087420045,
+   "cost": 0.06111490538379527,
    "players": [
     {
      "name": "Joe Burrow",
      "status": "Questionable"
     },
     {
-     "name": "DeVonta Smith",
-     "status": "Questionable"
+     "name": "Antonio Williams",
+     "status": "Doubtful"
     },
     {
-     "name": "Antonio Williams",
+     "name": "DeVonta Smith",
      "status": "Questionable"
     }
    ]
   },
   {
    "manager": "bigmoneyjos",
-   "cost": 0.034878035071942426,
+   "cost": 0.03193570143884894,
    "players": [
     {
      "name": "Colston Loveland",
      "status": "Out"
+    }
+   ]
+  },
+  {
+   "manager": "jjnhwg",
+   "cost": 0.02625548987269055,
+   "players": [
+    {
+     "name": "Caleb Williams",
+     "status": "Questionable"
     },
     {
-     "name": "Zach Charbonnet",
+     "name": "Brenton Strange",
      "status": "Questionable"
     }
    ]
   },
   {
    "manager": "saiky7",
-   "cost": 0.01573353548167511,
+   "cost": 0.020752229832947333,
    "players": [
     {
      "name": "Kyren Williams",
+     "status": "Questionable"
+    },
+    {
+     "name": "Josh Jacobs",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "drewkim",
+   "cost": 0.01879320276497698,
+   "players": [
+    {
+     "name": "Christian Watson",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "nikhil1123",
+   "cost": 0.017420468339065298,
+   "players": [
+    {
+     "name": "Tee Higgins",
      "status": "Questionable"
     }
    ]
