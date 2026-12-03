@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-03T11:12:15.952Z",
- "at": 1796296335952,
+ "generated": "2026-12-03T14:20:07.998Z",
+ "at": 1796307607998,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -131,8 +131,7 @@
    "points_against": 1659.02,
    "faab_spent": 12,
    "starters_hurt": [
-    "Cam Skattebo (Questionable)",
-    "Brock Bowers (Out)"
+    "Cam Skattebo (Questionable)"
    ]
   },
   {
@@ -270,5 +269,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 24
+ "free_agent_moves": 26
 }

@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-03T11:12:15.176Z",
+ "generated": "2026-12-03T14:20:06.387Z",
  "week": 13,
  "entries": {
   "2133": {
@@ -243,17 +243,6 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
    "retChecked": "2026-12-02"
-  },
-  "9493": {
-   "n": "Puka Nacua",
-   "s": "IR",
-   "ret": null,
-   "retWeeks": 4,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-13",
-   "irSince": 10
   },
   "9756": {
    "n": "Jordan Addison",
