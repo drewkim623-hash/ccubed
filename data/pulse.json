@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-02T22:50:00.464Z",
- "at": 1796251800464,
+ "generated": "2026-12-03T11:12:15.952Z",
+ "at": 1796296335952,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -82,6 +82,7 @@
    "points_against": 1546.58,
    "faab_spent": 67,
    "starters_hurt": [
+    "Ollie Gordon II (Questionable)",
     "Tee Higgins (Questionable)"
    ]
   },
@@ -116,6 +117,7 @@
    "points_against": 1456.74,
    "faab_spent": 63,
    "starters_hurt": [
+    "David Montgomery (Questionable)",
     "Deebo Samuel Sr. (Questionable)",
     "Harold Fannin Jr. (Questionable)",
     "Chimere Dike (Questionable)"

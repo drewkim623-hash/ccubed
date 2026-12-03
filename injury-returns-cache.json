@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-02T22:49:58.344Z",
+ "generated": "2026-12-03T11:12:15.176Z",
  "week": 13,
  "entries": {
   "2133": {
@@ -32,7 +32,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "4017": {
    "n": "Deshaun Watson",
@@ -107,6 +107,16 @@
    "retNote": "https://www.espn.com/nfl/player/_/id/3126486/deebo-samuel-sr — Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: matches audit; uncertain (audit tiebreak wk 13).",
    "retChecked": "2026-11-06"
   },
+  "5892": {
+   "n": "David Montgomery",
+   "s": "Questionable",
+   "ret": "2026-12-06",
+   "retWeeks": null,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.espn.com/nfl/player/_/id/4035538/david-montgomery — Groin. Ryans: week-to-week; trending to miss Week 6. HOU bye Week 8; could extend to Week 7. Consensus: matches audit; consensus.",
+   "retChecked": "2026-11-15"
+  },
   "5947": {
    "n": "Jakobi Meyers",
    "s": "Questionable",
@@ -115,7 +125,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "6770": {
    "n": "Joe Burrow",
@@ -125,7 +135,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "6801": {
    "n": "Tee Higgins",
@@ -135,7 +145,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "7525": {
    "n": "DeVonta Smith",
@@ -191,7 +201,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "8183": {
    "n": "Brock Purdy",
@@ -222,7 +232,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "9487": {
    "n": "Parker Washington",
@@ -265,6 +275,16 @@
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-22"
   },
+  "11577": {
+   "n": "Will Shipley",
+   "s": "Questionable",
+   "ret": "2026-12-06",
+   "retWeeks": null,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.espn.com/nfl/player/_/id/4431545/will-shipley — Partial plantar fascia tear. Could be sidelined multiple weeks (2 assumed). Consensus: matches audit; consensus.",
+   "retChecked": "2026-10-14"
+  },
   "11604": {
    "n": "Brock Bowers",
    "s": "Out",
@@ -294,7 +314,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "12481": {
    "n": "Cam Skattebo",
@@ -338,6 +358,16 @@
    "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 13).",
    "retChecked": "2026-11-28"
   },
+  "12495": {
+   "n": "Ollie Gordon II",
+   "s": "Questionable",
+   "ret": "2026-12-06",
+   "retWeeks": null,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
+   "retChecked": "2026-10-14"
+  },
   "12501": {
    "n": "Matthew Golden",
    "s": "Questionable",
@@ -346,7 +376,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "12506": {
    "n": "Harold Fannin Jr.",
@@ -356,7 +386,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "12517": {
    "n": "Colston Loveland",
@@ -387,7 +417,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "12545": {
    "n": "Tyler Shough",
@@ -397,7 +427,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-02"
+   "retChecked": "2026-12-03"
   },
   "13276": {
    "n": "Omar Cooper Jr.",
