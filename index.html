@@ -6435,11 +6435,10 @@ function seedField(rank, divOfIdx, playoffTeams, order = null) {
 
 /**
  * The league's standings order — the one rule every ranking on the site uses,
- * kept in tiebreak.js (shared with the data writers): wins (a tie half); two
- * teams level go to head to head, then — when the two share a division —
- * division record over all their division games, then points for; three or
- * more level: if all share a division, combined head to head (win % in games
- * among the tied teams only; none played = .500), then division record, then
+ * kept in tiebreak.js (shared with the data writers) — C Cubed's own rule, set
+ * by the commissioner: wins (a tie half); two teams level go to head to head
+ * only, then points for; three or more level: if all share a division,
+ * division record (win % over all their division games; none = .500), then
  * points for — otherwise straight to points for. A step that separates some
  * (points for included) places them and restarts the rule (by size) for each
  * group still level; a step that separates nobody passes to the next step.
@@ -13879,10 +13878,9 @@ async function drawPaths(PP) {
  * week still being played moves nothing here until it is over.
  *
  * The order is the league rule in tiebreak.js, the same tieOrder/seedField the
- * simulator seeds every season with: wins; two teams level go to head to head,
- * then division record if the two share a division, then points for; three
- * or more level: if all share a division, combined head to head among them,
- * then division record, then points for — otherwise straight to points for
+ * simulator seeds every season with: wins; two teams level go to head to head
+ * only, then points for; three or more level: if all share a division,
+ * division record, then points for — otherwise straight to points for
  * (still-level subgroups start the rule over). A tie is sized inside the
  * group being ranked — a division, the division winners, the wild-card pool.
  * Division names, the playoff field and the byes all come from Sleeper
@@ -13968,9 +13966,10 @@ const h2hStr = (S, a, b) => {
 };
 
 /**
- * Why a tie group comes out in the order it does, in a sentence. The
- * division-record step applies to any two-team tie between teams in the same
- * division, wherever it falls (the third argument is no longer used).
+ * Why a tie group comes out in the order it does, in a sentence. A two-team
+ * tie is head to head, then points for (never division record); a tie of
+ * three or more replays the shared rule's trace (the third argument is no
+ * longer used).
  * Returns { how: the deciding steps ("Head to head", "Points for → Head to head"…), text }.
  */
 function tieReason(S, group, _unused = false) {
@@ -13983,19 +13982,14 @@ function tieReason(S, group, _unused = false) {
     if (d !== 0) return { how: "Head to head", text: `${nm(d > 0 ? a : b)} won the season series ${d > 0 ? h2hStr(S, a, b) : h2hStr(S, b, a)}.${more}` };
     const met = S.H[a][b] + S.H[b][a] > 0;
     const even = met ? `Season series even at ${h2hStr(S, a, b)}` : "They haven't played yet";
-    if (S.teams[a].div != null && S.teams[a].div === S.teams[b].div) {
-      const ta = S.teams[a], tb = S.teams[b];
-      const dp = t => { const g = t.dw + t.dl + t.dt; return g ? (t.dw + t.dt / 2) / g : 0.5; };
-      const drec = t => recStr(t.dw, t.dl, t.dt);
-      if (dp(ta) !== dp(tb))
-        return { how: "Division record", text: `${even}, and they share a division, so it goes to division record: ${nm(a)} ${drec(ta)}, ${nm(b)} ${drec(tb)}.${more}` };
-      return { how: "Points for", text: `${even} and division records level at ${drec(ta)}, so it goes to points for: ${pts(a)} to ${pts(b)}.${more}` };
-    }
+    // Two teams: head to head only, then points for — no division-record step,
+    // even when the two share a division.
     return { how: "Points for", text: `${even}, so it goes to points for: ${pts(a)} to ${pts(b)}.${more}` };
   }
   // Three or more: replay the shared rule with a trace and say each step taken.
-  // All in one division: combined head to head first. Not all in one division:
-  // straight to points for (a pair left exactly level then takes the two-team rule).
+  // All in one division: division record first. Not all in one division:
+  // straight to points for. A pair left level then takes the two-team rule
+  // (head to head, then points for).
   const trace = [];
   const oneDiv = ts => ts.every(i => S.teams[i].div != null && S.teams[i].div === S.teams[ts[0]].div);
   const cross = t => t.step === "pf" && t.teams.length > 2 && !oneDiv(t.teams);
@@ -14008,8 +14002,8 @@ function tieReason(S, group, _unused = false) {
     const val = i => t.step === "pf" ? pts(i) : t.step === "div" ? `${recStr(S.teams[i].dw, S.teams[i].dl, S.teams[i].dt)}` : pct(t.vals.get(i));
     const list = t.teams.slice().sort((a, b) => t.vals.get(b) - t.vals.get(a)).map(i => `${nm(i)} ${val(i)}`).join(", ");
     if (!t.level && !used.includes(label[t.step])) used.push(label[t.step]);
-    const name = t.step === "h2h" ? (t.teams.length === 2 ? "head to head" : "combined head to head (win % in games among them; none played = .500)")
-      : t.step === "div" ? (t.teams.length === 2 ? "same division, so division record" : "all in one division, so division record")
+    const name = t.step === "h2h" ? "head to head"
+      : t.step === "div" ? "all in one division, so division record"
       : cross(t) ? "not all in one division, so it goes to points for" : "points for";
     const lvl = t.level ? (cross(t) ? ", which is level" : " is level") : "";
     // The opening cross-division step reads on from the "A 3-way tie" header.
@@ -14085,13 +14079,13 @@ function renderTiebreakers(host, S) {
   const rules = el("div", "card tb-rules");
   rules.innerHTML = `<ol>
       <li><b>Wins.</b> A tied game counts as half a win.</li>
-      <li><b>Two teams tied:</b> head to head — their record against each other this regular season.</li>
-      <li><b>Still level, and the two are in the same division:</b> division record — their record in every division game this regular season. This applies to any two division rivals level on wins, for the division lead, a wild card or anywhere else.</li>
-      <li><b>Still level</b> (series split or not played yet, and division records level — or two teams from different divisions): points for.</li>
-      <li><b>Three or more tied, all in the same division:</b> combined head to head — each team's win percentage in its games against the other tied teams only (a tied game counts half; a team that hasn't played any of the others counts as .500). Then division record. Then points for.</li>
-      <li><b>Three or more tied, not all in the same division:</b> straight to points for — no combined head to head.</li>
-      <li><b>Partly separated:</b> when a step (points for included) separates some teams but not all, the ones it separates are placed in order and each group still level starts the rule over by its own size — two left go to the two-team rule (head to head, division record if they share a division, points for); three or more go to the three-or-more rule for just them (combined head to head only if all of them share a division, otherwise points for). A step that separates nobody passes the group to the next step.</li>
+      <li><b>Two teams tied:</b> head to head only — their record against each other this regular season (a tied game counts half). No division-record step, even when the two share a division.</li>
+      <li><b>Still level</b> (series split or not played yet): points for.</li>
+      <li><b>Three or more tied, all in the same division:</b> division record — each team's record in every division game this regular season (a tied game counts half; no division games counts as .500). Then points for.</li>
+      <li><b>Three or more tied, not all in the same division:</b> straight to points for.</li>
+      <li><b>Partly separated:</b> when a step (points for included) separates some teams but not all, the ones it separates are placed in order and each group still level starts the rule over by its own size — two left go to the two-team rule (head to head, then points for); three or more go to the three-or-more rule for just them (division record only if all of them share a division, otherwise points for). A step that separates nobody passes the group to the next step.</li>
     </ol>
+    <p>This is C Cubed's own tiebreak rule, set by the commissioner.</p>
     <p>The same rule decides division titles, playoff seeding, wild cards, the standings table, the toilet bowl field and last place. A tie is
       sized inside the group being ranked: two teams level inside a division is a two-way tie even if a
       team in another division has the same record. Division winners are seeded 1–${nc} among themselves,
