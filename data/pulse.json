@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-04T13:48:52.770Z",
- "at": 1796392132770,
+ "generated": "2026-12-04T15:28:23.327Z",
+ "at": 1796398103327,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -70,6 +70,7 @@
    "points_against": 1471.24,
    "faab_spent": 1,
    "starters_hurt": [
+    "Denzel Boston (Questionable)",
     "Brenton Strange (Questionable)"
    ]
   },
@@ -267,5 +268,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 28
+ "free_agent_moves": 30
 }
