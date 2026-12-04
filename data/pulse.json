@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-03T14:20:07.998Z",
- "at": 1796307607998,
+ "generated": "2026-12-04T03:17:45.342Z",
+ "at": 1796354265342,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -24,7 +24,6 @@
    "points_against": 1490.99,
    "faab_spent": 0,
    "starters_hurt": [
-    "Joe Burrow (Questionable)",
     "DeVonta Smith (Questionable)",
     "Bhayshul Tuten (Questionable)"
    ]
@@ -82,7 +81,6 @@
    "points_against": 1546.58,
    "faab_spent": 67,
    "starters_hurt": [
-    "Ollie Gordon II (Questionable)",
     "Tee Higgins (Questionable)"
    ]
   },
@@ -94,6 +92,7 @@
    "points_against": 1593.34,
    "faab_spent": 20,
    "starters_hurt": [
+    "James Cook III (Questionable)",
     "Christian Watson (Questionable)"
    ]
   },
@@ -105,7 +104,6 @@
    "points_against": 1529.94,
    "faab_spent": 58,
    "starters_hurt": [
-    "Colston Loveland (Out)",
     "Mike Evans (Questionable)"
    ]
   },
@@ -155,7 +153,7 @@
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 0,
+    "points": 2.6,
     "startersLeftToPlay": 10
    }
   },
@@ -167,14 +165,14 @@
    },
    "b": {
     "manager": "asierbelay",
-    "points": 0,
+    "points": 8,
     "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 0,
+    "points": 7.5,
     "startersLeftToPlay": 10
    },
    "b": {
@@ -186,19 +184,19 @@
   {
    "a": {
     "manager": "edyun1",
-    "points": 0,
+    "points": 4.8,
     "startersLeftToPlay": 10
    },
    "b": {
     "manager": "tonypng",
-    "points": 0,
+    "points": 7.9,
     "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "saiky7",
-    "points": 0,
+    "points": 5.2,
     "startersLeftToPlay": 10
    },
    "b": {
@@ -210,7 +208,7 @@
   {
    "a": {
     "manager": "jiddyyyyyy",
-    "points": 0,
+    "points": 8.12,
     "startersLeftToPlay": 10
    },
    "b": {
@@ -269,5 +267,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 26
+ "free_agent_moves": 27
 }
