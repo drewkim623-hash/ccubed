@@ -5826,6 +5826,158 @@
     }
    ],
    "teaser": "🚨 C CUBED | WEEK 13\n\nAB X B PAID ITS FIRST FAAB DOLLARS, $25 FOR A RECEIVER NOBODY HAS STARTED\n\n💰 AB x B (asierbelay), 8-4, paid $25 for Malachi Fields, its first paid claim of the season\n🏈 Cam Ward came free from the if team (andychoe03), which started him for 22.22 in week 11\n🧾 $396 spent across 41 paid claims; Tshough (tonypng) is still at $0\n\nFull story 👇\nhttps://drewkim623-hash.github.io/ccubed/news/ab-x-b-paid-its-first-faab-dollars-25-for-a-receiver-nobody-has-started.html"
+  },
+  {
+   "season": "2026",
+   "slug": "two-7-5-teams-meet-1-67-points-of-playoff-chance-apart-and-the-one-with-109-18-fewer-points-is-favored",
+   "aliases": [],
+   "date": "2026-12-05",
+   "kind": "opinion",
+   "source": "saturday",
+   "kicker": "2026 · week 13",
+   "headline": "Two 7-5 Teams Meet 1.67 Points of Playoff Chance Apart, and the One With 109.18 Fewer Points Is Favored",
+   "dek": "Uzzz uzz uzz (jjnhwg) has gained 46.67 points of playoff chance since Nov 25, to 77.935 percent, and is the 68.98 percent favorite against yerra x ecj (saiky7), at 76.265, which has scored 109.18 more points. n² (nikhil1123) lost 23.125.",
+   "byline": "C Cubed desk",
+   "standfirst": "77.935 and 76.265 percent · +1590 and +820 · week 13 lines",
+   "teaser": "🚨 C CUBED | WEEK 13\n\nTWO 7-5 TEAMS MEET 1.67 POINTS OF PLAYOFF CHANCE APART, AND THE ONE WITH 109.18 FEWER POINTS IS FAVORED\n\n📈 Uzzz uzz uzz (jjnhwg) gained 46.67 points of playoff chance since Nov 25, to 77.935 percent\n📉 n² (nikhil1123) lost 23.125, to 61.085, and is 51.46 percent against a team at 0\n⚖️ jjnhwg is 68.98 percent against yerra x ecj (saiky7), which has scored 109.18 more points\n\nFull story 👇\nhttps://drewkim623-hash.github.io/ccubed/news/two-7-5-teams-meet-1-67-points-of-playoff-chance-apart-and-the-one-with-109-18-fewer-points-is-favored.html",
+   "blocks": [
+    {
+     "type": "p",
+     "lead": true,
+     "text": "<b>Uzzz uzz uzz (jjnhwg)</b> and <b>yerra x ecj (saiky7)</b> are both 7-5, they play each other in week 13, and the site's odds board has them 1.67 points of playoff chance apart: jjnhwg at 77.935 percent, saiky7 at 76.265. The board makes jjnhwg the 68.98 percent favorite in the game, though saiky7 has scored 1,554.04 points to jjnhwg's 1,444.86 and won their week 2 meeting 157.7 to 123.52."
+    },
+    {
+     "type": "stat",
+     "n": "46.67",
+     "text": "Points of playoff chance jjnhwg has gained since the board's Nov 25 reading, from 31.265 to 77.935 percent. No other team gained more than 5.59."
+    },
+    {
+     "type": "h",
+     "eyebrow": "who moved",
+     "text": "jjnhwg added 46.67 points while n² gave back 23.125"
+    },
+    {
+     "type": "p",
+     "text": "The odds history's last reading before last Saturday is Nov 25, taken after week 11 was final. jjnhwg had just lost to <b>AB x B (asierbelay)</b>, 166.84 to 106.34. It then beat <b>S2? #jtw #imwallin (yojarshh)</b> 156.8 to 113.54 in week 12, and its title chance rose 4.11 points, to 5.595 at +1590, the largest title gain on the board."
+    },
+    {
+     "type": "p",
+     "text": "<b>n² (nikhil1123)</b> fell the furthest, from 84.21 to 61.085, after a 135.22 to 123.5 loss to saiky7 left it 6-6. yojarshh lost 12.035 and is at 0 percent, as is <b>Tshough (edyun1)</b>; both are 4-8. <b>Team Meta/Bloomberg (jiddyyyyyy)</b> gained 5.59, to 90.98, the second-largest rise."
+    },
+    {
+     "type": "tiers",
+     "kicker": "Week 13 · The playoff picture",
+     "title": "Four above 90, three in the middle",
+     "sub": "Big number: chance to make the playoffs.",
+     "note": "Playoff % from the site's odds board on Saturday morning, Dec 5. Six of twelve make it; the top two get a bye.",
+     "cutAfter": "saiky7",
+     "href": "https://drewkim623-hash.github.io/ccubed/#picture",
+     "link": "See the live Playoff Picture",
+     "tiers": [
+      {
+       "name": "Locks",
+       "range": "90% or better",
+       "rows": [
+        {
+         "team": "asierbelay",
+         "pct": 100,
+         "rec": "8-4"
+        },
+        {
+         "team": "tonypng",
+         "pct": 95.9,
+         "rec": "7-5"
+        },
+        {
+         "team": "Lee284",
+         "pct": 95.67,
+         "rec": "7-5"
+        },
+        {
+         "team": "jiddyyyyyy",
+         "pct": 90.98,
+         "rec": "7-5"
+        }
+       ]
+      },
+      {
+       "name": "Bubble",
+       "range": "50% to 90%",
+       "rows": [
+        {
+         "team": "jjnhwg",
+         "pct": 77.935,
+         "rec": "7-5"
+        },
+        {
+         "team": "saiky7",
+         "pct": 76.265,
+         "rec": "7-5"
+        },
+        {
+         "team": "nikhil1123",
+         "pct": 61.085,
+         "rec": "6-6"
+        }
+       ]
+      },
+      {
+       "name": "Long shots",
+       "range": "under 1%",
+       "rows": [
+        {
+         "team": "bigmoneyjos",
+         "pct": 0.915,
+         "rec": "5-7"
+        },
+        {
+         "team": "andychoe03",
+         "pct": 0.74,
+         "rec": "5-7"
+        },
+        {
+         "team": "drewkim",
+         "pct": 0.51,
+         "rec": "5-7"
+        }
+       ]
+      },
+      {
+       "name": "Out",
+       "range": "0%",
+       "rows": [
+        {
+         "team": "yojarshh",
+         "pct": 0,
+         "rec": "4-8"
+        },
+        {
+         "team": "edyun1",
+         "pct": 0,
+         "rec": "4-8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "eyebrow": "record vs odds",
+     "text": "The board trusts jjnhwg's record more than its points"
+    },
+    {
+     "type": "p",
+     "text": "Eight teams have scored more than jjnhwg's 1,444.86, among them yojarshh at 1,451.72 and <b>Lucky Strike (drewkim)</b> at 1,472, who sit at 0 and 0.51 percent. nikhil1123 has scored 1,564.5, 119.64 more, and is 16.85 points of playoff chance lower. The board projects jjnhwg for 8.04585 wins and saiky7 for 7.79825."
+    },
+    {
+     "type": "p",
+     "text": "The week 13 lines count points already scored. saiky7 leads jjnhwg 5.5 to 0 with eight starters left to jjnhwg's 10, and is 31.02 percent. nikhil1123 is 51.46 percent against yojarshh, who leads 9.2 to 0 and won their week 2 game 115.4 to 81.94. And edyun1 is the 53.36 percent favorite against <b>Tshough (tonypng)</b>, which leads 19 to 6.3 with Joe Burrow and DeVonta Smith listed as questionable."
+    },
+    {
+     "type": "note",
+     "text": "Playoff and title chances, prices, projected wins and week 13 lines are from the site's odds board on Saturday morning, Dec 5, with one NFL game of week 13 final; a game's win chance counts points already scored. Moves are measured from the odds history's Nov 25 reading. Records and points for are through week 12. Nobody is quoted."
+    }
+   ]
   }
  ]
 }
