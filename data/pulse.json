@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-04T18:17:04.833Z",
- "at": 1796408224833,
+ "generated": "2026-12-05T05:28:27.394Z",
+ "at": 1796448507394,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -24,8 +24,8 @@
    "points_against": 1490.99,
    "faab_spent": 0,
    "starters_hurt": [
-    "DeVonta Smith (Questionable)",
-    "Bhayshul Tuten (Questionable)"
+    "Joe Burrow (Questionable)",
+    "DeVonta Smith (Questionable)"
    ]
   },
   {
@@ -46,8 +46,7 @@
    "faab_spent": 40,
    "starters_hurt": [
     "Malik Nabers (Questionable)",
-    "Carnell Tate (Questionable)",
-    "KC Concepcion Jr. (Questionable)"
+    "Carnell Tate (Questionable)"
    ]
   },
   {
@@ -71,7 +70,7 @@
    "faab_spent": 1,
    "starters_hurt": [
     "Denzel Boston (Questionable)",
-    "Brenton Strange (Questionable)"
+    "Brenton Strange (Out)"
    ]
   },
   {
@@ -93,7 +92,6 @@
    "points_against": 1593.34,
    "faab_spent": 20,
    "starters_hurt": [
-    "James Cook III (Questionable)",
     "Christian Watson (Questionable)"
    ]
   },
@@ -116,8 +114,6 @@
    "points_against": 1456.74,
    "faab_spent": 63,
    "starters_hurt": [
-    "David Montgomery (Questionable)",
-    "Deebo Samuel Sr. (Questionable)",
     "Harold Fannin Jr. (Questionable)"
    ]
   },
@@ -128,9 +124,7 @@
    "points_for": 1426.5,
    "points_against": 1659.02,
    "faab_spent": 12,
-   "starters_hurt": [
-    "Cam Skattebo (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "yojarshh",
@@ -140,7 +134,7 @@
    "points_against": 1553.38,
    "faab_spent": 50,
    "starters_hurt": [
-    "Saquon Barkley (Questionable)"
+    "Tank Dell (Questionable)"
    ]
   }
  ],
@@ -267,5 +261,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 31
+ "free_agent_moves": 32
 }
