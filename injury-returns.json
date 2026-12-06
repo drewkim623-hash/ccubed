@@ -212,7 +212,7 @@
       ],
       "source": "https://www.espn.com/nfl/player/_/id/3126486/deebo-samuel-sr",
       "checked": "2026-12-05",
-      "note": "Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: changed from audit []; consensus.",
+      "note": "Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: matches audit; consensus.",
       "flag": "consensus"
     },
     "5892": {
@@ -233,6 +233,17 @@
       "source": "https://www.espn.com/nfl/player/_/id/4241389/ceedee-lamb",
       "checked": "2026-10-14",
       "note": "Quad bruise. 'Not considered serious'; Q for Week 6. Consensus: changed from audit [6]; consensus."
+    },
+    "6801": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        13
+      ],
+      "weeks": 1,
+      "checked": "2026-12-06",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
     },
     "6819": {
       "kind": "report",
@@ -420,8 +431,8 @@
       ],
       "source": "https://www.cbssports.com/nfl/news/isiah-pacheco-injury-update-lions/",
       "checked": "2026-10-14",
-      "note": "Back surgery (nerve). 12-week recovery from Sep 14 surgery, December target => ~Week 13. Consensus: matches audit; uncertain (audit tiebreak wk 13).",
-      "flag": "uncertain"
+      "note": "Back surgery (nerve). 12-week recovery from Sep 14 surgery, December target => ~Week 13. Consensus: matches audit; consensus.",
+      "flag": "consensus"
     },
     "8408": {
       "kind": "report",
@@ -441,7 +452,7 @@
       "weeks": 1,
       "checked": "2026-12-05",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "9486": {
       "kind": "report",
@@ -698,7 +709,7 @@
       "weeks": 1,
       "checked": "2026-12-05",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "12487": {
       "kind": "report",
@@ -735,7 +746,7 @@
       "weeks": 1,
       "checked": "2026-12-05",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "12495": {
       "kind": "report",
@@ -773,12 +784,13 @@
       "source": "consensus.mjs",
       "weeks_list": [
         13,
-        14
+        14,
+        15
       ],
-      "weeks": 2,
-      "checked": "2026-11-30",
+      "weeks": 3,
+      "checked": "2026-12-06",
       "flag": "consensus",
-      "note": "Consensus: matches audit; consensus."
+      "note": "Consensus: changed from audit [13,14]; consensus."
     },
     "12518": {
       "kind": "report",
