@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-07T11:09:52.954Z",
- "at": 1796641792954,
+ "generated": "2026-12-07T14:28:33.969Z",
+ "at": 1796653713969,
  "season": "2026",
  "week": 13,
  "liveWeek": 13,
@@ -13,10 +13,10 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12545,
-   "titleNow": 0.2056,
+   "titleNow": 0.2045,
    "playoffWas": 0.6402,
    "playoffNow": 1,
-   "wins": 8.9539,
+   "wins": 8.9568,
    "titleOdds": 360,
    "titleOddsOpen": 650,
    "playoffOdds": -19900
@@ -29,7 +29,7 @@
    "titleNow": 0,
    "playoffWas": 0.4198,
    "playoffNow": 0,
-   "wins": 5.7607,
+   "wins": 5.7582,
    "titleOdds": null,
    "titleOddsOpen": 1540,
    "playoffOdds": null
@@ -42,7 +42,7 @@
    "titleNow": 0,
    "playoffWas": 0.35375,
    "playoffNow": 0.0001,
-   "wins": 6.1887,
+   "wins": 6.19415,
    "titleOdds": null,
    "titleOddsOpen": 2190,
    "playoffOdds": 943300
@@ -52,24 +52,24 @@
    "rid": 2,
    "manager": "andychoe03",
    "titleWas": 0.03905,
-   "titleNow": 0.0019,
+   "titleNow": 0.00185,
    "playoffWas": 0.35045,
-   "playoffNow": 0.036,
-   "wins": 6.0967,
-   "titleOdds": 49550,
+   "playoffNow": 0.03495,
+   "wins": 6.09085,
+   "titleOdds": 50890,
    "titleOddsOpen": 2320,
-   "playoffOdds": 2520
+   "playoffOdds": 2600
   },
   {
    "uid": "1002352049469693952",
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09495,
-   "titleNow": 0.13725,
+   "titleNow": 0.1348,
    "playoffWas": 0.5597,
    "playoffNow": 1,
-   "wins": 8.4982,
-   "titleOdds": 590,
+   "wins": 8.49565,
+   "titleOdds": 600,
    "titleOddsOpen": 890,
    "playoffOdds": -19900
   },
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0849,
-   "titleNow": 0.05815,
+   "titleNow": 0.0572,
    "playoffWas": 0.53305,
-   "playoffNow": 0.53675,
-   "wins": 6.6307,
-   "titleOdds": 1520,
+   "playoffNow": 0.5359,
+   "wins": 6.63035,
+   "titleOdds": 1550,
    "titleOddsOpen": 1010,
    "playoffOdds": -130
   },
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.518,
    "playoffNow": 0,
-   "wins": 5.5018,
+   "wins": 5.50435,
    "titleOdds": null,
    "titleOddsOpen": 1030,
    "playoffOdds": null
@@ -106,8 +106,8 @@
    "titleWas": 0.0455,
    "titleNow": 0.0221,
    "playoffWas": 0.36245,
-   "playoffNow": 0.46325,
-   "wins": 7.3693,
+   "playoffNow": 0.4641,
+   "wins": 7.36965,
    "titleOdds": 4170,
    "titleOddsOpen": 1970,
    "playoffOdds": 105
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1517,
-   "titleNow": 0.19055,
+   "titleNow": 0.1926,
    "playoffWas": 0.6862,
    "playoffNow": 1,
-   "wins": 8.45805,
-   "titleOdds": 400,
+   "wins": 8.4587,
+   "titleOdds": 390,
    "titleOddsOpen": 520,
    "playoffOdds": -19900
   },
@@ -130,10 +130,10 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.1335,
-   "titleNow": 0.2635,
+   "titleNow": 0.2643,
    "playoffWas": 0.65145,
-   "playoffNow": 0.9992,
-   "wins": 8.5085,
+   "playoffNow": 0.99915,
+   "wins": 8.50825,
    "titleOdds": 260,
    "titleOddsOpen": 610,
    "playoffOdds": -19900
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0954,
-   "titleNow": 0.12095,
+   "titleNow": 0.12265,
    "playoffWas": 0.5477,
-   "playoffNow": 0.9647,
-   "wins": 7.59215,
-   "titleOdds": 680,
+   "playoffNow": 0.9658,
+   "wins": 7.5976,
+   "titleOdds": 670,
    "titleOddsOpen": 890,
    "playoffOdds": -19900
   },
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.37725,
    "playoffNow": 0,
-   "wins": 4.4413,
+   "wins": 4.43545,
    "titleOdds": null,
    "titleOddsOpen": 1890,
    "playoffOdds": null
@@ -171,8 +171,8 @@
    "b": "bigmoneyjos",
    "aPts": 89.6,
    "bPts": 71.3,
-   "pA": 0.6401087337020062,
-   "pB": 0.35989126629799384,
+   "pA": 0.6403960391659524,
+   "pB": 0.35960396083404755,
    "settled": false,
    "aLeft": 1,
    "bLeft": 2,
@@ -184,8 +184,8 @@
    "b": "asierbelay",
    "aPts": 120.36,
    "bPts": 102.9,
-   "pA": 0.6412515693426039,
-   "pB": 0.35874843065739614,
+   "pA": 0.6405966318422236,
+   "pB": 0.3594033681577764,
    "settled": false,
    "aLeft": 1,
    "bLeft": 2,
@@ -197,8 +197,8 @@
    "b": "tonypng",
    "aPts": 78.78,
    "bPts": 101.44,
-   "pA": 0.033523582338771285,
-   "pB": 0.9664764176612287,
+   "pA": 0.03317645938106811,
+   "pB": 0.9668235406189318,
    "settled": false,
    "aLeft": 1,
    "bLeft": 0,
@@ -210,8 +210,8 @@
    "b": "Lee284",
    "aPts": 136.8,
    "bPts": 154.22,
-   "pA": 0.00002004658517684721,
-   "pB": 0.9999799534148232,
+   "pA": 0.00001994238831248829,
+   "pB": 0.9999800576116875,
    "settled": false,
    "aLeft": 0,
    "bLeft": 1,
@@ -248,7 +248,7 @@
  "hurt": [
   {
    "manager": "nikhil1123",
-   "cost": 0.08604268980145613,
+   "cost": 0.09753324989012246,
    "players": [
     {
      "name": "Jayden Daniels",
@@ -257,16 +257,38 @@
     {
      "name": "Jameson Williams",
      "status": "Questionable"
+    },
+    {
+     "name": "Ollie Gordon II",
+     "status": "Questionable"
     }
    ]
   },
   {
    "manager": "jjnhwg",
-   "cost": 0.05771082403915595,
+   "cost": 0.0811772847628982,
    "players": [
     {
      "name": "Brenton Strange",
      "status": "Out"
+    },
+    {
+     "name": "Caleb Williams",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "saiky7",
+   "cost": 0.033121857425673196,
+   "players": [
+    {
+     "name": "Matthew Golden",
+     "status": "Questionable"
+    },
+    {
+     "name": "Drake London",
+     "status": "Questionable"
     }
    ]
   },
@@ -281,11 +303,11 @@
    ]
   },
   {
-   "manager": "saiky7",
-   "cost": 0.015304446468929034,
+   "manager": "Lee284",
+   "cost": 0.008372306398379048,
    "players": [
     {
-     "name": "Drake London",
+     "name": "Quinshon Judkins",
      "status": "Questionable"
     }
    ]
@@ -316,7 +338,7 @@
   "pre": 1,
   "live": 0,
   "post": 13,
-  "at": 1796641791306
+  "at": 1796653712285
  },
  "articles": [
   {
