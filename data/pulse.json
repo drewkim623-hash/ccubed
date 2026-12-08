@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-08T11:08:39.722Z",
- "at": 1796728119722,
+ "generated": "2026-12-08T17:48:48.954Z",
+ "at": 1796752128954,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -46,9 +46,8 @@
    "points_against": 1655.7,
    "faab_spent": 59,
    "starters_hurt": [
-    "Kyren Williams (Questionable)",
-    "Matthew Golden (Questionable)",
-    "Drake London (Questionable)"
+    "Drake London (Questionable)",
+    "Matthew Golden (Questionable)"
    ]
   },
   {
@@ -70,8 +69,7 @@
    "points_against": 1596.66,
    "faab_spent": 1,
    "starters_hurt": [
-    "Caleb Williams (Questionable)",
-    "Brenton Strange (Out)"
+    "Caleb Williams (Questionable)"
    ]
   },
   {
@@ -84,7 +82,8 @@
    "starters_hurt": [
     "Jayden Daniels (Out)",
     "Ollie Gordon II (Questionable)",
-    "Jameson Williams (Questionable)"
+    "Jameson Williams (Questionable)",
+    "Tee Higgins (Out)"
    ]
   },
   {
@@ -123,7 +122,9 @@
    "points_for": 1517.22,
    "points_against": 1584.54,
    "faab_spent": 63,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Parker Washington (Out)"
+   ]
   },
   {
    "manager": "edyun1",
@@ -211,5 +212,5 @@
  ],
  "trades": [],
  "waivers": [],
- "free_agent_moves": 18
+ "free_agent_moves": 19
 }
