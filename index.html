@@ -1417,7 +1417,7 @@
   .pa-rows{border-radius:var(--r);background:var(--surface);border:1px solid var(--ring);overflow:hidden}
   .pa-row{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;align-items:center;gap:8px;padding:8px 10px}
   .pa-row+.pa-row{border-top:1px solid var(--grid)}
-  .pa-rb{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .pa-rb{display:flex;align-items:center;gap:8px;min-width:0;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
   .pa-rb .pp-who{min-width:0}
   .pa-rb .pp-nm{display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pa-rb .pp-sub{font:11px var(--mono);color:var(--muted)}
@@ -1496,6 +1496,79 @@
   .pa-if{flex:1 0 100%;font-size:12px;font-weight:600;color:var(--ink-2)}
   .pa-none{font-size:12px;color:var(--muted)}
   @media(max-width:520px){.pa-lines li{grid-template-columns:minmax(0,1fr);gap:2px}}
+  /* Path to Playoffs: points + how realistic. Realism chips: word + pips + border style, never colour alone. */
+  .rc[data-pips]{display:inline-flex;align-items:center;gap:6px;min-height:22px;padding:2px 9px 2px 7px;border-radius:999px;font-size:11.5px;font-weight:800;line-height:1.3;border:1px solid;white-space:nowrap;vertical-align:middle}
+  .rc[data-pips] .pips{display:inline-flex;gap:2px}
+  .rc[data-pips] .pips i{display:block;width:4px;height:10px;border-radius:1px;background:currentColor;opacity:.28}
+  .rc[data-pips] .pips i.on{opacity:1}
+  .rc[data-pips].locked{color:#0b0710;background:#6ee7a6;border-color:#6ee7a6}
+  .rc[data-pips].nearlock{color:#6ee7a6;background:rgba(58,208,127,.14);border-color:rgba(58,208,127,.6)}
+  .rc[data-pips].likely{color:#8de8b6;background:rgba(58,208,127,.07);border-color:rgba(58,208,127,.4)}
+  .rc[data-pips].coin{color:#ffc23d;background:rgba(255,194,61,.12);border-color:rgba(255,194,61,.55)}
+  .rc[data-pips].long{color:#ffd27a;background:transparent;border:1px dashed rgba(255,194,61,.55)}
+  .rc[data-pips].very{color:#e66767;background:rgba(230,103,103,.10);border-color:rgba(230,103,103,.55)}
+  .rc[data-pips].impossible{color:#c9bfd8;background:rgba(255,255,255,.04);border:1px dashed rgba(212,203,224,.45)}
+  .pr-legend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;font-size:12px;color:var(--ink-2)}
+  .pr-lgh{flex:1 0 100%;font-size:12px;color:var(--ink-2)}
+  .pr-lg{display:inline-flex;align-items:center;gap:5px;min-width:0}
+  .pr-lg small{font-size:11px;color:var(--ink-2)}
+  .pr-strip{grid-column:1/-1;margin:2px 0 0;min-width:0}
+  .pr-sb{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 10px;border-radius:12px;border:1px solid var(--ring);background:rgba(255,255,255,.035);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .pr-sb:focus-visible,.pr-lt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .pr-st{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.4;color:var(--ink-2);overflow-wrap:anywhere}
+  .pr-st b{color:var(--ink)}
+  .pr-chev{flex:none;font-size:20px;line-height:1;color:var(--ink-2);transition:transform .15s}
+  .pr-sb[aria-expanded="true"] .pr-chev,.pr-lt[aria-expanded="true"] .pr-chev{transform:rotate(90deg)}
+  @media (prefers-reduced-motion:reduce){.pr-chev{transition:none}}
+  .pa-lines li.pr-line{display:block;padding:10px 11px}
+  .pr-line .pa-res{display:block;margin-top:6px}
+  .pr-line .pa-res>b{font-size:13px}
+  .pr-lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
+  .pr-when{color:var(--ink);min-width:0}
+  .pr-chance{margin-left:auto;font:600 12px var(--mono);color:var(--ink-2)}
+  .pr-from{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin-left:8px;font-size:12px;color:var(--ink-2)}
+  .pr-p{font:800 13px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+  .pr-p2{max-width:74ch;margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+  .pr-p2 b{color:var(--ink)}
+  .pr-tog{margin-top:12px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .pr-mut{letter-spacing:0;text-transform:none;font-weight:400}
+  .pr-mut .pr-p{font-size:11.5px;font-weight:600}
+  .pr-or{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+  .pa-lines .pr-or li.pr-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 10px;background:rgba(255,255,255,.04);border-left:0;border-radius:10px;font-size:12.5px;line-height:1.4}
+  .pr-it .pr-t{min-width:0;overflow-wrap:anywhere}
+  .pr-it .rc[data-pips]{grid-column:1/-1;justify-self:start}
+  .pr-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+  .pr-way{margin-top:8px;padding:10px;border-radius:12px;border:1px solid var(--ring);background:rgba(11,7,16,.45)}
+  .pr-wh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:13px}
+  .pr-wt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  /* A chance never wraps: the text beside it does. */
+  .pr-p,.pr-chance{white-space:nowrap}
+  .pr-wh>.pr-p,.pa-lines .pr-or li.pr-it>.pr-p,.pr-chance{flex:0 0 auto;min-width:6.5ch;text-align:right}
+  .pr-when{flex:1 1 auto}
+  .pr-lt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin-top:10px;padding:6px 12px;border-radius:12px;border:1px dashed rgba(212,203,224,.45);background:none;color:var(--ink-2);font:600 13px/1.3 var(--body);cursor:pointer;text-align:left}
+  .pr-long{margin-top:6px}
+  .pr-long[hidden]{display:none}
+  .pr-gauge{margin-top:10px;min-width:0;max-width:560px}
+  .pr-gtop{position:relative;height:46px;font:600 11px/1.3 var(--mono);color:var(--ink-2)}
+  /* A label hangs off its marker toward the middle and wraps inside half the gauge: never past its edge. */
+  .pr-gl{position:absolute;top:0;width:max-content;max-width:50%;white-space:normal}
+  .pr-gl.need{top:15px;color:var(--ink)}
+  .pr-gl.r{transform:translateX(5px)}
+  .pr-gl.l{transform:translateX(calc(-100% - 5px))}
+  .pr-gsvg{position:relative;height:40px;border-bottom:1px solid var(--grid)}
+  .pr-gsvg svg{display:block;width:100%;height:40px}
+  .pr-gsvg .a{fill:rgba(255,255,255,.06)}
+  .pr-gsvg .l{fill:none;stroke:#d4cbe0;stroke-width:1.3;vector-effect:non-scaling-stroke}
+  .pr-gauge.good .s{fill:rgba(58,208,127,.55)}
+  .pr-gauge.bad .s{fill:rgba(230,103,103,.6)}
+  .pr-gsvg i{position:absolute;top:0;bottom:0;width:0}
+  .pr-gm0{border-left:1px dotted rgba(255,255,255,.35)}
+  .pr-gmp{border-left:2px dashed #fff}
+  .pr-gmn{border-left:2px solid #ffc23d}
+  .pr-gax{display:flex;justify-content:space-between;gap:8px;margin-top:3px;font-size:11px;color:var(--ink-2)}
+  .pr-gax span{min-width:0;overflow-wrap:anywhere}
+  .pr-gnote{margin-top:6px;font-size:12px;line-height:1.45;color:var(--ink-2)}
+  .pr-line .pa-wk,.pr-it .pa-wk,.pa-left .pa-wk{color:var(--ink-2)}
   .trade.decided{border-left:2px solid rgba(var(--a-rgb),.55)}
   .tgrid{display:grid;grid-template-columns:1fr;gap:11px;align-items:start}
   .tgrid .trade{margin-bottom:0}
@@ -9261,6 +9334,7 @@ function gameLine(A, B, hold = ODDS_HOLD) {
   return {
     pA, pB: 1 - pA, decided, offBoard, expA: A.expected, expB: B.expected,
     ml, spread, total: halfPt(A.expected + B.expected), spreadPrice: even, totalPrice: even,
+    sdA, sdB,
   };
 }
 
@@ -13190,7 +13264,12 @@ function pathResHTML(x, PS, i, name, M = {}) {
     need: "Needs:", one0: "One of", needAll: "results needed", helpsW: "Helps most:", more: "good outcome",
     ptsOr: "Or level on wins: needs more points for than", ptsThen: "Then needs more points for than", ...M };
   const kk = l => `${l[0]}:${l[1]}`;
-  const phr = lits => pathPhrases(lits, PS, name);
+  // Chances (playoff / bye, last week, lines known): each listed result set with its exact chance and chip.
+  const CX = M.ch || null, LS = CX && x._k != null ? CX.T.lines[x._k] : null;
+  // The new copy names every team uniquely (a shared display name gets its manager's handle).
+  const phr = lits => pathPhrases(lits, PS, LS ? CX.nm : name);
+  const pSet = lits => lits.reduce((s, l) => s * CX.CH.pLit(l), 1);
+  const prItem = (p, attr = "") => `<li class="pr-it"${attr}><span class="pr-t">${p.html}</span>${prPct(p.p)}${rcChip(p.p)}</li>`;
   const rivalSet = new Set(x.rivals || []);
   const weight = p => p.lits.reduce((s, [g]) => { const [a, b] = PS.remaining[g]; return s + (rivalSet.has(a) ? 1 : 0) + (rivalSet.has(b) ? 1 : 0); }, 0);
   let nAlts = 0, collapsed = false, core = [];
@@ -13210,6 +13289,11 @@ function pathResHTML(x, PS, i, name, M = {}) {
       const key = ps.length <= PATH_KEY ? ps : ps.map((p, k) => ({ p, k, w: weight(p) })).sort((a, b) => b.w - a.w || a.k - b.k)
         .slice(0, PATH_KEY).sort((a, b) => a.k - b.k).map(o => o.p);
       room -= key.length;
+      if (LS) {
+        const head = x.kind === "pts" ? "All of these, then points:" : alts.length ? (key.length > 1 ? "Needs all of:" : "Needs:") : "In if:";
+        h += `<div class="pr-tog">${head}</div><ul class="pr-or" data-req="needs">${key.map(p => prItem({ html: p.html, p: pSet(p.lits) })).join("")}</ul>${ps.length > key.length ? `<span class="pa-need">…</span>` : ""}`;
+        if (key.length > 1) h += `<div class="pr-sum">All of them: ${prPct(pSet(core))} ${rcChip(pSet(core))}</div>`;
+      } else
       h += `<span class="pa-need" data-req="needs">${w.need} ${key.map(p => p.html).join(" · ")}${ps.length > key.length ? " …" : ""}</span>`;
       if (ps.length > key.length)
         h += `<details class="pa-all" data-req="needs-all"><summary>All ${core.length} ${w.needAll}</summary><ul>${ps.map(p =>
@@ -13217,7 +13301,13 @@ function pathResHTML(x, PS, i, name, M = {}) {
     }
     const altPh = alts.map(c => c.ph);
     const inline = !x.uncovered && alts.length > 0 && altPh.reduce((s, p) => s + p.length, 0) <= room;
-    if (inline) {
+    if (inline && LS) {
+      const lab = core.length ? "And one of:" : x.kind === "pts" ? (alts.length === 2 ? "Level on wins if either of:" : "Level on wins if one of:")
+        : alts.length === 1 ? "In if:" : alts.length === 2 ? "In if either of:" : "In if one of:";
+      h += `<div class="pr-tog">${lab}</div><ul class="pr-or" data-req="oneof">${alts.map((c, k) =>
+        prItem({ html: altPh[k].map(p => p.html).join(" and "), p: pSet(c.lits) }, ` data-alt="${pathLitAttr(c.lits)}"`)).join("")}</ul>`;
+      if (alts.length > 1) { const u = CX.CH.union(alts.map(c => c.lits)); h += `<div class="pr-sum">${alts.length === 2 ? "Either" : "Any of them"}: ${prPct(u)} ${rcChip(u)}</div>`; }
+    } else if (inline) {
       h += `<span class="pa-help" data-req="oneof">${core.length ? "and one of" : w.one0}: ${alts.map((c, k) =>
         `<span class="pa-alt" data-alt="${pathLitAttr(c.lits)}">${altPh[k].map(p => p.html).join(" and ")}</span>`).join(" / ")}</span>`;
     } else if (alts.length) {
@@ -13226,10 +13316,30 @@ function pathResHTML(x, PS, i, name, M = {}) {
       if (top.length) h += `<span class="pa-help" data-req="helps">${W.helpsW} ${phr(top.map(([g, w]) => [g, w])).map(p => p.html).join(" · ")}</span>`;
       h += `<details class="pa-all" data-req="all"><summary>All ${alts.length} ways it ${w.goal}</summary><ul>${alts.map((c, k) =>
         `<li data-alt="${pathLitAttr(c.lits)}">${altPh[k].map(p => p.html).join(" and ")}</li>`).join("")}</ul>${x.uncovered ? `<p>and ${x.uncovered.toLocaleString()} more ${W.more}${x.uncovered === 1 ? "" : "s"} not listed</p>` : ""}</details>`;
+      if (LS) { const u = CX.CH.union(alts.map(c => c.lits)); h += `<div class="pr-sum">Any of them: ${prPct(u)} ${rcChip(u)}</div>`; }
     }
     if (!core.length && !alts.length) h += `<span class="pa-need">whatever else happens</span>`;
     return h;
   };
+  if (LS) {
+    // Chance layout: the verdict, "From here X% [chip]", the result sets with their chances,
+    // then the points-for ways with the deciding rival and the real gap.
+    const what = M.key === "bye" ? "a bye" : "in";
+    const pts = prPointsHTML(x, LS, CX, i, PS, name, `${CX.idBase}-${x._k}`);
+    let res, cls;
+    if (x.kind === "yes") {
+      res = `<b>${W.yes}</b><span class="pr-from">From here ${prPct(LS.pInL, LS.lockedL)} ${rcChip(LS.pInL, LS.lockedL)}</span><p class="pr-p2">However everything else goes.</p>`; cls = "y";
+    } else if (x.kind === "no" || LS.deadL) {
+      // A points-for tie it provably loses (its own opponent beat it and already leads on points) is Out too.
+      res = `<b>${W.no}</b><span class="pr-from">From here ${prPct(0)}</span>${LS.deadL ? pts : `<p class="pr-p2">No result left gets it ${what}.</p>`}`;
+      return { res, cls: "n", nAlts, core };
+    } else {
+      const from = `<span class="pr-from">From here ${prPct(LS.pInL)} ${rcChip(LS.pInL)}</span>`;
+      if (x.kind === "pts") { res = `<b>${W.pts}</b>${from}${x.cubes.length ? reqHTML(x.cubes, { need: W.need, one0: "One of", needAll: W.needAll, goal: "gets level" }) : ""}${pts}`; cls = "p"; }
+      else { res = `<b>${W.help}</b>${from}${reqHTML(x.cubes, { need: W.need, one0: W.one0, needAll: W.needAll, goal: W.goal })}${pts}`; cls = "m"; }
+    }
+    return { res, cls, nAlts, core };
+  }
   const rn = (x.rivals || []).map(j => esc(name(j)));
   const shownR = rn.slice(0, PATH_RIVALS);
   const rivals = !rn.length ? "" : rn.length === 1 ? rn[0]
@@ -13276,7 +13386,7 @@ function pathLineHTML(xs, idx, PS, i, name, M = {}, nRec = 0) {
   else if (x.lost) {
     const loses = x.lost.length <= x.of - x.lost.length;   // name the fewer games: the losses, or the wins
     const games = y => (loses ? y.lost : PS.own[i].filter(g => !y.lost.includes(g)));
-    const opp = g => { const [a, b] = PS.remaining[g]; return esc(name(a === i ? b : a)); };
+    const opp = g => { const [a, b] = PS.remaining[g]; return esc((M.ch ? M.ch.nm : name)(a === i ? b : a)); };
     const wk = g => `${opp(g)} wk ${PS.remaining[g][2]}`;
     if (!byRec) lab += ` (${loses ? "loses to" : "beats"} ${games(x).map(wk).join(", ")})`;
     else if (xs.length === nRec) {
@@ -13289,6 +13399,16 @@ function pathLineHTML(xs, idx, PS, i, name, M = {}, nRec = 0) {
     }
   }
   const { res, cls, nAlts, core } = pathResHTML(x, PS, i, name, M);
+  if (M.ch && x._k != null && M.ch.T.lines[x._k]) {
+    // This line's own chance (every record it stands for), and what the record is in words.
+    const pL = xs.reduce((s, y) => s + ((M.ch.T.lines[y._k] || {}).pL || 0), 0);
+    let when = "";
+    if (x.of === 1 && xs.length === 1) {
+      const [a, b, wk] = PS.remaining[PS.own[i][0]], opp = esc(M.ch.nm(a === i ? b : a));
+      when = `<span class="pr-when">${x.wins ? `<b>${esc(M.ch.nm(i))}</b> beats ${opp}` : `loses to <b>${opp}</b>`} <span class="pa-wk">wk ${wk}</span></span>`;
+    }
+    return `<li class="pa-${cls} pr-line" data-wins="${xs.map(y => y.wins).join(" ")}" data-of="${x.of}" data-kind="${x.kind}" data-li="${idx.join(" ")}"${byRec ? ` data-merge="record"` : ""} data-alts="${nAlts}" data-core="${pathLitAttr(core)}"><div class="pr-lh"><span class="pa-rec">${lab}</span>${when}<span class="pr-chance" data-chance>${fmtChance(pL, pL >= 1)} chance</span></div><div class="pa-res">${res}</div></li>`;
+  }
   return `<li class="pa-${cls}" data-wins="${xs.map(y => y.wins).join(" ")}" data-of="${x.of}" data-kind="${x.kind}" data-li="${idx.join(" ")}"${byRec ? ` data-merge="record"` : ""} data-alts="${nAlts}" data-core="${pathLitAttr(core)}"><span class="pa-rec">${lab}</span><span class="pa-res">${res}</span></li>`;
 }
 
@@ -13366,12 +13486,12 @@ const PATH_TIERS = {
   playoff: [["lock", "Clinched", "In however everything else goes.", "gold"],
     ["control", "In control", "Win out and it's in, whatever else happens.", "blue"],
     ["help", "Needs help", "Even winning out, it needs other results.", ""],
-    ["long", "Long shot", "Only a points-for tiebreak gets it in.", ""],
+    ["long", "Down to points", "Only a points-for tiebreak gets it in.", ""],
     ["out", "Out", "No result left gets it in.", ""]],
   bye: [["lock", "Clinched", "A first-round bye however everything else goes.", "gold"],
     ["control", "In control", "Win out and it's a bye, whatever else happens.", "blue"],
     ["help", "Needs help", "Even winning out, it needs other results for a bye.", ""],
-    ["long", "Long shot", "Only a points-for tiebreak gets it a bye.", ""],
+    ["long", "Down to points", "Only a points-for tiebreak gets it a bye.", ""],
     ["out", "Out", "No result left gets it a bye.", ""]],
   bowl: b => [["lock", `Locked into the ${b.bot}`, `In the ${b.bot} however everything else goes.`, "red"],
     ["danger", "Danger zone", `Losing out puts it in the ${b.bot} in every outcome.`, "red"],
@@ -13545,6 +13665,467 @@ function renderPathGames(host, PS, PP, mode, sw) {
     box.querySelectorAll(".pa-root").forEach(r => { r.hidden = r.dataset.i !== b.dataset.i; });
   };
 }
+/*
+ * Path to Playoffs: points and "how realistic". Only on the playoff and bye
+ * races, and only in the last regular-season week (every remaining game in one
+ * week) with a pregame game line for each game. Chances come from one seeded
+ * draw loop over that week's scores (pathChances); everything a pure result
+ * decides is worked out exactly, and the draws only settle the points-for
+ * tiebreaks, through the walk's own seeder (makePathSeeder → the shared tieOrder).
+ */
+const PATH_RISK = [
+  [0.98, "nearlock", "Near lock", 6], [0.60, "likely", "Likely", 5], [0.35, "coin", "Coin flip", 4],
+  [0.10, "long", "Down to points", 3], [0.02, "very", "Very unlikely", 2], [-Infinity, "impossible", "Basically impossible", 1],
+];
+const PATH_RISK_WORDS = ["Locked in", ...PATH_RISK.map(r => r[2])];
+/** The realism label for a chance p: a boundary value goes to the higher label; "Locked in" only when the exact walk says in for every outcome. */
+function riskBucket(p, locked = false) {
+  if (locked) return { key: "locked", word: "Locked in", pips: 6 };
+  const r = PATH_RISK.find(x => p >= x[0]);
+  return { key: r[1], word: r[2], pips: r[3] };
+}
+/**
+ * A chance to one decimal: "100%" only when walk-locked, ">99.9%" for a draw
+ * estimate that rounds up to it, "97.1%", "<0.1%" for anything possible below
+ * 0.05%, "0%" only for p exactly 0 (callers pass 0 only when it is provably impossible).
+ */
+function fmtChance(p, locked = false) {
+  if (locked) return "100%";
+  if (!(p > 0)) return "0%";
+  if (p >= 0.9995) return ">99.9%";
+  if (p < 0.0005) return "<0.1%";
+  return `${(p * 100).toFixed(1)}%`;
+}
+/** Realism chip: the word, 6 pips (n lit) and a border style — never colour alone. */
+function rcChip(p, locked = false) {
+  const b = riskBucket(p, locked);
+  return `<span class="rc ${b.key}" data-pips="${b.pips}"><span class="pips" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(k => `<i${k < b.pips ? ` class="on"` : ""}></i>`).join("")}</span>${b.word}</span>`;
+}
+const prPct = (p, locked = false) => `<b class="pr-p" data-chance>${fmtChance(p, locked)}</b>`;
+const prPF = x => x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const PR_NUMW = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const prNum = n => PR_NUMW[n] || String(n);
+const PATH_DRAWS = 40000, PATH_DRAW_SEED = 20261214;
+
+/**
+ * This week's game lines for the walk's remaining games, by team index: each
+ * team's expected score and sd, and each game's win chance for its first-named
+ * side. Null unless every remaining game is in one week, the week isn't final,
+ * and every game has a line — the Game Lines tab's window.__LINES, or the same
+ * gameLinesData built here off the page's own race data when that tab hasn't
+ * been opened (no new requests). While the week is being played, a game under
+ * way uses its live line (scored so far plus what's left) and a game not yet
+ * started its pregame line; once the week is final the chances go away.
+ */
+async function pathLinesFor(PS) {
+  if (!PS || !PS.remaining || !PS.remaining.length || !PS.teams) return null;
+  const wk = PS.remaining[0][2];
+  if (PS.remaining.some(g => g[2] !== wk)) return null;
+  let L = window.__LINES;
+  if (!L || L.week !== wk) {
+    try { L = gameLinesData(await raceDataOnce(), null); } catch (e) { console.warn("path lines", e); L = null; }
+  }
+  if (!L || L.week !== wk || L.status === "final" || !L.games || !L.games.length) return null;
+  const N = PS.teams.length, rid = PS.teams.map(t => String(t.rid));
+  const exp = new Float64Array(N), sd = new Float64Array(N), pA = [], live = [];
+  for (const [a, b] of PS.remaining) {
+    const G = L.games.find(x => (String(x.a.rid) === rid[a] && String(x.b.rid) === rid[b]) || (String(x.a.rid) === rid[b] && String(x.b.rid) === rid[a]));
+    // A game under way (or individually final while the week goes on): its live line. Otherwise the pregame line.
+    const useNow = !!(G && (G.started || G.settled) && G.now);
+    const ln = G ? (useNow ? G.now : G.open) : null;
+    live.push(useNow);
+    if (!ln || !isFinite(ln.expA) || !isFinite(ln.expB) || !isFinite(ln.sdA) || !isFinite(ln.sdB) || ln.sdA < 0 || ln.sdB < 0 || !isFinite(ln.pA)) return null;
+    const fwd = String(G.a.rid) === rid[a];
+    exp[a] = fwd ? ln.expA : ln.expB; sd[a] = fwd ? ln.sdA : ln.sdB;
+    exp[b] = fwd ? ln.expB : ln.expA; sd[b] = fwd ? ln.sdB : ln.sdA;
+    pA.push(fwd ? ln.pA : 1 - ln.pA);
+  }
+  // A game with nothing left to play keeps its result in the draws (below); if it's an exact tie, each side gets half, as the walk does.
+  PS.remaining.forEach(([a, b], g) => { if (live[g] && !(sd[a] > 0 || sd[b] > 0)) pA[g] = exp[a] > exp[b] ? 1 : exp[b] > exp[a] ? 0 : 0.5; });
+  const r6 = x => Math.round(x * 1e6) / 1e6;
+  return { week: wk, exp, sd, pA, status: L.status, live, key: JSON.stringify([wk, [...exp].map(r6), [...sd].map(r6), pA.map(r6)]) };
+}
+
+/**
+ * The seeded draw loop. PATH_DRAWS draws of every playing team's score
+ * (independent normals off its line's expected score and sd); a game goes to
+ * the higher score. An outcome the exact walk calls in (cls 2) or out (cls 0)
+ * is taken as such; a "down to points" one (cls 1) is seeded with each team's
+ * points for plus this draw's score through makePathSeeder, the walk's own
+ * tiebreak. Result-only probabilities are exact sums over the 2^R outcomes.
+ * Returns, per race ("playoff", "bye"), per team: pIn and, for every line of
+ * its card (det index), the line's chance, the chance from there and its
+ * points-for ways (who it is level with, the deciding rival, the real gap).
+ */
+async function pathChances(PS, PP, lines, det) {
+  const N = PS.teams.length, R = PS.games, rem = PS.remaining, total = 1 << R, D = PATH_DRAWS;
+  const T0 = PP.pathIn.teams, P = PP.rules.playoffTeams, B = PS.byes || 0;
+  const keys = B ? ["playoff", "bye"] : ["playoff"];
+  const div = T0.map(t => t.div), pf0 = T0.map(t => t.pf), { exp, sd, pA } = lines;
+  const pm = new Float64Array(total);
+  for (let m = 0; m < total; m++) { let p = 1; for (let g = 0; g < R; g++) p *= (m >> g) & 1 ? pA[g] : 1 - pA[g]; pm[m] = p; }
+  const H0 = new Float64Array(N * N);
+  for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) H0[a * N + b] = (PP.pathIn.H && PP.pathIn.H[a] && PP.pathIn.H[a][b]) || 0;
+  const Wof = m => { const W = new Float64Array(N); for (let i = 0; i < N; i++) W[i] = T0[i].w; for (let g = 0; g < R; g++) W[(m >> g) & 1 ? rem[g][0] : rem[g][1]]++; return W; };
+  const Hcache = [];
+  const Hof = m => Hcache[m] || (Hcache[m] = (() => { const H = H0.slice(); for (let g = 0; g < R; g++) { const [a, b] = rem[g]; if ((m >> g) & 1) H[a * N + b]++; else H[b * N + a]++; } return H; })());
+  const Wm = Array.from({ length: total }, (_, m) => Wof(m));
+  const seed = makePathSeeder(N, div, P, B);
+  const inS = new Uint8Array(N), byS = new Uint8Array(N), tpS = new Uint8Array(N);
+  const anyPts = new Uint8Array(total);
+  for (const k of keys) for (let i = 0; i < N; i++) { const C = PS.cls[k][i]; for (let m = 0; m < total; m++) if (C[m] === 1) anyPts[m] = 1; }
+  const playing = [...new Set(rem.flatMap(g => [g[0], g[1]]))].sort((a, b) => a - b);
+  const rand = rng(PATH_DRAW_SEED), gau = gaussFrom(rand);
+  const S = new Float32Array(D * N), Mo = new Uint32Array(D), IN = keys.map(() => new Uint32Array(D));
+  const pf = new Float64Array(N), idx = [...Array(N).keys()];
+  const LIVEd = rem.map((_, g) => !!(lines.live && lines.live[g]));
+  for (let d = 0; d < D; d++) {
+    if (d && !(d % 4000)) await new Promise(r => setTimeout(r, 0));
+    const o = d * N;
+    for (const i of playing) S[o + i] = gau(exp[i], sd[i]);
+    let m = 0;
+    for (let g = 0; g < R; g++) {
+      // A game with nothing left to play keeps its actual result (a tie counts for neither side, as in the walk);
+      // every other game goes to the higher drawn score.
+      const a = rem[g][0], b = rem[g][1];
+      if (LIVEd[g] && !(sd[a] > 0 || sd[b] > 0)) { if (exp[a] > exp[b]) m |= 1 << g; }
+      else if (S[o + a] > S[o + b]) m |= 1 << g;
+    }
+    Mo[d] = m;
+    if (!anyPts[m]) continue;
+    for (let i = 0; i < N; i++) pf[i] = pf0[i] + S[o + i];
+    const order = idx.slice().sort((x, y) => pf[y] - pf[x] || x - y);
+    seed(order, Wm[m], Hof(m), inS, byS, tpS);
+    let a = 0, b = 0;
+    for (let i = 0; i < N; i++) { if (inS[i]) a |= 1 << i; if (tpS[i]) b |= 1 << i; }
+    IN[0][d] = a; if (IN[1]) IN[1][d] = b;
+  }
+  const pfBase = idx.slice().sort((x, y) => pf0[y] - pf0[x] || x - y);
+  // In (t 0: playoffs, 1: bye) for outcome m with the teams in points-for `order`.
+  const inAt = (t, m, order, i) => { seed(order, Wm[m], Hof(m), inS, byS, tpS); return !!(t === 0 ? inS : tpS)[i]; };
+  // Team i's own game in outcome m: the opponent and whether i won it.
+  const oppOf = (i, m) => { const g = PS.own[i][0]; if (g == null) return null; const [a, b] = rem[g]; return { g, j: a === i ? b : a, iWon: ((m >> g) & 1) === (a === i ? 1 : 0) }; };
+  /*
+   * The walk's points test with what this week can't change kept fixed: a team
+   * that beats its own opponent while already ahead on points stays ahead, and
+   * one that loses to an opponent already ahead stays behind. Same both ways:
+   * that outcome is settled (2 in, 0 out) — e.g. a tie it can only lose.
+   */
+  const settled = (t, i, m) => {
+    const o = oppOf(i, m), rest = pfBase.filter(j => j !== i);
+    const above = o && !o.iWon && pf0[o.j] > pf0[i] ? o.j : null, below = o && o.iWon && pf0[i] > pf0[o.j] ? o.j : null;
+    const hi = above == null ? [i, ...rest] : [above, i, ...rest.filter(j => j !== above)];
+    const lo = below == null ? [...rest, i] : [...rest.filter(j => j !== below), i, below];
+    const h = inAt(t, m, hi, i), l = inAt(t, m, lo, i);
+    return h && l ? 2 : !h && !l ? 0 : 1;
+  };
+  const litOk = (m, [g, w]) => (((m >> g) & 1) === 1) === (w === rem[g][0]);
+  const pLit = ([g, w]) => (w === rem[g][0] ? pA[g] : 1 - pA[g]);
+  const union = sets => { let s = 0; for (let m = 0; m < total; m++) if (sets.some(ls => ls.every(l => litOk(m, l)))) s += pm[m]; return s; };
+  const sdM = (i, j) => Math.sqrt(sd[i] ** 2 + sd[j] ** 2);
+  // Never "0%" or "100%" for something that can still happen (a draw count of zero is not impossible).
+  const clamp = p => Math.min(1 - 1e-9, Math.max(1e-9, p));
+  const out = { keys, pm, pLit, union, lines, draws: D, sdM };
+  const nM = new Uint32Array(total);
+  for (let d = 0; d < D; d++) nM[Mo[d]]++;
+  keys.forEach((k, t) => {
+    out[k] = PS.teams.map((_, i) => {
+      const C = PS.cls[k][i], own = PS.own[i];
+      const ownBits = m => { let o = 0; own.forEach((g, q) => { o |= ((m >> g) & 1) << q; }); return o; };
+      const set = new Int8Array(total).fill(-1), hit = new Uint32Array(total), cm = new Float64Array(total);
+      for (let d = 0; d < D; d++) if ((IN[t][d] >> i) & 1) hit[Mo[d]]++;
+      // P(in | outcome m) for a points-for outcome: its own draws (each outcome then weighted by its exact chance,
+      // so draw noise in how often a result happens never leaks into the chances).
+      for (let m = 0; m < total; m++) if (C[m] === 1) {
+        set[m] = settled(t, i, m);
+        cm[m] = nM[m] ? hit[m] / nM[m] : set[m] === 2 ? 1 : set[m] === 0 ? 0 : +inAt(t, m, pfBase, i);
+      }
+      // Chance in over a set of outcomes (exact for results, draws for points-for ties).
+      const tally = inM => {
+        let p = 0, y = 0, q = 0, live = false, qIn = 0;
+        for (let m = 0; m < total; m++) if (inM(m)) { p += pm[m]; if (C[m] === 2) y += pm[m]; else if (C[m] === 1) { q += pm[m]; qIn += pm[m] * cm[m]; if (set[m] !== 0) live = true; } }
+        return { p, y, q, qIn, pin: y + qIn, live };
+      };
+      const locked = C.every(v => v === 2);
+      const all = tally(() => true);
+      const fin = (pin, p, Tl, lk) => (lk ? 1 : !(p > 0) ? 0 : (Tl.q === 0 || !Tl.live) && Tl.qIn === 0 ? Tl.y / p : clamp(pin / p));
+      const pIn = fin(all.pin, 1, all, locked);
+      const D0 = det && det[k] && det[k][i];
+      const L = (D0 || []).map((x, kx) => {
+        const owns = new Set(x.owns), inL = m => owns.has(ownBits(m));
+        const T = tally(inL);
+        const lockedL = T.p > 0 && T.y >= T.p * (1 - 1e-12) && T.q === 0;
+        const pInL = fin(T.pin, T.p, T, lockedL);
+        // The points-for ways: the line's "down to points" outcomes, grouped by who it ends level with.
+        const ptsMs = []; for (let m = 0; m < total; m++) if (inL(m) && C[m] === 1) ptsMs.push(m);
+        const ownG = new Set(own), outsG = [...Array(R).keys()].filter(g => !ownG.has(g));
+        const constLits = ms => outsG.filter(g => ms.every(m => ((m >> g) & 1) === ((ms[0] >> g) & 1))).map(g => [g, (ms[0] >> g) & 1 ? rem[g][0] : rem[g][1]]);
+        const core = ptsMs.length ? constLits(ptsMs) : [];
+        const coreK = new Set(core.map(l => l.join(":")));
+        const rivSet = new Set(x.rivals || []);
+        const groups = new Map();
+        for (const m of ptsMs) {
+          const W = Wm[m];
+          const lv = idx.filter(j => j !== i && W[j] === W[i] && (!rivSet.size || rivSet.has(j)));
+          const gk = lv.join(",");
+          if (!groups.has(gk)) groups.set(gk, { level: lv, ms: [] });
+          groups.get(gk).ms.push(m);
+        }
+        const ways = [...groups.values()].map(G => {
+          const msSet = new Set(G.ms);
+          let pW = 0; for (const m of G.ms) pW += pm[m];
+          const ds = []; for (let d = 0; d < D; d++) if (msSet.has(Mo[d])) ds.push(d);
+          let inW = 0; for (const m of G.ms) inW += pm[m] * cm[m];
+          const lits = constLits(G.ms).filter(l => !coreK.has(l.join(":")));
+          const rep = G.ms.reduce((a, b) => (pm[b] > pm[a] ? b : a));
+          const baseIn = inAt(t, rep, pfBase, i);
+          // The deciding rival: of the level teams whose points crossing its own flips it, the smallest gap.
+          const flips = G.level.filter(j => {
+            const o2 = pfBase.slice(), a = o2.indexOf(i), b = o2.indexOf(j);
+            o2[a] = j; o2[b] = i;
+            return inAt(t, rep, o2, i) !== baseIn;
+          });
+          // Its own opponent can't cross it this week when the winner already leads on points: look past it if anyone else can.
+          const o0 = oppOf(i, rep), fixedOpp = o0 && ((o0.iWon && pf0[i] > pf0[o0.j]) || (!o0.iWon && pf0[o0.j] > pf0[i])) ? o0.j : null;
+          const movable = flips.filter(j => j !== fixedOpp);
+          const cand = movable.length ? movable : flips.length ? flips : G.level;
+          const r = cand.length ? cand.reduce((a, b) => (Math.abs(pf0[b] - pf0[i]) < Math.abs(pf0[a] - pf0[i]) ? b : a)) : null;
+          let gauge = null, settledWay = null;
+          if (r != null) {
+            const lead = pf0[i] >= pf0[r] ? i : r, trail = lead === i ? r : i, need = Math.abs(pf0[r] - pf0[i]);
+            const o = oppOf(i, rep), ownOpp = !!o && o.j === r;
+            if (ownOpp) settledWay = o.iWon && lead === i ? "holds" : !o.iWon && lead === r ? "lost" : null;
+            const s = sdM(i, r), proj = exp[trail] - exp[lead];
+            const alone = s > 0 ? 1 - normCdf((need - proj) / s) : (proj > need ? 1 : 0);
+            const given = ds.length ? ds.filter(d => S[d * N + trail] - S[d * N + lead] > need).length / ds.length : alone;
+            gauge = { r, lead, trail, need, gap: pf0[r] - pf0[i], proj, sdM: s, alone, given, reach: need <= 3 * s, ownOpp, iWon: !!o && o.iWon };
+          }
+          const dead = G.ms.every(m => set[m] === 0 && cm[m] === 0);
+          const sure = G.ms.every(m => set[m] === 2 && cm[m] === 1);
+          const inCond = dead ? 0 : sure ? 1 : clamp(inW / pW);
+          const far = G.level.filter(j => j !== r && Math.abs(pf0[j] - pf0[i]) > 3 * sdM(i, j));
+          return { level: G.level, ms: G.ms, pW, inCond, lits, baseIn, rep, gauge, settled: settledWay, dead, sure, far,
+            // The realistic event: a miss when it holds the spot today, getting in otherwise (0 only when it can't happen).
+            real: dead ? 0 : sure ? 0 : baseIn ? clamp(pW * (1 - inCond)) : clamp(pW * inCond) };
+        }).sort((a, b) => (a.dead ? 1 : 0) - (b.dead ? 1 : 0) || b.real - a.real || b.pW - a.pW);
+        const deadL = x.kind === "pts" && ways.length > 0 && ways.every(w => w.dead);
+        return { kx, pL: T.p, yL: T.y, qL: T.q, pInL: deadL ? 0 : pInL, lockedL, core, ways, deadL };
+      });
+      return { pIn, yes: all.y, pts: all.q, locked, lines: L };
+    });
+  });
+  return out;
+}
+let PATH_CHANCE = null;
+/** The chances for this walk and board, if already worked out (renderPaths reads this; it never computes). */
+const pathChancesNow = (PS, PP) => (PATH_CHANCE && PATH_CHANCE.PS === PS && PS && PS._det && PATH_CHANCE.det === PS._det && PATH_CHANCE.pk === pathKeyOf(PP) ? PATH_CHANCE.v : null);
+/** Work the chances out (cached by the board's path key + the lines key); null when there are no lines to use. */
+async function pathChancesFor(PS, PP) {
+  if (!PS || !PS._det) return null;
+  const lines = await pathLinesFor(PS);
+  if (!lines) { PATH_CHANCE = null; return null; }
+  const pk = pathKeyOf(PP);
+  if (PATH_CHANCE && PATH_CHANCE.PS === PS && PATH_CHANCE.det === PS._det && PATH_CHANCE.pk === pk && PATH_CHANCE.lk === lines.key) return PATH_CHANCE.v;
+  const v = await pathChances(PS, PP, lines, PS._det);
+  PATH_CHANCE = { PS, det: PS._det, pk, lk: lines.key, v };
+  window.__PATH_CHANCES = v;
+  return v;
+}
+/** pathChancesFor that never breaks the tab: no chances (today's rendering) on any failure. */
+async function pathChancesSafe(PS, PP) {
+  try { return await pathChancesFor(PS, PP); } catch (e) { console.warn("path chances", e); PATH_CHANCE = null; return null; }
+}
+
+/** The margin gauge: trailer's score minus leader's, normal around the projection, the needed margin marked and its tail shaded. */
+function prGaugeHTML(g, nm, tone, caption) {
+  const lo = -90, hi = 90, Wd = 300, Hd = 40, X = x => (x - lo) / (hi - lo) * Wd;
+  const pdf = x => Math.exp(-0.5 * ((x - g.proj) / (g.sdM || 1)) ** 2);
+  const ys = x => Hd - 3 - (Hd - 6) * pdf(x);
+  const pts = []; for (let x = lo; x <= hi; x += 2) pts.push(`${X(x).toFixed(1)},${ys(x).toFixed(1)}`);
+  const line = "M" + pts.join(" L"), area = `${line} L${Wd},${Hd} L0,${Hd} Z`;
+  const off = g.need > hi;
+  let shade = "";
+  if (!off) {
+    const sp = [g.need]; for (let x = Math.ceil(g.need / 2) * 2; x <= hi; x += 2) if (x > g.need) sp.push(x);
+    shade = `M${X(g.need).toFixed(1)},${Hd} L${sp.map(x => `${X(x).toFixed(1)},${ys(x).toFixed(1)}`).join(" L")} L${Wd},${Hd} Z`;
+  }
+  const cl = v => Math.min(100, Math.max(0, v));
+  const pl = cl((g.proj - lo) / (hi - lo) * 100), nl = cl((g.need - lo) / (hi - lo) * 100);
+  // Each label hangs off its marker toward the middle, on its own row: no overlap, no overflow.
+  const lab = (cls, at, txt) => `<span class="pr-gl ${cls} ${at > 50 ? "l" : "r"}" style="left:${at.toFixed(1)}%">${txt}</span>`;
+  const sg = v => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(2)}`;
+  const A = esc(nm(g.lead)), Bn = esc(nm(g.trail));
+  return `<div class="pr-gauge ${tone}" role="img" aria-label="${Bn}'s score minus ${A}'s this week: projected ${sg(g.proj)}; ${Bn} needs ${sg(g.need)} or more; ${fmtChance(g.alone)} on its own.">
+    <div class="pr-gtop" aria-hidden="true">${lab("proj", pl, `proj ${sg(g.proj)}`)}${lab("need", nl, `${Bn} needs ${sg(g.need)}${off ? " ›" : ""}`)}</div>
+    <div class="pr-gsvg" aria-hidden="true"><svg viewBox="0 0 ${Wd} ${Hd}" preserveAspectRatio="none" focusable="false"><path class="a" d="${area}"/>${shade ? `<path class="s" d="${shade}"/>` : ""}<path class="l" d="${line}"/></svg>
+      <i class="pr-gm0" style="left:${cl((0 - lo) / (hi - lo) * 100).toFixed(1)}%"></i><i class="pr-gmp" style="left:${pl.toFixed(1)}%"></i><i class="pr-gmn" style="left:${nl.toFixed(1)}%"></i></div>
+    <div class="pr-gax" aria-hidden="true"><span>‹ ${A} ahead</span><span>${Bn} ahead ›</span></div>
+    <div class="pr-gnote">${caption}</div></div>`;
+}
+
+/**
+ * Why points for decides one way, from the league rule itself: the tie in the
+ * way's most likely outcome is ordered with LeagueTiebreak.tieOrder's `trace`
+ * on the list the seeder ranks it in (the division, the division winners or
+ * the wild-card pool), at today's points for.
+ */
+function prTieWhy(w, i, PS, PP, nm, recOf) {
+  const g = w.gauge, r = g ? g.r : w.level[0];
+  const T0 = PP.pathIn.teams, N = T0.length, all = [...Array(N).keys()], div = j => T0[j].div;
+  const W = T0.map(t => t.w), H = PP.pathIn.H.map(row => row.slice()), PF = T0.map(t => t.pf);
+  for (let q = 0; q < PS.games; q++) { const [a, b] = PS.remaining[q]; if ((w.rep >> q) & 1) { W[a]++; H[a][b]++; } else { W[b]++; H[b][a]++; } }
+  const tOrd = (list, tr) => LeagueTiebreak.tieOrder(list, W, PF, H, div, all, tr);
+  const champs = [...new Set(all.map(div))].map(d => tOrd(all.filter(j => div(j) === d))[0]);
+  const isC = j => champs.includes(j);
+  const list = r == null ? all.filter(j => div(j) === div(i))
+    : isC(i) && isC(r) ? champs : !isC(i) && !isC(r) ? all.filter(j => !isC(j)) : all.filter(j => div(j) === div(i));
+  const tr = []; tOrd(list, tr);
+  const steps = tr.filter(e => e.teams.includes(i) && (r == null || e.teams.includes(r)));
+  const grp = steps.length ? steps[0].teams : [i, ...w.level];
+  const rec = recOf(W[i]);
+  const others = grp.filter(j => j !== i);
+  if (grp.length === 2) {
+    const j = others[0], a = H[i][j], b = H[j][i];
+    const h2h = !steps.length || steps[0].step !== "h2h" ? "" : a + b === 0 ? "you never played each other" : a === b ? `you split the season series ${a}–${b}` : `the season series went ${a}–${b}`;
+    return `A two-way tie at ${rec} with ${esc(nm(j))}${h2h ? `: ${h2h}` : ""}, so points for decides.`;
+  }
+  const names = grp.map(j => esc(nm(j))).join(", ");
+  if (steps.some(e => e.step === "div")) {
+    const dv = steps.find(e => e.step === "div"), still = dv.parts.find(p => p.includes(i)).filter(j => j !== i);
+    return `A ${prNum(grp.length)}-way tie at ${rec} (${names}), all in one division: division record goes first${still.length ? ` and leaves it level with ${still.map(j => esc(nm(j))).join(" and ")}` : ""}, so points for decides.`;
+  }
+  return `A ${prNum(grp.length)}-way tie at ${rec} (${names}) goes straight to points for.`;
+}
+
+/**
+ * One way a line comes down to points, in words: who it is level with and why
+ * points for decides (prTieWhy), the deciding rival and the real gap, the
+ * gauge and the chance. `letter`: the way's tag when the line has several.
+ */
+function prWayHTML(w, CX, i, PS, letter) {
+  const { PP, nm } = CX, pf0 = PP.pathIn.teams.map(t => t.pf), b = j => `<b>${esc(nm(j))}</b>`, plain = j => esc(nm(j));
+  const row = PP.rows[i], w0 = PP.pathIn.teams[i].w;
+  const recOf = wins => `${wins}–${row.l + PS.own[i].length - (wins - w0)}${row.t ? `–${row.t}` : ""}`;
+  const why = prTieWhy(w, i, PS, PP, nm, recOf);
+  const g = w.gauge, bye = CX.key === "bye";
+  const spread = g ? `more than three times one game's margin spread (±${g.sdM.toFixed(1)})` : "";
+  let need = "";
+  if (g) {
+    const lead = `${b(g.lead)} leads ${g.lead === i ? plain(g.r) : plain(i)} <b>${prPF(pf0[g.lead])}–${prPF(pf0[g.trail])}</b> (+${g.need.toFixed(2)})`;
+    if (w.settled === "holds") need = `${lead}, and beating them only adds to that: it can't be overturned.`;
+    else if (w.settled === "lost") need = `${lead}, and losing to them only adds to that: no way through on points.`;
+    else if (!g.reach && g.lead === i) need = `${lead} — ${spread}, so it holds.`;
+    else if (!g.reach) need = `${lead} — ${spread}, so ${plain(i)} can't realistically catch up.`;
+    else if (g.lead === i) need = `${lead}. It holds ${bye ? "the bye" : "the spot"} on points unless ${plain(g.r)} outscores it by <b>${g.need.toFixed(2)}+</b> this week.`;
+    else need = `${lead}, so ${b(i)} needs to outscore ${plain(g.r)} by <b>${g.need.toFixed(2)}+</b> this week.`;
+  }
+  // Anyone else level and far away on points, said from the team's side.
+  const far = w.far.map(j => pf0[j] > pf0[i] ? `${plain(j)} is ${prPF(pf0[j] - pf0[i])} ahead of ${plain(i)} on points for: out of ${plain(i)}'s reach.`
+    : `${plain(i)} is ${prPF(pf0[i] - pf0[j])} ahead of ${plain(j)} on points for: out of ${plain(j)}'s reach.`).join(" ");
+  const showGauge = g && !w.settled;
+  const cap = !showGauge ? "" : g.need > 90
+    ? `Off the scale: ${plain(g.trail)} would need a ${prPF(g.need)}-point swing in one week.`
+    : g.trail === i ? `On its own that's ${prPct(g.alone)}. Given the results above it's ${prPct(g.given)}${g.given > g.alone + 0.05 ? ": winning those games usually takes a big score" : ""}.`
+    : `${plain(g.r)} does that ${prPct(g.alone)} of the time on its own.`;
+  const gauge = showGauge ? prGaugeHTML(g, nm, g.trail === i ? "good" : "bad", cap) : "";
+  // The chip is always the team's own chance through this case.
+  const sum = w.dead ? `<div class="pr-sum">This way: ${prPct(0)}</div>`
+    : w.baseIn || w.settled === "holds" ? `<div class="pr-sum">Holds on: ${prPct(w.inCond)} ${rcChip(w.inCond)}</div>`
+    : `<div class="pr-sum">Gets in this way: ${prPct(w.inCond)} ${rcChip(w.inCond)}</div>`;
+  const body = `<p class="pr-p2">${why} ${need}${far ? ` ${far}` : ""}</p>${gauge}${sum}`;
+  if (!letter) return body;
+  const head = w.lits.length ? pathPhrases(w.lits, PS, nm).map(p => p.html).join(" and ") : `level with ${w.level.map(plain).join(", ")}`;
+  return `<div class="pr-way"><div class="pr-wh"><span class="pr-wt"><b>${letter}</b> ${head}</span>${w.lits.length ? prPct(w.lits.reduce((s, l) => s * CX.CH.pLit(l), 1)) : ""}</div>${body}</div>`;
+}
+/** A line's points-for section: the realistic ways shown; the basically impossible ones and out-of-reach rivals behind "Show long shots (n)". */
+function prPointsHTML(x, LS, CX, i, PS, name, idBase) {
+  if (!LS || !LS.ways.length) return "";
+  const pf0 = CX.PP.pathIn.teams.map(t => t.pf), plain = j => esc(CX.nm(j)), I = plain(i);
+  const ways = LS.ways, multi = ways.length > 1, letters = "ABCDEFGHIJKLMNOP";
+  // Only cases where THIS team's chance through them is under 2% (Basically impossible for it) are long shots.
+  const vis = ways.filter(w => w.inCond >= 0.02), hid = ways.filter(w => w.inCond < 0.02);
+  const shown = [...vis, ...hid], letter = w => (multi ? letters[shown.indexOf(w)] : "");
+  // A hidden or collapsed case is always one .pr-way box, so a toggle's count is the boxes behind it.
+  const box = w => { const s = prWayHTML(w, CX, i, PS, letter(w)); return letter(w) ? s : `<div class="pr-way">${s}</div>`; };
+  const toggle = (id, label, inner, cls) => `<button type="button" class="pr-lt ${cls}" aria-expanded="false" aria-controls="${esc(id)}"><span class="pr-ltx">Show ${label}</span><span class="pr-chev" aria-hidden="true">›</span></button><div class="pr-long" id="${esc(id)}" hidden>${inner}</div>`;
+  const spread = w => `more than three times one game's margin spread (±${w.gauge.sdM.toFixed(1)})`;
+  let h = "";
+  if (!LS.deadL) {
+    if (x.kind === "help") h += `<div class="pr-tog">Otherwise: down to points <span class="pr-mut">(${prPct(LS.qL / LS.pL)} of this record)</span></div>`;
+    else if (multi) h += `<div class="pr-tog">Then it splits ${ways.length} ways:</div>`;
+    else h += `<div class="pr-tog">Then points:</div>`;
+  }
+  const allGood = multi && ways.every(w => w.inCond >= 0.98), allDead = multi && ways.every(w => w.dead);
+  if (allGood || allDead) {
+    // Every case says the same for the team: say it once, the cases behind a toggle.
+    const gs = ways.filter(w => w.gauge).map(w => w.gauge);
+    const close = gs.length ? gs.reduce((a, b) => (b.need < a.need ? b : a)) : null;
+    const rivals = [...new Set(gs.map(g => g.r))];
+    const line = allGood
+      ? `However the other games go, it holds on points${close ? `: the closest team is ${plain(close.r)}, ${prPF(close.need)} ${pf0[close.r] < pf0[i] ? "behind" : "ahead"}` : ""}.`
+      : `No way through: in every case ${rivals.length === 1 && close ? `${plain(close.r)} wins the tiebreak on points for, ${prPF(close.need)} ahead` : "a team it can't pass on points for wins the tiebreak"}.`;
+    h += `<p class="pr-p2 pr-one">${line}</p><div class="pr-sum">${allGood ? `Holds on: ${prPct(Math.min(...ways.map(w => w.inCond)))} ${rcChip(Math.min(...ways.map(w => w.inCond)))}` : `This record: ${prPct(0)}`}</div>`;
+    h += toggle(`${idBase}-cs`, `the ${ways.length} cases`, ways.map(box).join(""), "pr-cases");
+    return `<div class="pr-pts" data-ways="${ways.length}" data-collapsed="${allGood ? "good" : "dead"}">${h}</div>`;
+  }
+  h += vis.map(w => prWayHTML(w, CX, i, PS, letter(w))).join("");
+  if (!vis.length) {
+    // Nothing realistic: name who it can't pass, from its side.
+    const live = hid.filter(w => !w.dead && w.gauge), dead = hid.filter(w => w.dead && w.gauge);
+    const best = live.length ? live.reduce((a, b) => (b.gauge.need < a.gauge.need ? b : a)) : null;
+    const parts = [];
+    if (dead.length) parts.push(`in ${dead.length === hid.length ? "every case" : `${prNum(dead.length)} of the cases`} ${plain(dead[0].gauge.r)} already leads ${I} on points for (${prPF(dead[0].gauge.need)} ahead) and can't be caught`);
+    if (best) parts.push(`${dead.length ? "in the rest " : ""}the closest it can get is ${plain(best.gauge.r)}, ${prPF(best.gauge.need)} ahead of ${I} — ${spread(best)}`);
+    h += `<p class="pr-p2">${parts.length ? `Points would settle it, but ${parts.join("; ")}.` : "Points would settle it, but it is basically impossible from here."}</p>`;
+  }
+  if (hid.length) h += toggle(`${idBase}-ls`, `long shots (${hid.length})`, hid.map(box).join(""), "pr-ls");
+  return `<div class="pr-pts" data-ways="${ways.length}">${h}</div>`;
+}
+/** The one-line strip under a contender's row: the thing that matters, from the same numbers as its card. */
+function prStripText(t, tier, T, CX, PS) {
+  const i = t.i, nm = CX.nm, pf0 = CX.PP.pathIn.teams.map(z => z.pf), plain = j => esc(nm(j));
+  const bye = CX.key === "bye", what = bye ? "it's a bye" : "it's in";
+  const det = PS._det[CX.key][i], L = T.lines.map(LS => ({ LS, x: det[LS.kx] }));
+  const of = PS.own[i].length;
+  const win = L.filter(o => o.x.wins === of), loss = L.filter(o => o.x.wins < of);
+  const pOf = os => { const p = os.reduce((s, o) => s + o.LS.pL, 0); return p > 0 ? os.reduce((s, o) => s + o.LS.pL * o.LS.pInL, 0) / p : 0; };
+  const g0 = PS.own[i][0], opp = g0 == null ? null : (PS.remaining[g0][0] === i ? PS.remaining[g0][1] : PS.remaining[g0][0]);
+  const waysOf = os => os.flatMap(o => o.LS.ways.map(w => ({ w, o })));
+  const swing = os => { const c = waysOf(os).filter(z => !z.w.dead && z.w.gauge).map(z => z.w.gauge.need); return c.length ? Math.round(Math.min(...c)) : null; };
+  if (tier === "control") {
+    const pl = pOf(loss);
+    const dead = waysOf(loss).find(z => z.w.dead && z.w.gauge);
+    if (!loss.length) return `${bye ? "A bye" : "In"} whatever happens.`;
+    if (pl < 0.02) {
+      const sw = waysOf(loss).filter(z => !z.w.dead && z.w.gauge && z.w.gauge.trail === i).map(z => z.w.gauge.need);
+      const save = sw.length ? `; only a <b>${Math.round(Math.min(...sw))}-point</b> swing in one week would save it` : "";
+      return dead ? `Win and ${what}. Lose and ${plain(dead.w.gauge.r)} takes the points-for tiebreak (+${dead.w.gauge.need.toFixed(2)})${save}.`
+        : `Win and ${what}; a loss all but ends it${save}.`;
+    }
+    const outMass = loss.reduce((s, o) => s + o.LS.pL - o.LS.yL - o.LS.qL, 0), sw = swing(loss);
+    if (outMass < 1e-12 && sw != null && pl >= 0.98) return `Win and ${what}. Even losing, only a <b>${sw}-point</b> swing in one week keeps it out.`;
+    return `Win and ${what}. Lose and it's <b>${fmtChance(pl)}</b> from there.`;
+  }
+  if (tier === "long") {
+    const ws = waysOf(L).filter(z => !z.w.dead);
+    if (!ws.length) return "Only a points-for tiebreak gets it there.";
+    const { w, o } = ws.reduce((a, b) => (b.w.pW * b.w.inCond > a.w.pW * a.w.inCond ? b : a));
+    // The other results count only when they matter: a line that is in on points almost whatever else happens needs just its own.
+    const extra = o.LS.core.length + (o.LS.pInL >= 0.98 ? 0 : w.lits.length), n = o.x.wins + extra;
+    const res = o.x.wins === n && n === 1 && opp != null ? `a win over ${plain(opp)}` : `${prNum(n)} result${n === 1 ? "" : "s"}`;
+    const g = w.gauge;
+    if (!g) return `Needs ${res}, then points for.`;
+    if (w.settled === "holds" && g.r === opp && o.x.wins === n) return `Needs a win over ${plain(opp)}, which also wins it the points-for tiebreak with them (+${g.need.toFixed(2)}).`;
+    if (w.settled === "holds" || (g.lead === i && w.sure)) return `Needs ${res}; then it already wins the points-for tiebreak with ${plain(g.r)} (+${g.need.toFixed(2)}).`;
+    if (!g.reach) return `Needs ${res} and a <b>${prPF(g.need)}-point</b> swing in one week.`;
+    return g.lead === i ? `Needs ${res}, then to stay ahead of ${plain(g.r)} on points (+${g.need.toFixed(2)}).`
+      : `Needs ${res}, then to outscore ${plain(g.r)} by <b>${g.need.toFixed(2)}+</b>.`;
+  }
+  const pw = pOf(win), pl = pOf(loss);
+  if (loss.length && pl === 0) return `Needs a win and help: <b>${fmtChance(pw)}</b> if it wins; a loss ends it.`;
+  return `Even winning, it needs help: <b>${fmtChance(pw)}</b> with a win${loss.length ? `, <b>${fmtChance(pl)}</b> with a loss` : ""}.`;
+}
+
 function renderPaths(host, PS, PP, mode, det = null) {
   if (!host) return;
   host.innerHTML = "";
@@ -13581,6 +14162,13 @@ function renderPaths(host, PS, PP, mode, det = null) {
   const simWord = mode === "bye" ? "Bye" : mode === "bowl" ? bt.Bot : "Playoffs";
   const tiers = pathWords(PATH_TIERS, mode, bt), V = pathWords(PATH_VERD, mode, bt), sw = PS._sw || null;
   const tierOf = t => pathTierOf(t[key], mode);
+  // Chances: playoff and bye only (the bowl tab renders exactly as before), once worked out for this walk.
+  const CH = (mode === "playoff" || mode === "bye") && det && det === PS._det ? pathChancesNow(PS, PP) : null;
+  const CT = CH && CH[key] ? CH[key] : null;
+  // The new copy names a rival with its manager's handle when two teams share a display name.
+  const nameCount = new Map();
+  PP.rows.forEach(r => { const n = teamNameText(r.uid); nameCount.set(n, (nameCount.get(n) || 0) + 1); });
+  const nm = j => { const n = name(j); return (nameCount.get(n) > 1 ? `${n.trim()} (${nameOf(PP.rows[j].uid)})` : n).trim(); };
   const tk = pathTallyKind;
   const recLab = (w, m) => `${w}–${m - w}`;
   // Own records in reading order: win out first (the bowl: lose out first — losing is the bad direction).
@@ -13615,14 +14203,21 @@ function renderPaths(host, PS, PP, mode, det = null) {
     return `<div class="pp-hero">${avatarHTML(r.uid)}<div class="pp-who"><div class="pa-hpct"><span class="vh">${esc(simWord)} </span><b>${pctf(simOf(t))}</b><span class="pa-hs"> in the sim</span></div>
       <div class="pp-nm">${esc(name(t.i))}</div><div class="pp-sub">${recStr(r.w, r.l, r.t)} · seed ${r.todaySeed}</div>${tierBadge(tier)}</div>
       <div class="pa-ob" aria-hidden="true">${bar}</div>
-      ${mu ? `<div class="pa-mus"><span class="pa-mul">${mode === "bowl" ? "Results elsewhere that keep it out most" : "Results elsewhere that help most"}</span>${mu}</div>` : ""}</div>`;
+      ${mu && !CT ? `<div class="pa-mus"><span class="pa-mul">${mode === "bowl" ? "Results elsewhere that keep it out most" : "Results elsewhere that help most"}</span>${mu}</div>` : ""}</div>`;
   };
   const cardHTML = (t, tier) => {
     const r = rowsBy.get(t.rid);
-    const left = t.left.map(([a, b, wk]) => `wk ${wk} v ${esc(name(a === t.i ? b : a))}`).join(" · ");
+    const L = CH && CH.lines, sg = v => v.toFixed(1);
+    const left = t.left.map(([a, b, wk]) => {
+      const o = a === t.i ? b : a, base = `wk ${wk} v ${esc(CT ? nm(o) : name(o))}`;
+      if (!CT) return base;
+      const g = PS.remaining.findIndex(q => q[0] === a && q[1] === b && q[2] === wk), p = a === t.i ? L.pA[g] : 1 - L.pA[g];
+      return `${base}<span data-chance> · proj ${sg(L.exp[t.i])}–${sg(L.exp[o])} (±${sg(L.sd[t.i])}) · win ${Math.round(p * 100)}%</span>`;
+    }).join(" · ");
     let lines = det ? det[key][t.i].map((x, k) => ({ ...x, _k: k })) : null;
     if (lines && M.verb === "Lose") lines = lines.reverse();
-    const body = lines ? pathLinesHTML(lines, PS, t.i, name, M)
+    const MC = CT && lines ? { ...M, ch: { CH, T: CT[t.i], PP, nm, name, key, idBase: `prl-${mode}-${t.rid}` } } : M;
+    const body = lines ? pathLinesHTML(lines, PS, t.i, name, MC)
       : `<li class="pa-p pa-wait"><span class="pa-res">Working out the results each record needs…</span></li>`;
     const st = tier === "lock" ? M.locked : tier === "out" ? M.none : status(t[key]);
     return `<div class="card pa-card">
@@ -13638,6 +14233,7 @@ function renderPaths(host, PS, PP, mode, det = null) {
       <button type="button" class="pa-rb" aria-expanded="${open}" aria-controls="${esc(id)}">${avatarHTML(r.uid, "sm")}<span class="pp-who"><span class="pp-nm">${esc(name(t.i))}</span><span class="pp-sub">${recStr(r.w, r.l, r.t)} · seed ${r.todaySeed}</span></span></button>
       <span class="pa-cells${xs.length > 5 ? " many" : ""}">${xs.map(x => cellHTML(t, x)).join("")}</span>
       <span class="pa-pct"><span class="vh">${esc(simWord)} </span>${pctf(simOf(t))}<span class="vh"> in the sim</span></span>
+      ${CT && tier !== "lock" && tier !== "out" ? `<div class="pr-strip"><button type="button" class="pr-sb" aria-expanded="${open}" aria-controls="${esc(id)}">${rcChip(CT[t.i].pIn, CT[t.i].locked)}<span class="pr-st">${prStripText(t, tier, CT[t.i], { CH, PP, nm, name, key }, PS)}</span><span class="pr-chev" aria-hidden="true">›</span></button></div>` : ""}
       <div class="pa-x" id="${esc(id)}"${open ? "" : " hidden"}>${heroHTML(t, tier, xs)}${cardHTML(t, tier)}</div></div>`;
   };
   const groups = new Map(tiers.map(z => [z[0], []]));
@@ -13645,6 +14241,8 @@ function renderPaths(host, PS, PP, mode, det = null) {
   const box = el("div", "ppv pa-tv");
   box.dataset.mode = mode;
   box.innerHTML = `<div class="pp-legend pa-leg">${["yes", "help", "pts", "no"].map(k => `<span><i class="pa-sw k-${k}"></i>${esc(V[k])}</span>`).join("")}<span>Split cell: it depends on which game is ${M.verb === "Lose" ? "won" : "lost"} · tap a team or a record</span></div>`
+    + (CT ? `<div class="pr-legend"><span class="pr-lgh">How likely, by this week's game lines:</span>${[[1, true, "no way to miss"], [0.99, false, "98–100%"], [0.8, false, "60–98%"], [0.5, false, "35–60%"],
+      [0.2, false, "10–35%"], [0.05, false, "2–10%"], [0.001, false, "under 2%"]].map(([p, lk, rng]) => `<span class="pr-lg">${rcChip(p, lk)}<small>${rng}</small></span>`).join("")}</div>` : "")
     + tiers.filter(z => groups.get(z[0]).length).map(([id, label, sub]) => `<section class="pa-tier${id === "long" ? " pa-long" : ""}" data-tier="${id}">
       <span class="pp-eye">${esc(label)} · ${groups.get(id).length}</span><p class="pa-tsub">${esc(sub)}</p>
       <div class="pa-rows">${groups.get(id).map(t => rowHTML(t, id)).join("")}</div></section>`).join("");
@@ -13653,11 +14251,24 @@ function renderPaths(host, PS, PP, mode, det = null) {
     host.appendChild(el("div", "empty", `<b>Nothing left to settle</b>${po ? "Every playoff spot is decided." : mode === "bye" ? "Every first-round bye is decided." : `The ${esc(bt.bot)} ${bt.nb === 1 ? "is" : "are"} decided.`}`));
   // Tap a team: its hero and full card open under the row. Tap a record: the same, scrolled to that record's line.
   host.onclick = e => {
-    const c = e.target.closest(".pa-c"), b = e.target.closest(".pa-rb"), row = (c || b) && (c || b).closest(".pa-row");
+    // "Show long shots (n)": the basically-impossible ways inside a card line.
+    const lt = e.target.closest(".pr-lt");
+    if (lt) {
+      const t = document.getElementById(lt.getAttribute("aria-controls"));
+      if (!t) return;
+      const show = t.hidden;
+      t.hidden = !show;
+      lt.setAttribute("aria-expanded", String(show));
+      const tx = lt.querySelector(".pr-ltx");
+      if (tx) tx.textContent = tx.textContent.replace(show ? "Show" : "Hide", show ? "Hide" : "Show");
+      return;
+    }
+    const c = e.target.closest(".pa-c"), b = e.target.closest(".pa-rb, .pr-sb"), row = (c || b) && (c || b).closest(".pa-row");
     if (!row) return;
     const x = row.querySelector(".pa-x"), open = c ? true : x.hidden;
     x.hidden = !open;
-    row.querySelector(".pa-rb").setAttribute("aria-expanded", String(open));
+    // The row button and its strip open the same card: keep both in step.
+    row.querySelectorAll(".pa-rb, .pr-sb").forEach(q => q.setAttribute("aria-expanded", String(open)));
     PATH_OPEN[mode][open ? "add" : "delete"](row.dataset.rid);
     if (!c) return;
     const sl = e.target.closest(".pa-sl");
@@ -13671,7 +14282,8 @@ function renderPaths(host, PS, PP, mode, det = null) {
   const how = mode === "bowl"
     ? `"${bt.Bot} if" is what every combination of other results that puts it there shares; "one of" (or the full list under "All … ways it lands there") gives the alternatives, and "Hurts most" the results that push it there most often.`
     : `"Needs" is what every guaranteeing combination of other results shares; "one of" (or the full list under "All … ways") gives the alternatives, and "Helps most" the results that open the most of them.`;
-  host.appendChild(el("p", "st-note", `Exact: all ${PS.outcomes.toLocaleString()} ways the last ${PS.games} regular-season games can go, each seeded on the league tiebreak (${esc(LeagueTiebreak.RULE_TEXT)}). ${esc(how)} A record whose lines say the same thing whichever game is lost (or won) shows once ("any loss", or "loses to A or B"). The only percentage shown is the simulation's odds. A future tied game is left out. "Down to points" means only a points-for tiebreak decides it.`));
+  host.appendChild(el("p", "st-note", `Exact: all ${PS.outcomes.toLocaleString()} ways the last ${PS.games} regular-season games can go, each seeded on the league tiebreak (${esc(LeagueTiebreak.RULE_TEXT)}). ${esc(how)} A record whose lines say the same thing whichever game is lost (or won) shows once ("any loss", or "loses to A or B"). ${CT ? "" : "The only percentage shown is the simulation's odds. "}A future tied game is left out. "Down to points" means only a points-for tiebreak decides it.${CT
+    ? ` Chances (one decimal, with a How-likely label) use each game's win odds, and points-for ties are judged on projected Week ${CH.lines.week} scores (each team ±${CH.lines.sd[PS.remaining[0][0]].toFixed(1)}, ${CH.draws.toLocaleString()} seeded draws). A chance can differ from the sim % by a few tenths.` : ""}`));
 }
 
 /**
@@ -13834,6 +14446,7 @@ async function drawPaths(PP) {
       for (const h of hosts) if (h) h.dataset.pathsSeq = String(seq);
       document.body.dataset.pathsReady = "1";
       document.body.dataset.pathsFinal = "1";
+      document.body.dataset.pathChances = "none";
       document.body.dataset.pathsSeq = String(seq);
       document.body.dataset.pathsDetail = "1";
       return;
@@ -13856,7 +14469,18 @@ async function drawPaths(PP) {
       if (seq !== PATH_SEQ) return;
       hosts.forEach((h, k) => renderPaths(h, PS, PP, modes[k], det));
       gameHosts.forEach((h, k) => renderPathGames(h, PS, PP, gameModes[k], sw));
+      // Chances last: until they land the strips are simply absent (playoff and bye hosts; the bowl is untouched).
+      const ch = await pathChancesSafe(PS, PP);
+      if (seq !== PATH_SEQ) return;
+      if (ch) hosts.forEach((h, k) => { if (modes[k] !== "bowl") renderPaths(h, PS, PP, modes[k], det); });
+    } else if (PS) {
+      // Cached walk: a new board or new lines redraw the chances only.
+      const before = pathChancesNow(PS, PP);
+      const ch = await pathChancesSafe(PS, PP);
+      if (seq !== PATH_SEQ) return;
+      if (ch !== before) hosts.forEach((h, k) => { if (modes[k] !== "bowl") renderPaths(h, PS, PP, modes[k], PS._det); });
     }
+    document.body.dataset.pathChances = PS && pathChancesNow(PS, PP) ? "1" : "none";
     window.__PATH_DETAIL = PS ? PS._det : null;
     window.__PATH_DRAW = { seq, PS, det: PS ? PS._det : null };
     for (const h of hosts) if (h) h.dataset.pathsSeq = String(seq);
@@ -15508,6 +16132,7 @@ async function boot() {
       pathSwingOf, pathSwings, pathRootFor, pathRaces, pathBottom, pathTierOf, pathKeyOf, pathLongShots, longShotsFor,
       renderPaths, renderPathsFinal, renderPathGames, renderToiletEscape, drawPaths, pathsFor, settledToiletPicture,
       PATH_MAX_GAMES, PATH_KEYS, PATH_MODES, PATH_TIERS, PATH_TABS, PICTURE_TABS, tbWord,
+      riskBucket, fmtChance, rcChip, PATH_RISK_WORDS, PATH_DRAWS, pathLinesFor, pathChances, pathChancesFor, pathChancesNow,
       drawToiletPicture, settledToiletPicture, toiletChipMap, toiletEscapes, toiletResults, panelToilet,
       runPicture, runPictureWorker, runPictureMain, pictureWorkerSource, whatIfOf, swingBoard,
       currentGames, WHATIF_SIMS, ENUM_WEEKS,

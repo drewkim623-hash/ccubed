@@ -10080,6 +10080,225 @@ group("Path tabs: tier grid, hero, games, strengths and Root for… (synthetic)"
 } catch (e) {
   check(`group ran to completion: ${"Path tabs: synthetic"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
 }
+
+try {
+group("Path to Playoffs: points + how realistic (chips, strips, chances)");
+{
+  // Pure functions: the seven labels and the one-decimal chance format.
+  const pure = await page.evaluate(() => {
+    const D = window.__CCUBED, w = (p, lk) => D.riskBucket(p, lk).word;
+    return {
+      words: D.PATH_RISK_WORDS,
+      b: [w(1, true), w(1), w(0.98), w(0.9799), w(0.60), w(0.5999), w(0.35), w(0.3499), w(0.10), w(0.0999), w(0.02), w(0.0199), w(0)],
+      pips: [[1, true], [0.99], [0.7], [0.5], [0.2], [0.05], [0.001]].map(([p, lk]) => D.riskBucket(p, !!lk).pips),
+      f: [D.fmtChance(1, true), D.fmtChance(0.99995), D.fmtChance(1), D.fmtChance(0.0293), D.fmtChance(0.0000004), D.fmtChance(0), D.fmtChance(0.971)],
+      gl: D.gameLine({ expected: 120, sd: 24 }, { expected: 110, sd: 20 }), gl0: D.gameLine({ expected: 120, sd: 0 }, { expected: 110, sd: 0 }),
+      pA: 0.5 * (1 + (x => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; })(10 / Math.sqrt(24 * 24 + 20 * 20) / Math.SQRT2)),
+    };
+  });
+  check("riskBucket: the seven words, boundaries go to the higher label, Locked in only when walk-locked",
+    pure.words.join("|") === "Locked in|Near lock|Likely|Coin flip|Down to points|Very unlikely|Basically impossible"
+    && pure.b.join("|") === "Locked in|Near lock|Near lock|Likely|Likely|Coin flip|Coin flip|Down to points|Down to points|Very unlikely|Very unlikely|Basically impossible|Basically impossible"
+    && pure.pips.join() === "6,6,5,4,3,2,1", JSON.stringify(pure.b));
+  check("fmtChance: 100% (walk-locked) · >99.9% · never 100% for an estimate · 2.9% · <0.1% · 0% · 97.1%",
+    pure.f.join("|") === "100%|>99.9%|>99.9%|2.9%|<0.1%|0%|97.1%", pure.f.join("|"));
+  const g = pure.gl;
+  check("gameLine returns sdA / sdB and its old fields unchanged", g.sdA === 24 && g.sdB === 20 && pure.gl0.sdA === 0 && pure.gl0.decided === true
+    && near(g.pA, pure.pA, 1e-4) && near(g.pB, 1 - g.pA, 1e-12) && g.expA === 120 && g.expB === 110 && g.spread === 10 && g.total === 230
+    && g.decided === false && g.offBoard === false && Array.isArray(g.ml) && g.ml.length === 2 && g.spreadPrice === g.totalPrice
+    && Object.keys(g).join() === "pA,pB,decided,offBoard,expA,expB,ml,spread,total,spreadPrice,totalPrice,sdA,sdB", JSON.stringify(g));
+}
+{
+  // A direct #playoff-path load at phone width: chips and strips without visiting Game Lines.
+  const pctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const pp = await pctx.newPage();
+  await pp.goto(`${BASE}/#playoff-path`, { waitUntil: "domcontentloaded" });
+  const ok = await pp.waitForFunction(() => document.body.dataset.pathsDetail === "1" || ["empty", "error"].includes(document.body.dataset.pathsReady),
+    null, { timeout: 300000 }).then(() => true).catch(() => false);
+  const base = await pp.evaluate(() => ({ chances: document.body.dataset.pathChances || null, ready: document.body.dataset.pathsReady || null,
+    final: document.body.dataset.pathsFinal === "1", lines: !!window.__LINES, glOpen: !document.querySelector('[data-panel="odds"]')?.hidden }));
+  check("#playoff-path direct load: the paths draw and the chances step finishes", ok && (base.ready === "1" || base.ready === "empty")
+    && ["1", "none", undefined, null].includes(base.chances), JSON.stringify(base));
+  // Everything about one race's grid, measured while it is the one on screen.
+  const audit = sel => pp.evaluate(async sel => {
+    const D = window.__CCUBED, host = document.querySelector(sel), WORDS = D.PATH_RISK_WORDS;
+    const PIPS = { "Locked in": 6, "Near lock": 6, "Likely": 5, "Coin flip": 4, "Down to points": 3, "Very unlikely": 2, "Basically impossible": 1 };
+    const rows = [...host.querySelectorAll(".pa-row")];
+    const contenders = rows.filter(r => !["lock", "out"].includes(r.dataset.tier));
+    const noStrip = contenders.filter(r => !r.querySelector(".pr-strip .pr-sb .rc")).map(r => r.dataset.rid);
+    const chips = [...host.querySelectorAll(".rc")];
+    const badChip = chips.filter(c => { const w = c.textContent.trim(); return !WORDS.includes(w) || c.querySelectorAll(".pips i.on").length !== PIPS[w] || c.querySelectorAll(".pips i").length !== 6; }).map(c => c.textContent);
+    const sync = () => rows.filter(r => r.querySelector(".pr-sb")).every(r => { const a = r.querySelector(".pa-rb"), b = r.querySelector(".pr-sb");
+      return a.getAttribute("aria-expanded") === b.getAttribute("aria-expanded") && a.getAttribute("aria-controls") === b.getAttribute("aria-controls") && !!document.getElementById(b.getAttribute("aria-controls")); });
+    const sync0 = sync();
+    const h = q => [...host.querySelectorAll(q)].filter(n => n.getClientRects().length).map(n => n.getBoundingClientRect().height);
+    // Open every contender's card from its strip: both buttons say expanded.
+    const sbs = [...host.querySelectorAll(".pr-sb")];
+    sbs.forEach(b => { if (b.getAttribute("aria-expanded") !== "true") b.click(); });
+    const opened = sbs.every(b => b.getAttribute("aria-expanded") === "true" && b.closest(".pa-row").querySelector(".pa-rb").getAttribute("aria-expanded") === "true" && !document.getElementById(b.getAttribute("aria-controls")).hidden);
+    const lts = [...host.querySelectorAll(".pr-lt")];
+    const ltAria = lts.every(b => b.getAttribute("aria-expanded") === "false" && document.getElementById(b.getAttribute("aria-controls"))?.hidden === true);
+    lts.forEach(b => b.click());
+    const ltOpen = lts.every(b => b.getAttribute("aria-expanded") === "true" && document.getElementById(b.getAttribute("aria-controls"))?.hidden === false && /^Hide (long shots|the \d+ cases)/.test(b.textContent.trim()));
+    // The count on a toggle is the number of case boxes behind it.
+    const countBad = lts.filter(b => { const m = b.textContent.match(/\((\d+)\)|the (\d+) cases/), n = m ? +(m[1] || m[2]) : -1;
+      return n !== document.getElementById(b.getAttribute("aria-controls")).querySelectorAll(":scope > .pr-way").length; }).map(b => b.textContent.trim());
+    // A long shot is a case where the team's own chance through it is under 2%: never a good-for-the-team chip behind it, never a
+    // "Basically impossible" chip on a case the team holds.
+    const lsBad = [...host.querySelectorAll(".pr-ls + .pr-long > .pr-way")].filter(w => /Holds on/.test(w.textContent)).length
+      + [...host.querySelectorAll(".pr-way .pr-sum")].filter(s => /Holds on/.test(s.textContent) && /Basically impossible|Very unlikely/.test(s.textContent)).length;
+    // Percentages never wrap: one line each.
+    const wrapped = [...host.querySelectorAll(".pr-p, .pr-chance")].filter(n => n.getClientRects().length
+      && (n.getClientRects().length > 1 || n.getBoundingClientRect().height > parseFloat(getComputedStyle(n).fontSize) * 2)).map(n => n.textContent);
+    await new Promise(r => requestAnimationFrame(() => r()));
+    const sizes = { rb: Math.min(...h(".pa-rb")), sb: sbs.length ? Math.min(...h(".pr-sb")) : null, lt: lts.length ? Math.min(...h(".pr-lt")) : null };
+    // Text ≥ 11px for every chip and pr- node; chip text contrast from computed styles, over the real background.
+    const rgba = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return [0, 0, 0, 0]; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+    const over = (top, bot) => { const a = top[3] + bot[3] * (1 - top[3]); return a ? [0, 1, 2].map(k => (top[k] * top[3] + bot[k] * bot[3] * (1 - top[3])) / a).concat(a) : [0, 0, 0, 0]; };
+    const bgOf = n => { const layers = []; for (let e = n; e; e = e.parentElement) layers.push(rgba(getComputedStyle(e).backgroundColor)); let c = [11, 7, 16, 1]; for (let k = layers.length - 1; k >= 0; k--) c = over(layers[k], c); return c; };
+    const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const textNodes = [...host.querySelectorAll('.rc, [class^="pr-"], [class*=" pr-"]')].filter(n => n.getClientRects().length && [...n.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()));
+    const small = textNodes.filter(n => parseFloat(getComputedStyle(n).fontSize) < 11).map(n => `${n.className}:${getComputedStyle(n).fontSize}`);
+    const lowC = [...host.querySelectorAll(".rc")].filter(n => n.getClientRects().length).map(n => { const fg = rgba(getComputedStyle(n).color), r = ratio(over(fg, bgOf(n)), bgOf(n)); return { t: n.textContent, r }; }).filter(x => x.r < 4.5);
+    const lowT = textNodes.filter(n => !n.classList.contains("rc")).map(n => { const fg = rgba(getComputedStyle(n).color), b = bgOf(n); return { c: n.className, r: ratio(over(fg, b), b) }; }).filter(x => x.r < 4.5).slice(0, 4);
+    const tierEye = [...host.querySelectorAll('.pa-tier[data-tier="long"] > .pp-eye')].map(e => e.textContent);
+    return { rows: rows.length, contenders: contenders.length, noStrip, chips: chips.length, badChip, sync0, opened, ltAria, ltOpen, nLt: lts.length, countBad, lsBad, wrapped, sizes, small, lowC, lowT, tierEye,
+      prNodes: host.querySelectorAll('.rc, [class^="pr-"], [class*=" pr-"]').length, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  }, sel);
+  const results = {};
+  if (base.ready === "1" && !base.final) {
+    results.playoff = await audit("#playoffPathHost");
+    await pp.evaluate(() => document.querySelector('[data-panel="playoff-path"] .pa-tog [data-race="bye"]')?.click());
+    await pp.waitForTimeout(150);
+    results.bye = await audit("#byePathHost");
+    const toilet = await pp.evaluate(() => document.querySelectorAll('#bowlPathHost .rc, #bowlPathHost [class^="pr-"], #bowlPathHost [class*=" pr-"]').length);
+    for (const [race, a] of Object.entries(results)) {
+      if (base.chances === "1") {
+        check(`#playoff-path ${race}: every contender row (not locked, not out) has a strip with a realism chip`, a.contenders === 0 || (!a.noStrip.length && a.chips > 0), JSON.stringify({ noStrip: a.noStrip, contenders: a.contenders }));
+        check(`#playoff-path ${race}: every chip is one of the seven words with its pip count`, !a.badChip.length, a.badChip.slice(0, 3).join(" | "));
+        check(`#playoff-path ${race}: strip and row button share aria-expanded / aria-controls, before and after opening`, a.sync0 && a.opened, JSON.stringify({ sync0: a.sync0, opened: a.opened }));
+        check(`#playoff-path ${race}: Show long shots toggles are collapsed by default and flip aria-expanded + hidden`, a.nLt === 0 || (a.ltAria && a.ltOpen), JSON.stringify({ n: a.nLt, a: a.ltAria, o: a.ltOpen }));
+        check(`#playoff-path ${race}: each toggle's count is the number of cases behind it`, !a.countBad.length, a.countBad.slice(0, 3).join(" | "));
+        check(`#playoff-path ${race}: long shots hide only cases under 2% for the team; a held case never wears a long-shot chip`, a.lsBad === 0, String(a.lsBad));
+        check(`#playoff-path ${race}: every chance sits on one line at 390px`, !a.wrapped.length, a.wrapped.slice(0, 3).join(" | "));
+        check(`#playoff-path ${race}: tap targets — row ≥44px, strip ≥48px, long-shot toggle ≥44px`, a.sizes.rb >= 44 && (a.sizes.sb == null || a.sizes.sb >= 48) && (a.sizes.lt == null || a.sizes.lt >= 44), JSON.stringify(a.sizes));
+        check(`#playoff-path ${race}: chip and pr- text ≥11px, chip text ≥4.5:1 on its real background`, !a.small.length && !a.lowC.length, JSON.stringify({ small: a.small.slice(0, 3), lowC: a.lowC.slice(0, 3) }));
+        check(`#playoff-path ${race}: every new text ≥4.5:1 on its real background`, !a.lowT.length, JSON.stringify(a.lowT));
+        check(`#playoff-path ${race}: no sideways overflow at 390px with every card and long shot open`, a.overflow <= 0, String(a.overflow));
+      } else check(`#playoff-path ${race}: no game lines for the last week — today's rendering, no chips or strips`, a.prNodes === 0, String(a.prNodes));
+      check(`#playoff-path ${race}: the points-only tier reads "Down to points"`, a.tierEye.every(e => /^Down to points · \d+$/.test(e)), a.tierEye.join(" | "));
+    }
+    check("toilet-bowl path: no realism chips or pr- nodes", toilet === 0, String(toilet));
+  }
+  // The numbers: per team, Σ P(record) × P(in | record) = P(in); P(in) within 0.6 points of the sim; seeded (two runs identical).
+  if (base.chances === "1") {
+    const num = await pp.evaluate(async () => {
+      const D = window.__CCUBED, PS = window.__PATHS, PP = window.__PICTURE.full, CH = window.__PATH_CHANCES;
+      const lines = await D.pathLinesFor(PS);
+      const sig = v => JSON.stringify(v.keys.map(k => v[k].map(T => [T.pIn, T.lines.map(L => [L.pL, L.pInL])])));
+      const a = await D.pathChances(PS, PP, lines, PS._det), b = await D.pathChances(PS, PP, lines, PS._det);
+      const bad = [], far = [], lockBad = [];
+      for (const k of CH.keys) PS.teams.forEach((t, i) => {
+        const T = CH[k][i], sum = T.lines.reduce((s, L) => s + L.pL * L.pInL, 0), rec = T.lines.reduce((s, L) => s + L.pL, 0);
+        if (Math.abs(sum - T.pIn) > 1e-6 || Math.abs(rec - 1) > 1e-9) bad.push(`${k}:${t.rid} Σ ${sum} vs ${T.pIn}`);
+        const r = PP.rows[i], sim = k === "bye" ? r.bye : r.playoff;
+        if (Math.abs(T.pIn - sim) > 0.006) far.push(`${k}:${t.rid} ${(T.pIn * 100).toFixed(2)} vs sim ${(sim * 100).toFixed(2)}`);
+        if (T.locked !== PS.cls[k][i].every(v => v === 2) || (T.pIn === 1) !== T.locked) lockBad.push(`${k}:${t.rid}`);
+      });
+      return { bad, far, lockBad, same: sig(a) === sig(b) && sig(a) === sig(CH), sd: lines.sd[PS.remaining[0][0]], draws: CH.draws };
+    });
+    check("chances: Σ P(record) × P(in | record) = P(in) for every team, playoffs and bye", !num.bad.length, num.bad.slice(0, 3).join("; "));
+    check("chances: P(in) within 0.6 points of the site's sim for every team (same tie rule)", !num.far.length, num.far.slice(0, 4).join("; "));
+    check("chances: 1 only for walk-locked teams, and every walk-locked team is 1", !num.lockBad.length, num.lockBad.join());
+    check("chances: seeded — two computations give identical numbers", num.same && num.draws === 40000, JSON.stringify({ same: num.same, draws: num.draws }));
+  }
+{
+  // Synthetic week in flight: the real walk and lines, with the lines re-labelled as they would be mid-week
+  // (live line = pregame line, unless a game is marked under way or done). Chips must stay up until the week is final.
+  const wk = await pp.evaluate(async () => {
+    const D = window.__CCUBED, PS = window.__PATHS, PP = window.__PICTURE && window.__PICTURE.full;
+    if (!PS || !PS.remaining || !PS.remaining.length || new Set(PS.remaining.map(g => g[2])).size !== 1 || !PP) return { skip: "no single remaining week" };
+    const real = await D.pathLinesFor(PS);
+    if (!real) return { skip: "no lines" };
+    const wkNo = PS.remaining[0][2], rid = PS.teams.map(t => String(t.rid));
+    const base = { status: "live", games: PS.remaining.map(([a, b]) => ({ a: { rid: Number(rid[a]) }, b: { rid: Number(rid[b]) },
+      open: { expA: real.exp[a], expB: real.exp[b], sdA: real.sd[a], sdB: real.sd[b], pA: real.pA[PS.remaining.indexOf(PS.remaining.find(g => g[0] === a && g[1] === b))] },
+      now: null, started: false, settled: false })) };
+    base.games.forEach(g => { g.now = { ...g.open }; });
+    const savedLines = window.__LINES;
+    const run = async L => { window.__LINES = { week: wkNo, ...L }; try { const ln = await D.pathLinesFor(PS); const ch = ln ? await D.pathChances(PS, PP, ln, PS._det || await D.pathDetails(PS)) : null;
+      return { ok: !!ln, status: ln && ln.status, live: ln && ln.live, pA: ln && ln.pA.slice(), pIn: ch && ch.playoff.map(T => +T.pIn.toFixed(6)) }; } finally { window.__LINES = savedLines; } };
+    const clone = f => { const L = JSON.parse(JSON.stringify(base)); f(L); return L; };
+    const out = {};
+    out.pre = await run(clone(L => { L.status = "upcoming"; }));
+    // Every game under way, the live line = each side's score so far plus what's left (here: 40 + a bit of the pregame line).
+    out.underway = await run(clone(L => { L.games.forEach(g => { g.started = true; g.now = { expA: 40 + g.open.expA * 0.6, expB: 55 + g.open.expB * 0.6, sdA: g.open.sdA * 0.8, sdB: g.open.sdB * 0.8, pA: g.open.pA }; }); }));
+    out.finalWeek = await run(clone(L => { L.status = "final"; L.games.forEach(g => { g.settled = true; }); }));
+    // One game done (nothing left to play): the live line carries the final scores, and its result is fixed.
+    out.doneB = await run(clone(L => { const g = L.games[0]; g.started = true; g.settled = true; g.now = { expA: 101, expB: 120, sdA: 0, sdB: 0, pA: 0 }; }));
+    // Same game, an exact tie on points.
+    out.doneTie = await run(clone(L => { const g = L.games[0]; g.started = true; g.settled = true; g.now = { expA: 110, expB: 110, sdA: 0, sdB: 0, pA: 0.5 }; }));
+    // The cards themselves: render playoff + bye with the live lines in place.
+    let pfTxt = [];
+    window.__LINES = { week: wkNo, ...clone(L => { L.games.forEach(g => { g.started = true; }); }) };
+    try {
+      const det = PS._det || await D.pathDetails(PS);
+      await D.pathChancesFor(PS, PP);
+      pfTxt = [];
+      for (const mode of ["playoff", "bye"]) {
+        const host = document.createElement("div"); document.body.appendChild(host);
+        D.renderPaths(host, PS, PP, mode, det);
+        host.querySelectorAll(".pr-strip, .pr-p2, .pr-way, .pr-gauge, .pr-one, .pr-st").forEach(e => pfTxt.push((e.textContent + " " + (e.getAttribute("aria-label") || "")).replace(/\s+/g, " ")));
+        out["dom_" + mode] = { strips: host.querySelectorAll(".pr-strip .rc[data-pips]").length, pr: host.querySelectorAll('.rc[data-pips], [class^="pr-"], [class*=" pr-"]').length };
+        host.remove();
+      }
+    } finally { window.__LINES = savedLines; }
+    // Points for to two decimals in the new text.
+    out.pf = { twoDp: pfTxt.filter(t => /\d,\d{3}\.\d\d\b|\(\+\d+\.\d\d\)/.test(t)).length, oneDp: pfTxt.filter(t => /\d,\d{3}\.\d(?!\d)|\(\+\d+\.\d\)/.test(t)).map(t => t.slice(0, 80)), both: pfTxt.filter(t => /Both this and its own/.test(t)).length, n: pfTxt.length };
+    return out;
+  });
+  if (!wk.skip) {
+    if (wk.pf) {
+    check("points for in the new text: two decimals (1,680.60, +169.48), none left at one decimal", wk.pf.twoDp > 0 && !wk.pf.oneDp.length, JSON.stringify(wk.pf));
+    check("no \"Both this and its own …\" wording in the new text", wk.pf.both === 0, String(wk.pf.both));
+  }
+    check("synthetic: a week in flight with every game under way keeps the chances (live lines used)", wk.underway.ok && wk.pre.ok && wk.underway.live.every(Boolean) && wk.underway.pIn.some(Number.isFinite), JSON.stringify({ live: wk.underway.live, pIn: wk.underway.pIn }));
+    check("synthetic: mid-week live lines → realism strips render on the playoff and bye cards", wk.dom_playoff && wk.dom_bye && wk.dom_playoff.strips > 0 && wk.dom_bye.strips > 0, JSON.stringify({ playoff: wk.dom_playoff, bye: wk.dom_bye }));
+    check("synthetic: the week final → no chances (today's rendering)", wk.finalWeek.ok === false, JSON.stringify(wk.finalWeek));
+    check("synthetic: a game done mid-week keeps its actual result — B ahead 120–101 → pA 0; an exact tie → 0.5", wk.doneB.ok && wk.doneB.pA[0] === 0 && wk.doneTie.ok && wk.doneTie.pA[0] === 0.5, JSON.stringify({ b: wk.doneB.pA, tie: wk.doneTie.pA }));
+  }
+  await pctx.close();
+}
+{
+  // Synthetic: two weeks left, or no line for the games → no pr- node, exactly today's rendering.
+  const syn = await page.evaluate(async () => {
+    const D = window.__CCUBED, uids = [...D.DB.seasons[0].uidOf.values()];
+    // Roster ids no real league uses, so no real game line can match them.
+    const teams = [{ rid: 901, div: 1, w: 9, pf: 1500 }, { rid: 902, div: 1, w: 6, pf: 1400 }, { rid: 903, div: 2, w: 7, pf: 1450 },
+      { rid: 904, div: 2, w: 6, pf: 1300 }, { rid: 905, div: 3, w: 5, pf: 1350 }, { rid: 906, div: 3, w: 4, pf: 1200 }];
+    const N = teams.length, H = teams.map(() => new Array(N).fill(0));
+    const mkPP = () => ({ pathIn: { teams, H, remaining: [] }, rules: { playoffTeams: 3, byes: 1, bowlByes: 2 }, order: [0, 2, 4, 1, 3, 5],
+      rows: teams.map((t, i) => ({ i, rid: t.rid, uid: uids[i % uids.length], w: t.w, l: 13 - t.w, t: 0, todaySeed: i + 1, playoff: 0.5, bye: 0.2, bowlBye: 0.1 })) });
+    const out = {};
+    for (const [label, rem] of [["twoWeeks", [[0, 1, 13], [2, 3, 13], [4, 5, 13], [0, 2, 14], [1, 4, 14], [3, 5, 14]]], ["noLines", [[0, 2, 14], [1, 4, 14], [3, 5, 14]]]]) {
+      const PS = await D.pathScenarios({ teams, H, remaining: rem, playoffTeams: 3, byes: 1, bowlByes: 2 });
+      const det = await D.pathDetails(PS), PP = { ...mkPP(), pathIn: { teams, H, remaining: rem } };
+      const lines = await D.pathLinesFor(PS), ch = await D.pathChancesFor(PS, PP);
+      const host = document.createElement("div"); document.body.appendChild(host);
+      D.renderPaths(host, PS, PP, "playoff", det);
+      out[label] = { lines: lines === null, ch: ch === null, pr: host.querySelectorAll('.rc, [class^="pr-"], [class*=" pr-"]').length, rows: host.querySelectorAll(".pa-row").length };
+      host.remove();
+    }
+    return out;
+  });
+  check("synthetic: remaining games span two weeks → no lines, no chances, no pr- node", syn.twoWeeks.lines && syn.twoWeeks.ch && syn.twoWeeks.pr === 0 && syn.twoWeeks.rows === 6, JSON.stringify(syn.twoWeeks));
+  check("synthetic: no game line for the remaining games → no chances, no pr- node", syn.noLines.lines && syn.noLines.ch && syn.noLines.pr === 0 && syn.noLines.rows === 6, JSON.stringify(syn.noLines));
+}
+}
+} catch (e) {
+  check(`group ran to completion: ${"Path to Playoffs: points + how realistic"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
 /* -------------------------------------------------------------- done */
 await browser.close();
 server.close();
