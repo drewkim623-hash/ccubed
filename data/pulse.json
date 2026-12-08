@@ -1,11 +1,11 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-08T04:33:21.245Z",
- "at": 1796704401245,
+ "generated": "2026-12-08T05:14:36.998Z",
+ "at": 1796706876998,
  "season": "2026",
- "nfl_week": 13,
+ "nfl_week": 14,
  "season_type": "regular",
- "week_in_progress": false,
+ "week_in_progress": true,
  "standings": [
   {
    "manager": "asierbelay",
@@ -139,124 +139,77 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 95.88,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "bigmoneyjos",
-    "points": 107.62,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
     "manager": "andychoe03",
-    "points": 125.66,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "asierbelay",
-    "points": 127.8,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 123.78,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
+    "manager": "saiky7",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
     "manager": "nikhil1123",
-    "points": 116.1,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "jjnhwg",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "edyun1",
-    "points": 95.38,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "jiddyyyyyy",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "asierbelay",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "bigmoneyjos",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "Lee284",
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
     "manager": "tonypng",
-    "points": 101.44,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "saiky7",
-    "points": 125.42,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "jjnhwg",
-    "points": 66.26,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "jiddyyyyyy",
-    "points": 136.8,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "Lee284",
-    "points": 161.82,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   }
  ],
  "trades": [],
- "waivers": [
-  {
-   "week": 12,
-   "type": "waiver",
-   "managers": [
-    "asierbelay"
-   ],
-   "adds": [
-    {
-     "name": "Malachi Fields",
-     "pos": "WR",
-     "team": "NYG",
-     "status": null,
-     "to": "asierbelay"
-    }
-   ],
-   "drops": [
-    {
-     "name": "Ja'Kobi Lane",
-     "pos": "WR",
-     "team": "BAL",
-     "status": null,
-     "from": "asierbelay"
-    }
-   ],
-   "faab": 25,
-   "picks": []
-  },
-  {
-   "week": 12,
-   "type": "waiver",
-   "managers": [
-    "drewkim"
-   ],
-   "adds": [
-    {
-     "name": "Sam Darnold",
-     "pos": "QB",
-     "team": "SEA",
-     "status": null,
-     "to": "drewkim"
-    }
-   ],
-   "drops": [],
-   "faab": 9,
-   "picks": []
-  }
- ],
- "free_agent_moves": 35
+ "waivers": [],
+ "free_agent_moves": 18
 }
