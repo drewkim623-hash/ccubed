@@ -1,11 +1,11 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-07T11:09:28.156Z",
- "at": 1796641768156,
+ "generated": "2026-12-08T04:33:21.245Z",
+ "at": 1796704401245,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
- "week_in_progress": true,
+ "week_in_progress": false,
  "standings": [
   {
    "manager": "asierbelay",
@@ -57,6 +57,7 @@
    "points_against": 1589.44,
    "faab_spent": 59,
    "starters_hurt": [
+    "Kyren Williams (Questionable)",
     "Matthew Golden (Questionable)",
     "Drake London (Questionable)"
    ]
@@ -138,25 +139,25 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 89.6,
-    "startersLeftToPlay": 1
+    "points": 95.88,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 71.3,
-    "startersLeftToPlay": 2
+    "points": 107.62,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "andychoe03",
-    "points": 120.36,
-    "startersLeftToPlay": 1
+    "points": 125.66,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "asierbelay",
-    "points": 102.9,
-    "startersLeftToPlay": 2
+    "points": 127.8,
+    "startersLeftToPlay": 0
    }
   },
   {
@@ -174,8 +175,8 @@
   {
    "a": {
     "manager": "edyun1",
-    "points": 78.78,
-    "startersLeftToPlay": 1
+    "points": 95.38,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "tonypng",
@@ -186,8 +187,8 @@
   {
    "a": {
     "manager": "saiky7",
-    "points": 120.22,
-    "startersLeftToPlay": 1
+    "points": 125.42,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "jjnhwg",
@@ -203,8 +204,8 @@
    },
    "b": {
     "manager": "Lee284",
-    "points": 154.22,
-    "startersLeftToPlay": 1
+    "points": 161.82,
+    "startersLeftToPlay": 0
    }
   }
  ],
