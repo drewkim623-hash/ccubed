@@ -190,11 +190,10 @@ const T = {
         ...(r.settings?.division ? { division: divisionName(lg, r.settings.division) } : {}),
         wins: r.settings.wins, losses: r.settings.losses, ties: r.settings.ties,
         points_for: pts(r.settings.fpts, r.settings.fpts_decimal), points_against: pts(r.settings.fpts_against, r.settings.fpts_against_decimal) }));
-      // League tiebreak (tiebreak.js): wins; two level go to head to head, then
-      // division record if they share a division, then points for; three or
-      // more: if all share a division, combined head to head among them, then
-      // division record, then points for — otherwise straight to points for
-      // (still-level subgroups start the rule over).
+      // C Cubed tiebreak (tiebreak.js): wins; two level go to head to head
+      // then points for; three or more: if all share a division, division
+      // record, then points for for anyone still level — otherwise points for
+      // (no restart: 3+ never uses head to head).
       // Head to head from every decided regular-season week the records cover.
       const through = Math.min(lastRegularWeek(lg), Math.max(0, ...o.rosters.map(r => (r.settings.wins || 0) + (r.settings.losses || 0) + (r.settings.ties || 0))));
       const weeks = Array.from({ length: through }, (_, i) => i + 1);
@@ -216,8 +215,9 @@ const T = {
       A.points_for += pa; A.points_against += pb; B.points_for += pb; B.points_against += pa;
       if (pa > pb) { A.wins++; B.losses++; } else if (pb > pa) { B.wins++; A.losses++; } else { A.ties++; B.ties++; }
     }
-    // League tiebreak on the snapshot's own games. The snapshot has no division
-    // data, so a two-way tie is head to head then points for (no division-record step).
+    // C Cubed tiebreak on the snapshot's own games. A two-way tie is head to
+    // head then points for; the snapshot has no division data, so a tie of
+    // three or more goes straight to points for (no division-record step).
     const reg = s.games.filter(([w]) => !(s.playoff_week_start && w >= s.playoff_week_start)).map(([, a, pa, b, pb]) => ({ a, b, a_pts: pa, b_pts: pb }));
     const rows = rankStandings(Object.values(t).map(r => ({ ...r, roster_id: r.owner_id, points_for: r2(r.points_for), points_against: r2(r.points_against) })), reg)
       .map(({ roster_id, ...r }) => r);
