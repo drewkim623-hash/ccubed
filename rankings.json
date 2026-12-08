@@ -187,6 +187,24 @@
         {"manager": "yojarshh", "blurb": "A 111.64 lost to asierbelay by 18.98, with Josh Allen's 23.34 the high and Matthew Stafford's 20.76 on the bench; that is two straight losses, a 3-7 record and 1,220.92 season points."},
         {"manager": "bigmoneyjos", "blurb": "A 163.72, the team's best of the season, beat edyun1 by 33.7 behind Christian McCaffrey's 46.3; that is two straight wins, a 3-7 record and 1,144.96 season points."}
       ]
+    },
+    {
+      "season": "2026",
+      "week": 12,
+      "teams": [
+        {"manager": "asierbelay", "blurb": "A 138.42 lost to drewkim by 1.52 despite Chuba Hubbard's 44, with $0 claim Cam Ward scoring 24.42 on the bench; the record is 8-4 with 1,682.94 season points."},
+        {"manager": "tonypng", "blurb": "A 162.44, the highest losing score of the season, fell to jiddyyyyyy by 2.32 despite DeVonta Smith's 43; that is two straight losses, a 7-5 record and 1,743.44 season points."},
+        {"manager": "Lee284", "blurb": "A 160.02 beat edyun1 by 30.68 on Javonte Williams's 33.3 and the Steelers defense's 28, ending a three-game losing streak; the record is 7-5 with 1,668.62 season points."},
+        {"manager": "jiddyyyyyy", "blurb": "A 164.76, the week's high, beat tonypng by 2.32 behind Jahmyr Gibbs's 48.2 and Bucky Irving's 29.7; that is two straight wins, a 7-5 record and 1,569.72 season points."},
+        {"manager": "saiky7", "blurb": "A 135.22 beat nikhil1123 by 11.72 behind Jaxon Smith-Njigba's 26.8, with free-agent add J.J. McCarthy scoring 13.62 at quarterback; the record is 7-5 with 1,554.04 season points."},
+        {"manager": "jjnhwg", "blurb": "A 156.8 beat yojarshh by 43.26, the week's widest margin, on Jonathan Taylor's 32.9 and Caleb Williams's 25.3; the record is 7-5 with 1,444.86 season points."},
+        {"manager": "nikhil1123", "blurb": "A 123.5 lost to saiky7 by 11.72 with Jayden Daniels at 8.1 and 56.2 points left on the bench, the most of the week; the record is 6-6 with 1,564.5 season points."},
+        {"manager": "drewkim", "blurb": "A 139.94 beat asierbelay by 1.52, the week's closest game, behind C.J. Stroud's 24.54 with Emeka Egbuka's 20.4 on the bench; the record is 5-7 with 1,472 season points."},
+        {"manager": "bigmoneyjos", "blurb": "A 125.24 beat andychoe03 by 5.62 on Dak Prescott's 26.54 and Christian McCaffrey's 19.1; that is four straight wins, a 5-7 record and 1,422.3 season points."},
+        {"manager": "andychoe03", "blurb": "A 119.62 lost to bigmoneyjos by 5.62 despite Rome Odunze's 26.7, with Deshaun Watson's 17.4 on the bench behind Jordan Love's 10.62; the record is 5-7 with 1,391.56 season points."},
+        {"manager": "edyun1", "blurb": "A 129.34 lost to Lee284 by 30.68 despite Rhamondre Stevenson's 42, with Brock Bowers scoring 0; that is three straight losses, a 4-8 record and 1,426.5 season points."},
+        {"manager": "yojarshh", "blurb": "A 113.54, the week's low, lost to jjnhwg by 43.26 with Josh Allen at 5.54 and Saquon Barkley at 0.7; the record is 4-8 with 1,451.72 season points."}
+      ]
     }
   ]
 }

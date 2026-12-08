@@ -1,10 +1,10 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-01T05:44:02.416Z",
- "at": 1796103842416,
+ "generated": "2026-12-07T23:29:01.448Z",
+ "at": 1796686141448,
  "season": "2026",
  "week": 13,
- "liveWeek": null,
+ "liveWeek": 13,
  "decided": 72,
  "remaining": 12,
  "teams": [
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12545,
-   "titleNow": 0.2615,
+   "titleNow": 0.2042,
    "playoffWas": 0.6402,
    "playoffNow": 1,
-   "wins": 9.26185,
-   "titleOdds": 260,
+   "wins": 8.95745,
+   "titleOdds": 360,
    "titleOddsOpen": 650,
    "playoffOdds": -19900
   },
@@ -26,65 +26,65 @@
    "rid": 12,
    "manager": "bigmoneyjos",
    "titleWas": 0.05745,
-   "titleNow": 0.0008,
+   "titleNow": 0,
    "playoffWas": 0.4198,
-   "playoffNow": 0.0128,
-   "wins": 5.88215,
-   "titleOdds": 117820,
+   "playoffNow": 0,
+   "wins": 5.75725,
+   "titleOdds": null,
    "titleOddsOpen": 1540,
-   "playoffOdds": 7270
+   "playoffOdds": null
   },
   {
    "uid": "646481339029475328",
    "rid": 1,
    "manager": "drewkim",
    "titleWas": 0.04115,
-   "titleNow": 0.0004,
+   "titleNow": 0,
    "playoffWas": 0.35375,
-   "playoffNow": 0.00415,
-   "wins": 6.094,
-   "titleOdds": 235750,
+   "playoffNow": 0.0001,
+   "wins": 6.2647,
+   "titleOdds": null,
    "titleOddsOpen": 2190,
-   "playoffOdds": 22630
+   "playoffOdds": 943300
   },
   {
    "uid": "1257789215605788672",
    "rid": 2,
    "manager": "andychoe03",
    "titleWas": 0.03905,
-   "titleNow": 0.0005,
+   "titleNow": 0.00155,
    "playoffWas": 0.35045,
-   "playoffNow": 0.0118,
-   "wins": 5.762,
-   "titleOdds": 188580,
+   "playoffNow": 0.0294,
+   "wins": 6.0206,
+   "titleOdds": 60760,
    "titleOddsOpen": 2320,
-   "playoffOdds": 7890
+   "playoffOdds": 3110
   },
   {
    "uid": "1002352049469693952",
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09495,
-   "titleNow": 0.1203,
+   "titleNow": 0.1343,
    "playoffWas": 0.5597,
-   "playoffNow": 0.87635,
-   "wins": 8.0758,
-   "titleOdds": 680,
+   "playoffNow": 1,
+   "wins": 8.4962,
+   "titleOdds": 600,
    "titleOddsOpen": 890,
-   "playoffOdds": -1310
+   "playoffOdds": -19900
   },
   {
    "uid": "466018540445495296",
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0849,
-   "titleNow": 0.04745,
+   "titleNow": 0.05725,
    "playoffWas": 0.53305,
-   "playoffNow": 0.52445,
-   "wins": 7.0063,
-   "titleOdds": 1890,
+   "playoffNow": 0.53895,
+   "wins": 6.6304,
+   "titleOdds": 1550,
    "titleOddsOpen": 1010,
-   "playoffOdds": -125
+   "playoffOdds": -135
   },
   {
    "uid": "997714306332491776",
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.518,
    "playoffNow": 0,
-   "wins": 5.07075,
+   "wins": 5.5038,
    "titleOdds": null,
    "titleOddsOpen": 1030,
    "playoffOdds": null
@@ -104,24 +104,24 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.0455,
-   "titleNow": 0.0451,
+   "titleNow": 0.02205,
    "playoffWas": 0.36245,
-   "playoffNow": 0.6837,
-   "wins": 7.84715,
-   "titleOdds": 1990,
+   "playoffNow": 0.46105,
+   "wins": 7.3696,
+   "titleOdds": 4180,
    "titleOddsOpen": 1970,
-   "playoffOdds": -260
+   "playoffOdds": 105
   },
   {
    "uid": "1057211129820213248",
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1517,
-   "titleNow": 0.17125,
+   "titleNow": 0.19265,
    "playoffWas": 0.6862,
-   "playoffNow": 0.957,
-   "wins": 8.03855,
-   "titleOdds": 450,
+   "playoffNow": 1,
+   "wins": 8.4588,
+   "titleOdds": 390,
    "titleOddsOpen": 520,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.1335,
-   "titleNow": 0.19275,
+   "titleNow": 0.2649,
    "playoffWas": 0.65145,
-   "playoffNow": 0.9683,
-   "wins": 8.04345,
-   "titleOdds": 390,
+   "playoffNow": 0.99945,
+   "wins": 8.50815,
+   "titleOdds": 260,
    "titleOddsOpen": 610,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0954,
-   "titleNow": 0.15995,
+   "titleNow": 0.1231,
    "playoffWas": 0.5477,
-   "playoffNow": 0.96145,
-   "wins": 8.1933,
-   "titleOdds": 490,
+   "playoffNow": 0.97105,
+   "wins": 7.59775,
+   "titleOdds": 670,
    "titleOddsOpen": 890,
    "playoffOdds": -19900
   },
@@ -159,41 +159,114 @@
    "titleNow": 0,
    "playoffWas": 0.37725,
    "playoffNow": 0,
-   "wins": 4.7247,
+   "wins": 4.4353,
    "titleOdds": null,
    "titleOddsOpen": 1890,
    "playoffOdds": null
   }
  ],
- "games": [],
+ "games": [
+  {
+   "a": "drewkim",
+   "b": "bigmoneyjos",
+   "aPts": 89.6,
+   "bPts": 71.3,
+   "pA": 0.6404009313547778,
+   "pB": 0.3595990686452222,
+   "settled": false,
+   "aLeft": 1,
+   "bLeft": 2,
+   "aFrac": 0.14970317321936,
+   "bFrac": 0.25602001541691133
+  },
+  {
+   "a": "andychoe03",
+   "b": "asierbelay",
+   "aPts": 120.36,
+   "bPts": 102.9,
+   "pA": 0.6408230467142122,
+   "pB": 0.3591769532857878,
+   "settled": false,
+   "aLeft": 1,
+   "bLeft": 2,
+   "aFrac": 0.10531801459634599,
+   "bFrac": 0.19085308047878197
+  },
+  {
+   "a": "edyun1",
+   "b": "tonypng",
+   "aPts": 78.78,
+   "bPts": 101.44,
+   "pA": 0.03317163337743978,
+   "pB": 0.9668283666225602,
+   "settled": false,
+   "aLeft": 1,
+   "bLeft": 0,
+   "aFrac": 0.08121049701131296,
+   "bFrac": 0
+  },
+  {
+   "a": "jiddyyyyyy",
+   "b": "Lee284",
+   "aPts": 136.8,
+   "bPts": 154.22,
+   "pA": 0.0000198843519563785,
+   "pB": 0.9999801156480437,
+   "settled": false,
+   "aLeft": 0,
+   "bLeft": 1,
+   "aFrac": 0,
+   "bFrac": 0.1350396562279275
+  },
+  {
+   "a": "yojarshh",
+   "b": "nikhil1123",
+   "aPts": 123.78,
+   "bPts": 116.1,
+   "pA": 1,
+   "pB": 0,
+   "settled": true,
+   "aLeft": 0,
+   "bLeft": 0,
+   "aFrac": 0,
+   "bFrac": 0
+  },
+  {
+   "a": "saiky7",
+   "b": "jjnhwg",
+   "aPts": 120.22,
+   "bPts": 66.26,
+   "pA": 1,
+   "pB": 0,
+   "settled": false,
+   "aLeft": 1,
+   "bLeft": 0,
+   "aFrac": 0.10531801459634599,
+   "bFrac": 0
+  }
+ ],
  "hurt": [
   {
-   "manager": "edyun1",
-   "cost": 0.07313128399538482,
+   "manager": "nikhil1123",
+   "cost": 0.09753324989012246,
    "players": [
     {
-     "name": "Brock Bowers",
+     "name": "Jayden Daniels",
      "status": "Out"
     },
     {
-     "name": "Cam Skattebo",
+     "name": "Jameson Williams",
+     "status": "Questionable"
+    },
+    {
+     "name": "Ollie Gordon II",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "drewkim",
-   "cost": 0.07267789113449985,
-   "players": [
-    {
-     "name": "Christian Watson",
-     "status": "Out"
-    }
-   ]
-  },
-  {
    "manager": "jjnhwg",
-   "cost": 0.056244788095547005,
+   "cost": 0.0811772847628982,
    "players": [
     {
      "name": "Brenton Strange",
@@ -206,94 +279,91 @@
    ]
   },
   {
-   "manager": "tonypng",
-   "cost": 0.04526086087420045,
-   "players": [
-    {
-     "name": "Joe Burrow",
-     "status": "Questionable"
-    },
-    {
-     "name": "DeVonta Smith",
-     "status": "Questionable"
-    },
-    {
-     "name": "Antonio Williams",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "bigmoneyjos",
-   "cost": 0.034878035071942426,
-   "players": [
-    {
-     "name": "Colston Loveland",
-     "status": "Out"
-    },
-    {
-     "name": "Zach Charbonnet",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "saiky7",
-   "cost": 0.01573353548167511,
+   "cost": 0.033121857425673196,
    "players": [
     {
-     "name": "Kyren Williams",
+     "name": "Matthew Golden",
+     "status": "Questionable"
+    },
+    {
+     "name": "Drake London",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "andychoe03",
-   "cost": 0.012750643855776289,
+   "manager": "jiddyyyyyy",
+   "cost": 0.025178010898071812,
    "players": [
     {
-     "name": "Deebo Samuel Sr.",
+     "name": "Jahmyr Gibbs",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "Lee284",
+   "cost": 0.008372306398379048,
+   "players": [
+    {
+     "name": "Quinshon Judkins",
      "status": "Questionable"
     }
    ]
   },
   {
    "manager": "yojarshh",
-   "cost": 0.008563306603182608,
+   "cost": 0.005092938942280023,
    "players": [
     {
-     "name": "Saquon Barkley",
+     "name": "Tank Dell",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "tonypng",
+   "cost": 0.004872235369072553,
+   "players": [
+    {
+     "name": "Keenan Allen",
      "status": "Questionable"
     }
    ]
   }
  ],
- "settled": true,
- "nfl": null,
+ "settled": false,
+ "nfl": {
+  "pre": 1,
+  "live": 0,
+  "post": 13,
+  "at": 1796686139423
+ },
  "articles": [
   {
-   "slug": "two-teams-hold-51-665-percent-of-the-title-and-nobody-else-is-above-14-425",
-   "kicker": "2026 · week 12",
-   "headline": "Two Teams Hold 51.665 Percent of the Title, and Nobody Else Is Above 14.425",
-   "dek": "The site's odds board gives AB x B (asierbelay) 26.24 percent and Tshough (tonypng) 25.425 to win the title. Since Nov 19 asierbelay gained 5.435 points of title chance and yerra x ecj (saiky7) lost 7.705, the largest moves either way.",
+   "slug": "two-7-5-teams-meet-1-67-points-of-playoff-chance-apart-and-the-one-with-109-18-fewer-points-is-favored",
+   "kicker": "2026 · week 13",
+   "headline": "Two 7-5 Teams Meet 1.67 Points of Playoff Chance Apart, and the One With 109.18 Fewer Points Is Favored",
+   "dek": "Uzzz uzz uzz (jjnhwg) has gained 46.67 points of playoff chance since Nov 25, to 77.935 percent, and is the 68.98 percent favorite against yerra x ecj (saiky7), at 76.265, which has scored 109.18 more points. n² (nikhil1123) lost 23.125.",
    "byline": "C Cubed desk",
-   "date": "2026-11-28"
+   "date": "2026-12-05"
   },
   {
-   "slug": "week-12-replays-week-1-and-a-team-trailing-by-11-74-has-gained-11-655-points-of-playoff-chance",
-   "kicker": "2026 · week 12",
-   "headline": "Week 12 Replays Week 1, and a Team Trailing by 11.74 Has Gained 11.655 Points of Playoff Chance",
-   "dek": "All six week 12 matchups replay week 1 and all six are priced, with favorites between 53.0 and 93.3 percent. Uzzz uzz uzz (jjnhwg) trails by 11.74 and has gained 11.655 points of playoff chance since Wednesday; Team Meta/Bloomberg (jiddyyyyyy) has lost 8.095. Every game, below.",
+   "slug": "ab-x-b-paid-its-first-faab-dollars-25-for-a-receiver-nobody-has-started",
+   "kicker": "2026 · week 13",
+   "headline": "AB x B Paid Its First FAAB Dollars, $25 for a Receiver Nobody Has Started",
+   "dek": "AB x B (asierbelay), 8-4 and at 100 percent to make the playoffs on the board, spent $25 on Malachi Fields and dropped Ja'Kobi Lane, then took Cam Ward for $0 from the team it plays in week 13. Tshough (tonypng) is the one team that has not spent a dollar.",
    "byline": "C Cubed desk",
-   "date": "2026-11-27"
+   "date": "2026-12-02"
   },
   {
-   "slug": "two-teams-are-0-01325-projected-wins-apart-and-28-7-points-of-playoff-chance-apart",
-   "kicker": "2026 · week 11",
-   "headline": "Two Teams Are 0.01325 Projected Wins Apart and 28.7 Points of Playoff Chance Apart",
-   "dek": "The board projects Uzzz uzz uzz (jjnhwg), 6-4, for 7.3256 wins and n² (nikhil1123), 5-5, for 7.33885, and prices them at 44.035 and 72.735 percent to make the playoffs. Since Nov 12 one lost 25.715 points of chance and the other gained 26.795.",
+   "slug": "a-162-44-lost-in-the-highest-scoring-week-of-the-season",
+   "kicker": "2026 · week 12",
+   "headline": "A 162.44 Lost in the Highest-Scoring Week of the Season",
+   "dek": "Tshough (tonypng) posted the highest losing score of the season and fell to Team Meta/Bloomberg (jiddyyyyyy), 164.76 to 162.44, after the board's last weekend reading had it 96.0 percent to win. Week 12's 1,668.84 points topped week 5's 1,664.72. Every game in full, below.",
    "byline": "C Cubed desk",
-   "date": "2026-11-21"
+   "date": "2026-12-01"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-01T05:43:37.231Z",
- "at": 1796103817231,
+ "generated": "2026-12-07T11:09:28.156Z",
+ "at": 1796641768156,
  "season": "2026",
  "nfl_week": 13,
  "season_type": "regular",
@@ -10,69 +10,63 @@
   {
    "manager": "asierbelay",
    "wins": 8,
-   "losses": 3,
-   "points_for": 1544.52,
-   "points_against": 1340.1,
-   "faab_spent": 0,
+   "losses": 4,
+   "points_for": 1682.94,
+   "points_against": 1480.04,
+   "faab_spent": 25,
    "starters_hurt": []
   },
   {
    "manager": "tonypng",
    "wins": 7,
-   "losses": 4,
-   "points_for": 1581,
-   "points_against": 1326.24,
+   "losses": 5,
+   "points_for": 1743.44,
+   "points_against": 1490.99,
    "faab_spent": 0,
    "starters_hurt": [
-    "Joe Burrow (Questionable)",
-    "DeVonta Smith (Questionable)",
-    "Antonio Williams (Questionable)"
+    "Keenan Allen (Questionable)"
    ]
   },
   {
    "manager": "Lee284",
-   "wins": 6,
+   "wins": 7,
    "losses": 5,
-   "points_for": 1508.6,
-   "points_against": 1386.8,
+   "points_for": 1668.62,
+   "points_against": 1516.14,
    "faab_spent": 1,
-   "starters_hurt": []
-  },
-  {
-   "manager": "nikhil1123",
-   "wins": 6,
-   "losses": 5,
-   "points_for": 1441,
-   "points_against": 1411.36,
-   "faab_spent": 67,
-   "starters_hurt": []
-  },
-  {
-   "manager": "saiky7",
-   "wins": 6,
-   "losses": 5,
-   "points_for": 1418.82,
-   "points_against": 1465.94,
-   "faab_spent": 59,
    "starters_hurt": [
-    "Kyren Williams (Questionable)"
+    "Quinshon Judkins (Questionable)"
    ]
   },
   {
    "manager": "jiddyyyyyy",
-   "wins": 6,
+   "wins": 7,
    "losses": 5,
-   "points_for": 1404.96,
-   "points_against": 1342.9,
+   "points_for": 1569.72,
+   "points_against": 1505.34,
    "faab_spent": 40,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Jahmyr Gibbs (Questionable)"
+   ]
+  },
+  {
+   "manager": "saiky7",
+   "wins": 7,
+   "losses": 5,
+   "points_for": 1554.04,
+   "points_against": 1589.44,
+   "faab_spent": 59,
+   "starters_hurt": [
+    "Matthew Golden (Questionable)",
+    "Drake London (Questionable)"
+   ]
   },
   {
    "manager": "jjnhwg",
-   "wins": 6,
+   "wins": 7,
    "losses": 5,
-   "points_for": 1288.06,
-   "points_against": 1357.7,
+   "points_for": 1444.86,
+   "points_against": 1471.24,
    "faab_spent": 1,
    "starters_hurt": [
     "Caleb Williams (Questionable)",
@@ -80,60 +74,63 @@
    ]
   },
   {
-   "manager": "andychoe03",
-   "wins": 5,
+   "manager": "nikhil1123",
+   "wins": 6,
    "losses": 6,
-   "points_for": 1271.94,
-   "points_against": 1331.5,
-   "faab_spent": 63,
+   "points_for": 1564.5,
+   "points_against": 1546.58,
+   "faab_spent": 67,
    "starters_hurt": [
-    "Deebo Samuel Sr. (Questionable)"
-   ]
-  },
-  {
-   "manager": "yojarshh",
-   "wins": 4,
-   "losses": 7,
-   "points_for": 1338.18,
-   "points_against": 1396.58,
-   "faab_spent": 50,
-   "starters_hurt": [
-    "Saquon Barkley (Questionable)"
+    "Jayden Daniels (Out)",
+    "Ollie Gordon II (Questionable)",
+    "Jameson Williams (Questionable)"
    ]
   },
   {
    "manager": "drewkim",
-   "wins": 4,
+   "wins": 5,
    "losses": 7,
-   "points_for": 1332.06,
-   "points_against": 1454.92,
-   "faab_spent": 11,
-   "starters_hurt": [
-    "Christian Watson (Out)"
-   ]
+   "points_for": 1472,
+   "points_against": 1593.34,
+   "faab_spent": 20,
+   "starters_hurt": []
+  },
+  {
+   "manager": "bigmoneyjos",
+   "wins": 5,
+   "losses": 7,
+   "points_for": 1422.3,
+   "points_against": 1529.94,
+   "faab_spent": 58,
+   "starters_hurt": []
+  },
+  {
+   "manager": "andychoe03",
+   "wins": 5,
+   "losses": 7,
+   "points_for": 1391.56,
+   "points_against": 1456.74,
+   "faab_spent": 63,
+   "starters_hurt": []
   },
   {
    "manager": "edyun1",
    "wins": 4,
-   "losses": 7,
-   "points_for": 1297.16,
-   "points_against": 1499,
+   "losses": 8,
+   "points_for": 1426.5,
+   "points_against": 1659.02,
    "faab_spent": 12,
-   "starters_hurt": [
-    "Cam Skattebo (Questionable)",
-    "Brock Bowers (Out)"
-   ]
+   "starters_hurt": []
   },
   {
-   "manager": "bigmoneyjos",
+   "manager": "yojarshh",
    "wins": 4,
-   "losses": 7,
-   "points_for": 1297.06,
-   "points_against": 1410.32,
-   "faab_spent": 58,
+   "losses": 8,
+   "points_for": 1451.72,
+   "points_against": 1553.38,
+   "faab_spent": 50,
    "starters_hurt": [
-    "Zach Charbonnet (Questionable)",
-    "Colston Loveland (Out)"
+    "Tank Dell (Questionable)"
    ]
   }
  ],
@@ -141,77 +138,124 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 89.6,
+    "startersLeftToPlay": 1
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 71.3,
+    "startersLeftToPlay": 2
    }
   },
   {
    "a": {
     "manager": "andychoe03",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 120.36,
+    "startersLeftToPlay": 1
    },
    "b": {
     "manager": "asierbelay",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 102.9,
+    "startersLeftToPlay": 2
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 123.78,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "nikhil1123",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 116.1,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "edyun1",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 78.78,
+    "startersLeftToPlay": 1
    },
    "b": {
     "manager": "tonypng",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 101.44,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "saiky7",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 120.22,
+    "startersLeftToPlay": 1
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 66.26,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "jiddyyyyyy",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 136.8,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "Lee284",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 154.22,
+    "startersLeftToPlay": 1
    }
   }
  ],
  "trades": [],
- "waivers": [],
- "free_agent_moves": 17
+ "waivers": [
+  {
+   "week": 12,
+   "type": "waiver",
+   "managers": [
+    "asierbelay"
+   ],
+   "adds": [
+    {
+     "name": "Malachi Fields",
+     "pos": "WR",
+     "team": "NYG",
+     "status": null,
+     "to": "asierbelay"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Ja'Kobi Lane",
+     "pos": "WR",
+     "team": "BAL",
+     "status": null,
+     "from": "asierbelay"
+    }
+   ],
+   "faab": 25,
+   "picks": []
+  },
+  {
+   "week": 12,
+   "type": "waiver",
+   "managers": [
+    "drewkim"
+   ],
+   "adds": [
+    {
+     "name": "Sam Darnold",
+     "pos": "QB",
+     "team": "SEA",
+     "status": null,
+     "to": "drewkim"
+    }
+   ],
+   "drops": [],
+   "faab": 9,
+   "picks": []
+  }
+ ],
+ "free_agent_moves": 35
 }
