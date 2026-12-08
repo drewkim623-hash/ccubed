@@ -149,9 +149,9 @@ const round2 = n => Math.round(n * 100) / 100;
  * exactly as Sleeper had it.
  *
  * The folded table is ordered on the league tiebreak (tiebreak.js rankStandings:
- * wins; two teams level: head to head only, then points for; three or more:
- * if all share a division, division record, then points for — otherwise
- * straight to points for; still-level groups start over) when `h2hGames` —
+ * wins; two teams level: head to head, then points for; three or more:
+ * if all share a division, division record, then points for for anyone still
+ * level — otherwise points for; no restart, never head to head for 3+) when `h2hGames` —
  * the decided regular-season games BEFORE this week, [{a, b, a_pts, b_pts}] by
  * roster_id — is given; this week's games are added to it. Divisions come from
  * each row's `division` or `divisionOf(roster_id)`; without them a tie of

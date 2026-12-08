@@ -191,9 +191,9 @@ const T = {
         wins: r.settings.wins, losses: r.settings.losses, ties: r.settings.ties,
         points_for: pts(r.settings.fpts, r.settings.fpts_decimal), points_against: pts(r.settings.fpts_against, r.settings.fpts_against_decimal) }));
       // C Cubed tiebreak (tiebreak.js): wins; two level go to head to head
-      // only, then points for; three or more: if all share a division,
-      // division record, then points for — otherwise straight to points for
-      // (still-level subgroups start the rule over).
+      // then points for; three or more: if all share a division, division
+      // record, then points for for anyone still level — otherwise points for
+      // (no restart: 3+ never uses head to head).
       // Head to head from every decided regular-season week the records cover.
       const through = Math.min(lastRegularWeek(lg), Math.max(0, ...o.rosters.map(r => (r.settings.wins || 0) + (r.settings.losses || 0) + (r.settings.ties || 0))));
       const weeks = Array.from({ length: through }, (_, i) => i + 1);

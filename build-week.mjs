@@ -199,9 +199,9 @@ const standings = rosters.map(r => ({
 }));
 
 // Ordered on C Cubed's tiebreak (tiebreak.js): wins; two teams level go to
-// head to head only, then points for; three or more level: if all share a
-// division, division record, then points for — otherwise straight to points
-// for (still-level subgroups start the rule over). That needs every decided
+// head to head, then points for; three or more level: if all share a
+// division, division record, then points for for anyone still level —
+// otherwise points for (no restart, never head to head for 3+). That needs every decided
 // regular-season game so far, and each roster's division. The row shape is
 // unchanged (no division field): the division is passed alongside.
 const lastReg = (Number(league.settings.playoff_week_start) || 15) - 1;
