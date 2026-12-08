@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-08T17:48:48.954Z",
- "at": 1796752128954,
+ "generated": "2026-12-08T19:11:32.302Z",
+ "at": 1796757092302,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -133,7 +133,9 @@
    "points_for": 1521.88,
    "points_against": 1760.46,
    "faab_spent": 12,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Brock Bowers (Out)"
+   ]
   }
  ],
  "this_week": [
@@ -212,5 +214,5 @@
  ],
  "trades": [],
  "waivers": [],
- "free_agent_moves": 19
+ "free_agent_moves": 20
 }

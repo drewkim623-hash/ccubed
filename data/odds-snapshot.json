@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-08T17:49:08.916Z",
- "at": 1796752148916,
+ "generated": "2026-12-08T19:12:10.514Z",
+ "at": 1796757130514,
  "season": "2026",
  "week": 14,
  "liveWeek": null,
@@ -13,10 +13,10 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12705,
-   "titleNow": 0.2366,
+   "titleNow": 0.2349,
    "playoffWas": 0.6417,
    "playoffNow": 1,
-   "wins": 9.7443,
+   "wins": 9.75175,
    "titleOdds": 300,
    "titleOddsOpen": 640,
    "playoffOdds": -19900
@@ -29,7 +29,7 @@
    "titleNow": 0,
    "playoffWas": 0.4198,
    "playoffNow": 0,
-   "wins": 6.2557,
+   "wins": 6.24825,
    "titleOdds": null,
    "titleOddsOpen": 1530,
    "playoffOdds": null
@@ -42,7 +42,7 @@
    "titleNow": 0,
    "playoffWas": 0.3636,
    "playoffNow": 0,
-   "wins": 5.3863,
+   "wins": 5.38065,
    "titleOdds": null,
    "titleOddsOpen": 2080,
    "playoffOdds": null
@@ -55,7 +55,7 @@
    "titleNow": 0,
    "playoffWas": 0.3452,
    "playoffNow": 0,
-   "wins": 5.6137,
+   "wins": 5.61935,
    "titleOdds": null,
    "titleOddsOpen": 2390,
    "playoffOdds": null
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09825,
-   "titleNow": 0.10645,
+   "titleNow": 0.10955,
    "playoffWas": 0.5693,
    "playoffNow": 1,
-   "wins": 8.32115,
-   "titleOdds": 790,
+   "wins": 8.31935,
+   "titleOdds": 760,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
   },
@@ -78,13 +78,13 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0841,
-   "titleNow": 0.0418,
+   "titleNow": 0.04245,
    "playoffWas": 0.53205,
-   "playoffNow": 0.3699,
-   "wins": 6.3699,
-   "titleOdds": 2160,
+   "playoffNow": 0.39005,
+   "wins": 6.39005,
+   "titleOdds": 2120,
    "titleOddsOpen": 1020,
-   "playoffOdds": 155
+   "playoffOdds": 140
   },
   {
    "uid": "997714306332491776",
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.5361,
    "playoffNow": 0,
-   "wins": 5.67885,
+   "wins": 5.68065,
    "titleOdds": null,
    "titleOddsOpen": 980,
    "playoffOdds": null
@@ -104,24 +104,24 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03605,
-   "titleNow": 0.03015,
+   "titleNow": 0.02985,
    "playoffWas": 0.3187,
-   "playoffNow": 0.6301,
-   "wins": 7.6301,
-   "titleOdds": 3030,
+   "playoffNow": 0.60995,
+   "wins": 7.60995,
+   "titleOdds": 3060,
    "titleOddsOpen": 2520,
-   "playoffOdds": -200
+   "playoffOdds": -185
   },
   {
    "uid": "1057211129820213248",
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1677,
-   "titleNow": 0.17475,
+   "titleNow": 0.1845,
    "playoffWas": 0.72,
    "playoffNow": 1,
-   "wins": 8.45085,
-   "titleOdds": 440,
+   "wins": 8.46605,
+   "titleOdds": 410,
    "titleOddsOpen": 460,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.11725,
-   "titleNow": 0.27195,
+   "titleNow": 0.2584,
    "playoffWas": 0.62185,
    "playoffNow": 1,
-   "wins": 8.54915,
-   "titleOdds": 250,
+   "wins": 8.53395,
+   "titleOdds": 270,
    "titleOddsOpen": 700,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.09825,
-   "titleNow": 0.1383,
+   "titleNow": 0.14035,
    "playoffWas": 0.56745,
    "playoffNow": 1,
-   "wins": 7.3463,
-   "titleOdds": 580,
+   "wins": 7.38145,
+   "titleOdds": 570,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
   },
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.36425,
    "playoffNow": 0,
-   "wins": 4.6537,
+   "wins": 4.61855,
    "titleOdds": null,
    "titleOddsOpen": 2000,
    "playoffOdds": null
@@ -195,6 +195,16 @@
    "players": [
     {
      "name": "Parker Washington",
+     "status": "Out"
+    }
+   ]
+  },
+  {
+   "manager": "edyun1",
+   "cost": 0.058356562840867765,
+   "players": [
+    {
+     "name": "Brock Bowers",
      "status": "Out"
     }
    ]
