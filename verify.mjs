@@ -10213,6 +10213,61 @@ group("Path to Playoffs: points + how realistic (chips, strips, chances)");
     check("chances: 1 only for walk-locked teams, and every walk-locked team is 1", !num.lockBad.length, num.lockBad.join());
     check("chances: seeded — two computations give identical numbers", num.same && num.draws === 40000, JSON.stringify({ same: num.same, draws: num.draws }));
   }
+{
+  // Synthetic week in flight: the real walk and lines, with the lines re-labelled as they would be mid-week
+  // (live line = pregame line, unless a game is marked under way or done). Chips must stay up until the week is final.
+  const wk = await pp.evaluate(async () => {
+    const D = window.__CCUBED, PS = window.__PATHS, PP = window.__PICTURE && window.__PICTURE.full;
+    if (!PS || !PS.remaining || !PS.remaining.length || new Set(PS.remaining.map(g => g[2])).size !== 1 || !PP) return { skip: "no single remaining week" };
+    const real = await D.pathLinesFor(PS);
+    if (!real) return { skip: "no lines" };
+    const wkNo = PS.remaining[0][2], rid = PS.teams.map(t => String(t.rid));
+    const base = { status: "live", games: PS.remaining.map(([a, b]) => ({ a: { rid: Number(rid[a]) }, b: { rid: Number(rid[b]) },
+      open: { expA: real.exp[a], expB: real.exp[b], sdA: real.sd[a], sdB: real.sd[b], pA: real.pA[PS.remaining.indexOf(PS.remaining.find(g => g[0] === a && g[1] === b))] },
+      now: null, started: false, settled: false })) };
+    base.games.forEach(g => { g.now = { ...g.open }; });
+    const savedLines = window.__LINES;
+    const run = async L => { window.__LINES = { week: wkNo, ...L }; try { const ln = await D.pathLinesFor(PS); const ch = ln ? await D.pathChances(PS, PP, ln, PS._det || await D.pathDetails(PS)) : null;
+      return { ok: !!ln, status: ln && ln.status, live: ln && ln.live, pA: ln && ln.pA.slice(), pIn: ch && ch.playoff.map(T => +T.pIn.toFixed(6)) }; } finally { window.__LINES = savedLines; } };
+    const clone = f => { const L = JSON.parse(JSON.stringify(base)); f(L); return L; };
+    const out = {};
+    out.pre = await run(clone(L => { L.status = "upcoming"; }));
+    // Every game under way, the live line = each side's score so far plus what's left (here: 40 + a bit of the pregame line).
+    out.underway = await run(clone(L => { L.games.forEach(g => { g.started = true; g.now = { expA: 40 + g.open.expA * 0.6, expB: 55 + g.open.expB * 0.6, sdA: g.open.sdA * 0.8, sdB: g.open.sdB * 0.8, pA: g.open.pA }; }); }));
+    out.finalWeek = await run(clone(L => { L.status = "final"; L.games.forEach(g => { g.settled = true; }); }));
+    // One game done (nothing left to play): the live line carries the final scores, and its result is fixed.
+    out.doneB = await run(clone(L => { const g = L.games[0]; g.started = true; g.settled = true; g.now = { expA: 101, expB: 120, sdA: 0, sdB: 0, pA: 0 }; }));
+    // Same game, an exact tie on points.
+    out.doneTie = await run(clone(L => { const g = L.games[0]; g.started = true; g.settled = true; g.now = { expA: 110, expB: 110, sdA: 0, sdB: 0, pA: 0.5 }; }));
+    // The cards themselves: render playoff + bye with the live lines in place.
+    let pfTxt = [];
+    window.__LINES = { week: wkNo, ...clone(L => { L.games.forEach(g => { g.started = true; }); }) };
+    try {
+      const det = PS._det || await D.pathDetails(PS);
+      await D.pathChancesFor(PS, PP);
+      pfTxt = [];
+      for (const mode of ["playoff", "bye"]) {
+        const host = document.createElement("div"); document.body.appendChild(host);
+        D.renderPaths(host, PS, PP, mode, det);
+        host.querySelectorAll(".pr-strip, .pr-p2, .pr-way, .pr-gauge, .pr-one, .pr-st").forEach(e => pfTxt.push((e.textContent + " " + (e.getAttribute("aria-label") || "")).replace(/\s+/g, " ")));
+        out["dom_" + mode] = { strips: host.querySelectorAll(".pr-strip .rc[data-pips]").length, pr: host.querySelectorAll('.rc[data-pips], [class^="pr-"], [class*=" pr-"]').length };
+        host.remove();
+      }
+    } finally { window.__LINES = savedLines; }
+    // Points for to two decimals in the new text.
+    out.pf = { twoDp: pfTxt.filter(t => /\d,\d{3}\.\d\d\b|\(\+\d+\.\d\d\)/.test(t)).length, oneDp: pfTxt.filter(t => /\d,\d{3}\.\d(?!\d)|\(\+\d+\.\d\)/.test(t)).map(t => t.slice(0, 80)), both: pfTxt.filter(t => /Both this and its own/.test(t)).length, n: pfTxt.length };
+    return out;
+  });
+  if (!wk.skip) {
+    if (wk.pf) {
+    check("points for in the new text: two decimals (1,680.60, +169.48), none left at one decimal", wk.pf.twoDp > 0 && !wk.pf.oneDp.length, JSON.stringify(wk.pf));
+    check("no \"Both this and its own …\" wording in the new text", wk.pf.both === 0, String(wk.pf.both));
+  }
+    check("synthetic: a week in flight with every game under way keeps the chances (live lines used)", wk.underway.ok && wk.pre.ok && wk.underway.live.every(Boolean) && wk.underway.pIn.some(Number.isFinite), JSON.stringify({ live: wk.underway.live, pIn: wk.underway.pIn }));
+    check("synthetic: mid-week live lines → realism strips render on the playoff and bye cards", wk.dom_playoff && wk.dom_bye && wk.dom_playoff.strips > 0 && wk.dom_bye.strips > 0, JSON.stringify({ playoff: wk.dom_playoff, bye: wk.dom_bye }));
+    check("synthetic: the week final → no chances (today's rendering)", wk.finalWeek.ok === false, JSON.stringify(wk.finalWeek));
+    check("synthetic: a game done mid-week keeps its actual result — B ahead 120–101 → pA 0; an exact tie → 0.5", wk.doneB.ok && wk.doneB.pA[0] === 0 && wk.doneTie.ok && wk.doneTie.pA[0] === 0.5, JSON.stringify({ b: wk.doneB.pA, tie: wk.doneTie.pA }));
+  }
   await pctx.close();
 }
 {
@@ -10239,6 +10294,7 @@ group("Path to Playoffs: points + how realistic (chips, strips, chances)");
   });
   check("synthetic: remaining games span two weeks → no lines, no chances, no pr- node", syn.twoWeeks.lines && syn.twoWeeks.ch && syn.twoWeeks.pr === 0 && syn.twoWeeks.rows === 6, JSON.stringify(syn.twoWeeks));
   check("synthetic: no game line for the remaining games → no chances, no pr- node", syn.noLines.lines && syn.noLines.ch && syn.noLines.pr === 0 && syn.noLines.rows === 6, JSON.stringify(syn.noLines));
+}
 }
 } catch (e) {
   check(`group ran to completion: ${"Path to Playoffs: points + how realistic"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));

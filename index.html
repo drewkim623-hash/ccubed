@@ -13702,18 +13702,20 @@ function rcChip(p, locked = false) {
   return `<span class="rc ${b.key}" data-pips="${b.pips}"><span class="pips" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(k => `<i${k < b.pips ? ` class="on"` : ""}></i>`).join("")}</span>${b.word}</span>`;
 }
 const prPct = (p, locked = false) => `<b class="pr-p" data-chance>${fmtChance(p, locked)}</b>`;
-const prPF = x => x.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const prPF = x => x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const PR_NUMW = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const prNum = n => PR_NUMW[n] || String(n);
 const PATH_DRAWS = 40000, PATH_DRAW_SEED = 20261214;
 
 /**
- * This week's pregame game lines for the walk's remaining games, by team index:
- * each team's expected score and sd, and each game's win chance for its
- * first-named side. Null unless every remaining game is in one week, that week
- * hasn't started scoring, and every game has a line — the Game Lines tab's
- * window.__LINES, or the same gameLinesData built here off the page's own race
- * data when that tab hasn't been opened (no new requests).
+ * This week's game lines for the walk's remaining games, by team index: each
+ * team's expected score and sd, and each game's win chance for its first-named
+ * side. Null unless every remaining game is in one week, the week isn't final,
+ * and every game has a line — the Game Lines tab's window.__LINES, or the same
+ * gameLinesData built here off the page's own race data when that tab hasn't
+ * been opened (no new requests). While the week is being played, a game under
+ * way uses its live line (scored so far plus what's left) and a game not yet
+ * started its pregame line; once the week is final the chances go away.
  */
 async function pathLinesFor(PS) {
   if (!PS || !PS.remaining || !PS.remaining.length || !PS.teams) return null;
@@ -13723,20 +13725,25 @@ async function pathLinesFor(PS) {
   if (!L || L.week !== wk) {
     try { L = gameLinesData(await raceDataOnce(), null); } catch (e) { console.warn("path lines", e); L = null; }
   }
-  if (!L || L.week !== wk || L.status !== "upcoming" || !L.games || !L.games.length) return null;
+  if (!L || L.week !== wk || L.status === "final" || !L.games || !L.games.length) return null;
   const N = PS.teams.length, rid = PS.teams.map(t => String(t.rid));
-  const exp = new Float64Array(N), sd = new Float64Array(N), pA = [];
+  const exp = new Float64Array(N), sd = new Float64Array(N), pA = [], live = [];
   for (const [a, b] of PS.remaining) {
     const G = L.games.find(x => (String(x.a.rid) === rid[a] && String(x.b.rid) === rid[b]) || (String(x.a.rid) === rid[b] && String(x.b.rid) === rid[a]));
-    const ln = G && !G.started ? G.open : null;
-    if (!ln || !isFinite(ln.expA) || !isFinite(ln.expB) || !(ln.sdA > 0) || !(ln.sdB > 0) || !isFinite(ln.pA)) return null;
+    // A game under way (or individually final while the week goes on): its live line. Otherwise the pregame line.
+    const useNow = !!(G && (G.started || G.settled) && G.now);
+    const ln = G ? (useNow ? G.now : G.open) : null;
+    live.push(useNow);
+    if (!ln || !isFinite(ln.expA) || !isFinite(ln.expB) || !isFinite(ln.sdA) || !isFinite(ln.sdB) || ln.sdA < 0 || ln.sdB < 0 || !isFinite(ln.pA)) return null;
     const fwd = String(G.a.rid) === rid[a];
     exp[a] = fwd ? ln.expA : ln.expB; sd[a] = fwd ? ln.sdA : ln.sdB;
     exp[b] = fwd ? ln.expB : ln.expA; sd[b] = fwd ? ln.sdB : ln.sdA;
     pA.push(fwd ? ln.pA : 1 - ln.pA);
   }
+  // A game with nothing left to play keeps its result in the draws (below); if it's an exact tie, each side gets half, as the walk does.
+  PS.remaining.forEach(([a, b], g) => { if (live[g] && !(sd[a] > 0 || sd[b] > 0)) pA[g] = exp[a] > exp[b] ? 1 : exp[b] > exp[a] ? 0 : 0.5; });
   const r6 = x => Math.round(x * 1e6) / 1e6;
-  return { week: wk, exp, sd, pA, key: JSON.stringify([wk, [...exp].map(r6), [...sd].map(r6), pA.map(r6)]) };
+  return { week: wk, exp, sd, pA, status: L.status, live, key: JSON.stringify([wk, [...exp].map(r6), [...sd].map(r6), pA.map(r6)]) };
 }
 
 /**
@@ -13771,12 +13778,19 @@ async function pathChances(PS, PP, lines, det) {
   const rand = rng(PATH_DRAW_SEED), gau = gaussFrom(rand);
   const S = new Float32Array(D * N), Mo = new Uint32Array(D), IN = keys.map(() => new Uint32Array(D));
   const pf = new Float64Array(N), idx = [...Array(N).keys()];
+  const LIVEd = rem.map((_, g) => !!(lines.live && lines.live[g]));
   for (let d = 0; d < D; d++) {
     if (d && !(d % 4000)) await new Promise(r => setTimeout(r, 0));
     const o = d * N;
     for (const i of playing) S[o + i] = gau(exp[i], sd[i]);
     let m = 0;
-    for (let g = 0; g < R; g++) if (S[o + rem[g][0]] > S[o + rem[g][1]]) m |= 1 << g;
+    for (let g = 0; g < R; g++) {
+      // A game with nothing left to play keeps its actual result (a tie counts for neither side, as in the walk);
+      // every other game goes to the higher drawn score.
+      const a = rem[g][0], b = rem[g][1];
+      if (LIVEd[g] && !(sd[a] > 0 || sd[b] > 0)) { if (exp[a] > exp[b]) m |= 1 << g; }
+      else if (S[o + a] > S[o + b]) m |= 1 << g;
+    }
     Mo[d] = m;
     if (!anyPts[m]) continue;
     for (let i = 0; i < N; i++) pf[i] = pf0[i] + S[o + i];
@@ -13939,7 +13953,7 @@ function prGaugeHTML(g, nm, tone, caption) {
   const pl = cl((g.proj - lo) / (hi - lo) * 100), nl = cl((g.need - lo) / (hi - lo) * 100);
   // Each label hangs off its marker toward the middle, on its own row: no overlap, no overflow.
   const lab = (cls, at, txt) => `<span class="pr-gl ${cls} ${at > 50 ? "l" : "r"}" style="left:${at.toFixed(1)}%">${txt}</span>`;
-  const sg = v => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(1)}`;
+  const sg = v => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(2)}`;
   const A = esc(nm(g.lead)), Bn = esc(nm(g.trail));
   return `<div class="pr-gauge ${tone}" role="img" aria-label="${Bn}'s score minus ${A}'s this week: projected ${sg(g.proj)}; ${Bn} needs ${sg(g.need)} or more; ${fmtChance(g.alone)} on its own.">
     <div class="pr-gtop" aria-hidden="true">${lab("proj", pl, `proj ${sg(g.proj)}`)}${lab("need", nl, `${Bn} needs ${sg(g.need)}${off ? " ›" : ""}`)}</div>
@@ -13997,20 +14011,20 @@ function prWayHTML(w, CX, i, PS, letter) {
   const spread = g ? `more than three times one game's margin spread (±${g.sdM.toFixed(1)})` : "";
   let need = "";
   if (g) {
-    const lead = `${b(g.lead)} leads ${g.lead === i ? plain(g.r) : plain(i)} <b>${prPF(pf0[g.lead])}–${prPF(pf0[g.trail])}</b> (+${g.need.toFixed(1)})`;
+    const lead = `${b(g.lead)} leads ${g.lead === i ? plain(g.r) : plain(i)} <b>${prPF(pf0[g.lead])}–${prPF(pf0[g.trail])}</b> (+${g.need.toFixed(2)})`;
     if (w.settled === "holds") need = `${lead}, and beating them only adds to that: it can't be overturned.`;
     else if (w.settled === "lost") need = `${lead}, and losing to them only adds to that: no way through on points.`;
     else if (!g.reach && g.lead === i) need = `${lead} — ${spread}, so it holds.`;
     else if (!g.reach) need = `${lead} — ${spread}, so ${plain(i)} can't realistically catch up.`;
-    else if (g.lead === i) need = `${lead}. It holds ${bye ? "the bye" : "the spot"} on points unless ${plain(g.r)} outscores it by <b>${g.need.toFixed(1)}+</b> this week.`;
-    else need = `${lead}, so ${b(i)} needs to outscore ${plain(g.r)} by <b>${g.need.toFixed(1)}+</b> this week.`;
+    else if (g.lead === i) need = `${lead}. It holds ${bye ? "the bye" : "the spot"} on points unless ${plain(g.r)} outscores it by <b>${g.need.toFixed(2)}+</b> this week.`;
+    else need = `${lead}, so ${b(i)} needs to outscore ${plain(g.r)} by <b>${g.need.toFixed(2)}+</b> this week.`;
   }
   // Anyone else level and far away on points, said from the team's side.
   const far = w.far.map(j => pf0[j] > pf0[i] ? `${plain(j)} is ${prPF(pf0[j] - pf0[i])} ahead of ${plain(i)} on points for: out of ${plain(i)}'s reach.`
     : `${plain(i)} is ${prPF(pf0[i] - pf0[j])} ahead of ${plain(j)} on points for: out of ${plain(j)}'s reach.`).join(" ");
   const showGauge = g && !w.settled;
   const cap = !showGauge ? "" : g.need > 90
-    ? `Off the scale: ${plain(g.trail)} would need a ${Math.round(g.need)}-point swing in one week.`
+    ? `Off the scale: ${plain(g.trail)} would need a ${prPF(g.need)}-point swing in one week.`
     : g.trail === i ? `On its own that's ${prPct(g.alone)}. Given the results above it's ${prPct(g.given)}${g.given > g.alone + 0.05 ? ": winning those games usually takes a big score" : ""}.`
     : `${plain(g.r)} does that ${prPct(g.alone)} of the time on its own.`;
   const gauge = showGauge ? prGaugeHTML(g, nm, g.trail === i ? "good" : "bad", cap) : "";
@@ -14085,7 +14099,7 @@ function prStripText(t, tier, T, CX, PS) {
     if (pl < 0.02) {
       const sw = waysOf(loss).filter(z => !z.w.dead && z.w.gauge && z.w.gauge.trail === i).map(z => z.w.gauge.need);
       const save = sw.length ? `; only a <b>${Math.round(Math.min(...sw))}-point</b> swing in one week would save it` : "";
-      return dead ? `Win and ${what}. Lose and ${plain(dead.w.gauge.r)} takes the points-for tiebreak (+${dead.w.gauge.need.toFixed(1)})${save}.`
+      return dead ? `Win and ${what}. Lose and ${plain(dead.w.gauge.r)} takes the points-for tiebreak (+${dead.w.gauge.need.toFixed(2)})${save}.`
         : `Win and ${what}; a loss all but ends it${save}.`;
     }
     const outMass = loss.reduce((s, o) => s + o.LS.pL - o.LS.yL - o.LS.qL, 0), sw = swing(loss);
@@ -14101,11 +14115,11 @@ function prStripText(t, tier, T, CX, PS) {
     const res = o.x.wins === n && n === 1 && opp != null ? `a win over ${plain(opp)}` : `${prNum(n)} result${n === 1 ? "" : "s"}`;
     const g = w.gauge;
     if (!g) return `Needs ${res}, then points for.`;
-    if (w.settled === "holds" && g.r === opp && o.x.wins === n) return `Needs a win over ${plain(opp)}, which also wins it the points-for tiebreak with them (+${g.need.toFixed(1)}).`;
-    if (w.settled === "holds" || (g.lead === i && w.sure)) return `Needs ${res}; then it already wins the points-for tiebreak with ${plain(g.r)} (+${g.need.toFixed(1)}).`;
-    if (!g.reach) return `Needs ${res} and a <b>${Math.round(g.need)}-point</b> swing in one week.`;
-    return g.lead === i ? `Needs ${res}, then to stay ahead of ${plain(g.r)} on points (+${g.need.toFixed(1)}).`
-      : `Needs ${res}, then to outscore ${plain(g.r)} by <b>${g.need.toFixed(1)}+</b>.`;
+    if (w.settled === "holds" && g.r === opp && o.x.wins === n) return `Needs a win over ${plain(opp)}, which also wins it the points-for tiebreak with them (+${g.need.toFixed(2)}).`;
+    if (w.settled === "holds" || (g.lead === i && w.sure)) return `Needs ${res}; then it already wins the points-for tiebreak with ${plain(g.r)} (+${g.need.toFixed(2)}).`;
+    if (!g.reach) return `Needs ${res} and a <b>${prPF(g.need)}-point</b> swing in one week.`;
+    return g.lead === i ? `Needs ${res}, then to stay ahead of ${plain(g.r)} on points (+${g.need.toFixed(2)}).`
+      : `Needs ${res}, then to outscore ${plain(g.r)} by <b>${g.need.toFixed(2)}+</b>.`;
   }
   const pw = pOf(win), pl = pOf(loss);
   if (loss.length && pl === 0) return `Needs a win and help: <b>${fmtChance(pw)}</b> if it wins; a loss ends it.`;
