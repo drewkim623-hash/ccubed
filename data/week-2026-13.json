@@ -2,11 +2,11 @@
  "_comment": "Written by build-week.mjs in GitHub Actions. The weekly writing job reads this instead of calling Sleeper, which it cannot reach. Everything is already resolved to manager and player names — no ids need looking up.",
  "season": "2026",
  "week": 13,
- "generated": "2026-12-08T05:36:46.507Z",
- "generated_at": "2026-12-08T05:36:46.507Z",
+ "generated": "2026-12-08T11:08:37.039Z",
+ "generated_at": "2026-12-08T11:08:37.039Z",
  "final": true,
  "standings_through_week": 13,
- "standings_folded": true,
+ "standings_folded": false,
  "league": {
   "id": "1387595114829864960",
   "name": "C Cubed",
@@ -1139,7 +1139,7 @@
    "losses": 5,
    "ties": 0,
    "points_for": 1844.88,
-   "points_against": 1586.37,
+   "points_against": 1586.38,
    "waiver_budget_used": 0
   },
   {

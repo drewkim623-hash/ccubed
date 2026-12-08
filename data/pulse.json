@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-08T05:36:49.618Z",
- "at": 1796708209618,
+ "generated": "2026-12-08T11:08:39.722Z",
+ "at": 1796728119722,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -9,19 +9,19 @@
  "standings": [
   {
    "manager": "asierbelay",
-   "wins": 8,
+   "wins": 9,
    "losses": 4,
-   "points_for": 1682.94,
-   "points_against": 1480.04,
+   "points_for": 1810.74,
+   "points_against": 1605.7,
    "faab_spent": 25,
    "starters_hurt": []
   },
   {
    "manager": "tonypng",
-   "wins": 7,
+   "wins": 8,
    "losses": 5,
-   "points_for": 1743.44,
-   "points_against": 1490.99,
+   "points_for": 1844.88,
+   "points_against": 1586.38,
    "faab_spent": 0,
    "starters_hurt": [
     "Keenan Allen (Questionable)"
@@ -29,32 +29,21 @@
   },
   {
    "manager": "Lee284",
-   "wins": 7,
+   "wins": 8,
    "losses": 5,
-   "points_for": 1668.62,
-   "points_against": 1516.14,
+   "points_for": 1830.44,
+   "points_against": 1652.94,
    "faab_spent": 1,
    "starters_hurt": [
     "Quinshon Judkins (Questionable)"
    ]
   },
   {
-   "manager": "jiddyyyyyy",
-   "wins": 7,
-   "losses": 5,
-   "points_for": 1569.72,
-   "points_against": 1505.34,
-   "faab_spent": 40,
-   "starters_hurt": [
-    "Jahmyr Gibbs (Questionable)"
-   ]
-  },
-  {
    "manager": "saiky7",
-   "wins": 7,
+   "wins": 8,
    "losses": 5,
-   "points_for": 1554.04,
-   "points_against": 1589.44,
+   "points_for": 1679.46,
+   "points_against": 1655.7,
    "faab_spent": 59,
    "starters_hurt": [
     "Kyren Williams (Questionable)",
@@ -63,11 +52,22 @@
    ]
   },
   {
+   "manager": "jiddyyyyyy",
+   "wins": 7,
+   "losses": 6,
+   "points_for": 1706.52,
+   "points_against": 1667.16,
+   "faab_spent": 40,
+   "starters_hurt": [
+    "Jahmyr Gibbs (Questionable)"
+   ]
+  },
+  {
    "manager": "jjnhwg",
    "wins": 7,
-   "losses": 5,
-   "points_for": 1444.86,
-   "points_against": 1471.24,
+   "losses": 6,
+   "points_for": 1511.12,
+   "points_against": 1596.66,
    "faab_spent": 1,
    "starters_hurt": [
     "Caleb Williams (Questionable)",
@@ -77,9 +77,9 @@
   {
    "manager": "nikhil1123",
    "wins": 6,
-   "losses": 6,
-   "points_for": 1564.5,
-   "points_against": 1546.58,
+   "losses": 7,
+   "points_for": 1680.6,
+   "points_against": 1670.36,
    "faab_spent": 67,
    "starters_hurt": [
     "Jayden Daniels (Out)",
@@ -88,51 +88,51 @@
    ]
   },
   {
-   "manager": "drewkim",
-   "wins": 5,
+   "manager": "bigmoneyjos",
+   "wins": 6,
    "losses": 7,
-   "points_for": 1472,
-   "points_against": 1593.34,
-   "faab_spent": 20,
+   "points_for": 1529.92,
+   "points_against": 1625.82,
+   "faab_spent": 58,
    "starters_hurt": []
   },
   {
-   "manager": "bigmoneyjos",
+   "manager": "yojarshh",
    "wins": 5,
-   "losses": 7,
-   "points_for": 1422.3,
-   "points_against": 1529.94,
-   "faab_spent": 58,
+   "losses": 8,
+   "points_for": 1575.5,
+   "points_against": 1669.48,
+   "faab_spent": 50,
+   "starters_hurt": [
+    "Tank Dell (Questionable)"
+   ]
+  },
+  {
+   "manager": "drewkim",
+   "wins": 5,
+   "losses": 8,
+   "points_for": 1567.88,
+   "points_against": 1700.96,
+   "faab_spent": 20,
    "starters_hurt": []
   },
   {
    "manager": "andychoe03",
    "wins": 5,
-   "losses": 7,
-   "points_for": 1391.56,
-   "points_against": 1456.74,
+   "losses": 8,
+   "points_for": 1517.22,
+   "points_against": 1584.54,
    "faab_spent": 63,
    "starters_hurt": []
   },
   {
    "manager": "edyun1",
    "wins": 4,
-   "losses": 8,
-   "points_for": 1426.5,
-   "points_against": 1659.02,
+   "losses": 9,
+   "points_for": 1521.88,
+   "points_against": 1760.46,
    "faab_spent": 12,
    "starters_hurt": []
-  },
-  {
-   "manager": "yojarshh",
-   "wins": 4,
-   "losses": 8,
-   "points_for": 1451.72,
-   "points_against": 1553.38,
-   "faab_spent": 50,
-   "starters_hurt": [
-    "Tank Dell (Questionable)"
-   ]
   }
  ],
  "this_week": [
