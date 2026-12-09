@@ -2,8 +2,8 @@
  "_comment": "Written by build-week.mjs in GitHub Actions. The weekly writing job reads this instead of calling Sleeper, which it cannot reach. Everything is already resolved to manager and player names — no ids need looking up.",
  "season": "2026",
  "week": 13,
- "generated": "2026-12-08T11:08:37.039Z",
- "generated_at": "2026-12-08T11:08:37.039Z",
+ "generated": "2026-12-09T11:10:37.864Z",
+ "generated_at": "2026-12-09T11:10:37.864Z",
  "final": true,
  "standings_through_week": 13,
  "standings_folded": false,
@@ -1151,7 +1151,7 @@
    "ties": 0,
    "points_for": 1830.44,
    "points_against": 1652.94,
-   "waiver_budget_used": 1
+   "waiver_budget_used": 31
   },
   {
    "manager": "saiky7",
@@ -1162,7 +1162,7 @@
    "ties": 0,
    "points_for": 1679.46,
    "points_against": 1655.7,
-   "waiver_budget_used": 59
+   "waiver_budget_used": 66
   },
   {
    "manager": "jiddyyyyyy",
@@ -1184,7 +1184,7 @@
    "ties": 0,
    "points_for": 1511.12,
    "points_against": 1596.66,
-   "waiver_budget_used": 1
+   "waiver_budget_used": 36
   },
   {
    "manager": "nikhil1123",
@@ -1206,7 +1206,7 @@
    "ties": 0,
    "points_for": 1529.92,
    "points_against": 1625.82,
-   "waiver_budget_used": 58
+   "waiver_budget_used": 83
   },
   {
    "manager": "yojarshh",
@@ -1254,6 +1254,204 @@
   }
  ],
  "transactions": [
+  {
+   "type": "free_agent",
+   "managers": [
+    "bigmoneyjos"
+   ],
+   "adds": [],
+   "drops": [
+    {
+     "name": "TreVeyon Henderson",
+     "pos": "RB",
+     "team": "NE",
+     "from": "bigmoneyjos"
+    }
+   ],
+   "faab": null,
+   "picks": []
+  },
+  {
+   "type": "free_agent",
+   "managers": [
+    "bigmoneyjos"
+   ],
+   "adds": [],
+   "drops": [
+    {
+     "name": "New England Patriots",
+     "pos": "DEF",
+     "team": "NE",
+     "from": "bigmoneyjos"
+    }
+   ],
+   "faab": null,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "bigmoneyjos"
+   ],
+   "adds": [
+    {
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "team": "DET",
+     "to": "bigmoneyjos"
+    }
+   ],
+   "drops": [
+    {
+     "name": "A.J. Brown",
+     "pos": "WR",
+     "team": "NE",
+     "from": "bigmoneyjos"
+    }
+   ],
+   "faab": 25,
+   "picks": []
+  },
+  {
+   "type": "free_agent",
+   "managers": [
+    "yojarshh"
+   ],
+   "adds": [],
+   "drops": [
+    {
+     "name": "Romeo Doubs",
+     "pos": "WR",
+     "team": "NE",
+     "from": "yojarshh"
+    }
+   ],
+   "faab": null,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "jjnhwg"
+   ],
+   "adds": [
+    {
+     "name": "Pat Bryant",
+     "pos": "WR",
+     "team": "DEN",
+     "to": "jjnhwg"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Sean Tucker",
+     "pos": "RB",
+     "team": "TB",
+     "from": "jjnhwg"
+    }
+   ],
+   "faab": 35,
+   "picks": []
+  },
+  {
+   "type": "free_agent",
+   "managers": [
+    "edyun1"
+   ],
+   "adds": [],
+   "drops": [
+    {
+     "name": "Kaelon Black",
+     "pos": "RB",
+     "team": "SF",
+     "from": "edyun1"
+    }
+   ],
+   "faab": null,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "Lee284"
+   ],
+   "adds": [
+    {
+     "name": "Cade Otton",
+     "pos": "TE",
+     "team": "TB",
+     "to": "Lee284"
+    }
+   ],
+   "drops": [],
+   "faab": 30,
+   "picks": []
+  },
+  {
+   "type": "free_agent",
+   "managers": [
+    "Lee284"
+   ],
+   "adds": [],
+   "drops": [
+    {
+     "name": "Cairo Santos",
+     "pos": "K",
+     "team": "CHI",
+     "from": "Lee284"
+    }
+   ],
+   "faab": null,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "saiky7"
+   ],
+   "adds": [
+    {
+     "name": "Cleveland Browns",
+     "pos": "DEF",
+     "team": "CLE",
+     "to": "saiky7"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Green Bay Packers",
+     "pos": "DEF",
+     "team": "GB",
+     "from": "saiky7"
+    }
+   ],
+   "faab": 7,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "saiky7"
+   ],
+   "adds": [
+    {
+     "name": "Matt Gay",
+     "pos": "K",
+     "team": "LV",
+     "to": "saiky7"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Brandon McManus",
+     "pos": "K",
+     "team": "LAR",
+     "from": "saiky7"
+    }
+   ],
+   "faab": 0,
+   "picks": []
+  },
   {
    "type": "free_agent",
    "managers": [
