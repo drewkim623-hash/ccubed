@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-09T11:11:13.188Z",
- "at": 1796814673188,
+ "generated": "2026-12-09T14:29:55.270Z",
+ "at": 1796826595270,
  "season": "2026",
  "week": 14,
  "liveWeek": null,
@@ -13,10 +13,10 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12705,
-   "titleNow": 0.22305,
+   "titleNow": 0.22315,
    "playoffWas": 0.6417,
    "playoffNow": 1,
-   "wins": 9.4248,
+   "wins": 9.4246,
    "titleOdds": 320,
    "titleOddsOpen": 640,
    "playoffOdds": -19900
@@ -29,7 +29,7 @@
    "titleNow": 0,
    "playoffWas": 0.4198,
    "playoffNow": 0,
-   "wins": 6.5752,
+   "wins": 6.5754,
    "titleOdds": null,
    "titleOddsOpen": 1530,
    "playoffOdds": null
@@ -42,7 +42,7 @@
    "titleNow": 0,
    "playoffWas": 0.3636,
    "playoffNow": 0,
-   "wins": 5.3772,
+   "wins": 5.37805,
    "titleOdds": null,
    "titleOddsOpen": 2080,
    "playoffOdds": null
@@ -55,7 +55,7 @@
    "titleNow": 0,
    "playoffWas": 0.3452,
    "playoffNow": 0,
-   "wins": 5.6228,
+   "wins": 5.62195,
    "titleOdds": null,
    "titleOddsOpen": 2390,
    "playoffOdds": null
@@ -65,10 +65,10 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09825,
-   "titleNow": 0.1131,
+   "titleNow": 0.11315,
    "playoffWas": 0.5693,
    "playoffNow": 1,
-   "wins": 8.48605,
+   "wins": 8.4867,
    "titleOdds": 730,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0841,
-   "titleNow": 0.0374,
+   "titleNow": 0.03755,
    "playoffWas": 0.53205,
-   "playoffNow": 0.42075,
-   "wins": 6.42075,
-   "titleOdds": 2420,
+   "playoffNow": 0.42125,
+   "wins": 6.42125,
+   "titleOdds": 2410,
    "titleOddsOpen": 1020,
    "playoffOdds": 125
   },
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.5361,
    "playoffNow": 0,
-   "wins": 5.51395,
+   "wins": 5.5133,
    "titleOdds": null,
    "titleOddsOpen": 980,
    "playoffOdds": null
@@ -106,8 +106,8 @@
    "titleWas": 0.03605,
    "titleNow": 0.0245,
    "playoffWas": 0.3187,
-   "playoffNow": 0.57925,
-   "wins": 7.57925,
+   "playoffNow": 0.57875,
+   "wins": 7.57875,
    "titleOdds": 3750,
    "titleOddsOpen": 2520,
    "playoffOdds": -160
@@ -117,10 +117,10 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1677,
-   "titleNow": 0.2649,
+   "titleNow": 0.26465,
    "playoffWas": 0.72,
    "playoffNow": 1,
-   "wins": 8.54275,
+   "wins": 8.54255,
    "titleOdds": 260,
    "titleOddsOpen": 460,
    "playoffOdds": -19900
@@ -130,10 +130,10 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.11725,
-   "titleNow": 0.217,
+   "titleNow": 0.21715,
    "playoffWas": 0.62185,
    "playoffNow": 1,
-   "wins": 8.45725,
+   "wins": 8.45745,
    "titleOdds": 330,
    "titleOddsOpen": 700,
    "playoffOdds": -19900
@@ -143,10 +143,10 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.09825,
-   "titleNow": 0.12005,
+   "titleNow": 0.11985,
    "playoffWas": 0.56745,
    "playoffNow": 1,
-   "wins": 7.361,
+   "wins": 7.3602,
    "titleOdds": 690,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.36425,
    "playoffNow": 0,
-   "wins": 4.639,
+   "wins": 4.6398,
    "titleOdds": null,
    "titleOddsOpen": 2000,
    "playoffOdds": null
@@ -197,7 +197,7 @@
   },
   {
    "manager": "jjnhwg",
-   "cost": 0.017765797168633912,
+   "cost": 0.01813604594019036,
    "players": [
     {
      "name": "Caleb Williams",
@@ -250,6 +250,14 @@
  "nfl": null,
  "articles": [
   {
+   "slug": "uzzz-uzz-uzz-paid-35-for-jugs-castoff-and-jug-paid-30-for-uzzz-uzz-uzzs",
+   "kicker": "2026 · week 14",
+   "headline": "Uzzz Uzz Uzz Paid $35 for Jug's Castoff, and Jug Paid $30 for Uzzz Uzz Uzz's",
+   "dek": "The waiver run after week 13 moved $97 on four paid claims, the most of any week. Uzzz uzz uzz (jjnhwg), 57.925 percent to make the playoffs, paid $35 for a receiver Jug (Lee284) once dropped, and Jug paid $30 for a tight end jjnhwg once dropped.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-09"
+  },
+  {
    "slug": "five-teams-are-at-100-percent-and-the-two-splitting-the-last-spot-meet-in-week-14",
    "kicker": "2026 · week 13",
    "headline": "Five Teams Are at 100 Percent, and the Two Splitting the Last Spot Meet in Week 14",
@@ -264,14 +272,6 @@
    "dek": "Uzzz uzz uzz (jjnhwg) has gained 46.67 points of playoff chance since Nov 25, to 77.935 percent, and is the 68.98 percent favorite against yerra x ecj (saiky7), at 76.265, which has scored 109.18 more points. n² (nikhil1123) lost 23.125.",
    "byline": "C Cubed desk",
    "date": "2026-12-05"
-  },
-  {
-   "slug": "ab-x-b-paid-its-first-faab-dollars-25-for-a-receiver-nobody-has-started",
-   "kicker": "2026 · week 13",
-   "headline": "AB x B Paid Its First FAAB Dollars, $25 for a Receiver Nobody Has Started",
-   "dek": "AB x B (asierbelay), 8-4 and at 100 percent to make the playoffs on the board, spent $25 on Malachi Fields and dropped Ja'Kobi Lane, then took Cam Ward for $0 from the team it plays in week 13. Tshough (tonypng) is the one team that has not spent a dollar.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-02"
   }
  ]
 }
