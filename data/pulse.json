@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-09T06:27:31.768Z",
- "at": 1796797651768,
+ "generated": "2026-12-09T08:21:59.119Z",
+ "at": 1796804519119,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -23,9 +23,7 @@
    "points_for": 1844.88,
    "points_against": 1586.38,
    "faab_spent": 0,
-   "starters_hurt": [
-    "Keenan Allen (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "Lee284",
@@ -33,10 +31,9 @@
    "losses": 5,
    "points_for": 1830.44,
    "points_against": 1652.94,
-   "faab_spent": 1,
+   "faab_spent": 31,
    "starters_hurt": [
-    "Javonte Williams (Questionable)",
-    "Quinshon Judkins (Questionable)"
+    "Javonte Williams (Questionable)"
    ]
   },
   {
@@ -45,11 +42,8 @@
    "losses": 5,
    "points_for": 1679.46,
    "points_against": 1655.7,
-   "faab_spent": 59,
-   "starters_hurt": [
-    "Drake London (Questionable)",
-    "Matthew Golden (Questionable)"
-   ]
+   "faab_spent": 66,
+   "starters_hurt": []
   },
   {
    "manager": "jiddyyyyyy",
@@ -68,7 +62,7 @@
    "losses": 6,
    "points_for": 1511.12,
    "points_against": 1596.66,
-   "faab_spent": 1,
+   "faab_spent": 36,
    "starters_hurt": [
     "Caleb Williams (Questionable)"
    ]
@@ -81,10 +75,9 @@
    "points_against": 1670.36,
    "faab_spent": 67,
    "starters_hurt": [
-    "Jayden Daniels (Out)",
+    "Jayden Daniels (Questionable)",
     "Ollie Gordon II (Questionable)",
-    "Jameson Williams (Questionable)",
-    "Tee Higgins (Out)"
+    "Tee Higgins (Questionable)"
    ]
   },
   {
@@ -93,8 +86,10 @@
    "losses": 7,
    "points_for": 1529.92,
    "points_against": 1625.82,
-   "faab_spent": 58,
-   "starters_hurt": []
+   "faab_spent": 83,
+   "starters_hurt": [
+    "Rico Dowdle (Questionable)"
+   ]
   },
   {
    "manager": "yojarshh",
@@ -122,7 +117,7 @@
    "points_against": 1584.54,
    "faab_spent": 63,
    "starters_hurt": [
-    "Parker Washington (Out)"
+    "Parker Washington (Questionable)"
    ]
   },
   {
@@ -133,7 +128,7 @@
    "points_against": 1760.46,
    "faab_spent": 12,
    "starters_hurt": [
-    "Brock Bowers (Out)"
+    "Brock Bowers (Questionable)"
    ]
   }
  ],
@@ -159,7 +154,7 @@
    "b": {
     "manager": "saiky7",
     "points": 0,
-    "startersLeftToPlay": 10
+    "startersLeftToPlay": 9
    }
   },
   {
@@ -212,6 +207,107 @@
   }
  ],
  "trades": [],
- "waivers": [],
- "free_agent_moves": 22
+ "waivers": [
+  {
+   "week": 13,
+   "type": "waiver",
+   "managers": [
+    "jjnhwg"
+   ],
+   "adds": [
+    {
+     "name": "Pat Bryant",
+     "pos": "WR",
+     "team": "DEN",
+     "status": null,
+     "to": "jjnhwg"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Sean Tucker",
+     "pos": "RB",
+     "team": "TB",
+     "status": null,
+     "from": "jjnhwg"
+    }
+   ],
+   "faab": 35,
+   "picks": []
+  },
+  {
+   "week": 13,
+   "type": "waiver",
+   "managers": [
+    "Lee284"
+   ],
+   "adds": [
+    {
+     "name": "Cade Otton",
+     "pos": "TE",
+     "team": "TB",
+     "status": null,
+     "to": "Lee284"
+    }
+   ],
+   "drops": [],
+   "faab": 30,
+   "picks": []
+  },
+  {
+   "week": 13,
+   "type": "waiver",
+   "managers": [
+    "bigmoneyjos"
+   ],
+   "adds": [
+    {
+     "name": "Sione Vaki",
+     "pos": "RB",
+     "team": "DET",
+     "status": null,
+     "to": "bigmoneyjos"
+    }
+   ],
+   "drops": [
+    {
+     "name": "A.J. Brown",
+     "pos": "WR",
+     "team": "NE",
+     "status": "IR",
+     "from": "bigmoneyjos"
+    }
+   ],
+   "faab": 25,
+   "picks": []
+  },
+  {
+   "week": 13,
+   "type": "waiver",
+   "managers": [
+    "saiky7"
+   ],
+   "adds": [
+    {
+     "name": "Cleveland Browns",
+     "pos": "DEF",
+     "team": "CLE",
+     "status": null,
+     "to": "saiky7"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Green Bay Packers",
+     "pos": "DEF",
+     "team": "GB",
+     "status": null,
+     "from": "saiky7"
+    }
+   ],
+   "faab": 7,
+   "picks": []
+  }
+ ],
+ "free_agent_moves": 26
 }
