@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-08T19:11:32.302Z",
- "at": 1796757092302,
+ "generated": "2026-12-09T01:48:53.908Z",
+ "at": 1796780933908,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -35,6 +35,7 @@
    "points_against": 1652.94,
    "faab_spent": 1,
    "starters_hurt": [
+    "Javonte Williams (Questionable)",
     "Quinshon Judkins (Questionable)"
    ]
   },
@@ -102,9 +103,7 @@
    "points_for": 1575.5,
    "points_against": 1669.48,
    "faab_spent": 50,
-   "starters_hurt": [
-    "Tank Dell (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "drewkim",
@@ -214,5 +213,5 @@
  ],
  "trades": [],
  "waivers": [],
- "free_agent_moves": 20
+ "free_agent_moves": 21
 }
