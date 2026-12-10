@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-10T14:30:04.368Z",
- "at": 1796913004368,
+ "generated": "2026-12-10T18:19:52.104Z",
+ "at": 1796926792104,
  "season": "2026",
  "week": 14,
  "liveWeek": null,
@@ -42,7 +42,7 @@
    "titleNow": 0,
    "playoffWas": 0.3636,
    "playoffNow": 0,
-   "wins": 5.4273,
+   "wins": 5.42695,
    "titleOdds": null,
    "titleOddsOpen": 2080,
    "playoffOdds": null
@@ -55,7 +55,7 @@
    "titleNow": 0,
    "playoffWas": 0.3452,
    "playoffNow": 0,
-   "wins": 5.5727,
+   "wins": 5.57305,
    "titleOdds": null,
    "titleOddsOpen": 2390,
    "playoffOdds": null
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0841,
-   "titleNow": 0.03075,
+   "titleNow": 0.03085,
    "playoffWas": 0.53205,
-   "playoffNow": 0.4254,
-   "wins": 6.4254,
-   "titleOdds": 2970,
+   "playoffNow": 0.42585,
+   "wins": 6.42585,
+   "titleOdds": 2960,
    "titleOddsOpen": 1020,
    "playoffOdds": 120
   },
@@ -106,8 +106,8 @@
    "titleWas": 0.03605,
    "titleNow": 0.01675,
    "playoffWas": 0.3187,
-   "playoffNow": 0.5746,
-   "wins": 7.5746,
+   "playoffNow": 0.57415,
+   "wins": 7.57415,
    "titleOdds": 5530,
    "titleOddsOpen": 2520,
    "playoffOdds": -155
@@ -130,7 +130,7 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.11725,
-   "titleNow": 0.15805,
+   "titleNow": 0.158,
    "playoffWas": 0.62185,
    "playoffNow": 1,
    "wins": 8.193,
@@ -143,7 +143,7 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.09825,
-   "titleNow": 0.09755,
+   "titleNow": 0.0975,
    "playoffWas": 0.56745,
    "playoffNow": 1,
    "wins": 7.28605,
@@ -167,24 +167,6 @@
  ],
  "games": [],
  "hurt": [
-  {
-   "manager": "andychoe03",
-   "cost": 0.06513249415537992,
-   "players": [
-    {
-     "name": "David Montgomery",
-     "status": "IR"
-    },
-    {
-     "name": "Parker Washington",
-     "status": "Questionable"
-    },
-    {
-     "name": "Harold Fannin Jr.",
-     "status": "Questionable"
-    }
-   ]
-  },
   {
    "manager": "jiddyyyyyy",
    "cost": 0.05063346222227749,
@@ -244,8 +226,22 @@
    ]
   },
   {
+   "manager": "andychoe03",
+   "cost": 0.036393665306478695,
+   "players": [
+    {
+     "name": "Parker Washington",
+     "status": "Questionable"
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "saiky7",
-   "cost": 0.020798788265306123,
+   "cost": 0.020804685284944724,
    "players": [
     {
      "name": "Matthew Golden",
