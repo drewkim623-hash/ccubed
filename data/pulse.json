@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-09T11:10:41.970Z",
- "at": 1796814641971,
+ "generated": "2026-12-10T00:38:32.127Z",
+ "at": 1796863112127,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -23,7 +23,11 @@
    "points_for": 1844.88,
    "points_against": 1586.38,
    "faab_spent": 0,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Joe Burrow (Questionable)",
+    "D'Andre Swift (Questionable)",
+    "DeVonta Smith (Questionable)"
+   ]
   },
   {
    "manager": "Lee284",
@@ -33,7 +37,7 @@
    "points_against": 1652.94,
    "faab_spent": 31,
    "starters_hurt": [
-    "Javonte Williams (Questionable)"
+    "Quinshon Judkins (Questionable)"
    ]
   },
   {
@@ -43,7 +47,10 @@
    "points_for": 1679.46,
    "points_against": 1655.7,
    "faab_spent": 66,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Josh Jacobs (Questionable)",
+    "Matthew Golden (Questionable)"
+   ]
   },
   {
    "manager": "jiddyyyyyy",
@@ -53,7 +60,10 @@
    "points_against": 1667.16,
    "faab_spent": 40,
    "starters_hurt": [
-    "Jahmyr Gibbs (Questionable)"
+    "Jahmyr Gibbs (Questionable)",
+    "Malik Nabers (Questionable)",
+    "Kyle Pitts Sr. (Questionable)",
+    "KC Concepcion Jr. (Questionable)"
    ]
   },
   {
@@ -64,7 +74,7 @@
    "points_against": 1596.66,
    "faab_spent": 36,
    "starters_hurt": [
-    "Caleb Williams (Questionable)"
+    "Denzel Boston (Questionable)"
    ]
   },
   {
@@ -88,7 +98,8 @@
    "points_against": 1625.82,
    "faab_spent": 83,
    "starters_hurt": [
-    "Rico Dowdle (Questionable)"
+    "Rico Dowdle (Questionable)",
+    "Mike Evans (Questionable)"
    ]
   },
   {
@@ -107,7 +118,9 @@
    "points_for": 1567.88,
    "points_against": 1700.96,
    "faab_spent": 20,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Christian Watson (Questionable)"
+   ]
   },
   {
    "manager": "andychoe03",
@@ -117,7 +130,9 @@
    "points_against": 1584.54,
    "faab_spent": 63,
    "starters_hurt": [
-    "Parker Washington (Questionable)"
+    "David Montgomery (IR)",
+    "Parker Washington (Questionable)",
+    "Harold Fannin Jr. (Questionable)"
    ]
   },
   {
@@ -154,7 +169,7 @@
    "b": {
     "manager": "saiky7",
     "points": 0,
-    "startersLeftToPlay": 9
+    "startersLeftToPlay": 10
    }
   },
   {
@@ -309,5 +324,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 26
+ "free_agent_moves": 28
 }

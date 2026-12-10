@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-09T14:29:55.270Z",
- "at": 1796826595270,
+ "generated": "2026-12-10T00:39:06.003Z",
+ "at": 1796863146003,
  "season": "2026",
  "week": 14,
  "liveWeek": null,
@@ -13,10 +13,10 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12705,
-   "titleNow": 0.22315,
+   "titleNow": 0.22305,
    "playoffWas": 0.6417,
    "playoffNow": 1,
-   "wins": 9.4246,
+   "wins": 9.42605,
    "titleOdds": 320,
    "titleOddsOpen": 640,
    "playoffOdds": -19900
@@ -29,7 +29,7 @@
    "titleNow": 0,
    "playoffWas": 0.4198,
    "playoffNow": 0,
-   "wins": 6.5754,
+   "wins": 6.57395,
    "titleOdds": null,
    "titleOddsOpen": 1530,
    "playoffOdds": null
@@ -42,7 +42,7 @@
    "titleNow": 0,
    "playoffWas": 0.3636,
    "playoffNow": 0,
-   "wins": 5.37805,
+   "wins": 5.3796,
    "titleOdds": null,
    "titleOddsOpen": 2080,
    "playoffOdds": null
@@ -55,7 +55,7 @@
    "titleNow": 0,
    "playoffWas": 0.3452,
    "playoffNow": 0,
-   "wins": 5.62195,
+   "wins": 5.6204,
    "titleOdds": null,
    "titleOddsOpen": 2390,
    "playoffOdds": null
@@ -65,7 +65,7 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09825,
-   "titleNow": 0.11315,
+   "titleNow": 0.11335,
    "playoffWas": 0.5693,
    "playoffNow": 1,
    "wins": 8.4867,
@@ -80,8 +80,8 @@
    "titleWas": 0.0841,
    "titleNow": 0.03755,
    "playoffWas": 0.53205,
-   "playoffNow": 0.42125,
-   "wins": 6.42125,
+   "playoffNow": 0.42075,
+   "wins": 6.42075,
    "titleOdds": 2410,
    "titleOddsOpen": 1020,
    "playoffOdds": 125
@@ -104,11 +104,11 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03605,
-   "titleNow": 0.0245,
+   "titleNow": 0.0246,
    "playoffWas": 0.3187,
-   "playoffNow": 0.57875,
-   "wins": 7.57875,
-   "titleOdds": 3750,
+   "playoffNow": 0.57925,
+   "wins": 7.57925,
+   "titleOdds": 3730,
    "titleOddsOpen": 2520,
    "playoffOdds": -160
   },
@@ -117,10 +117,10 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1677,
-   "titleNow": 0.26465,
+   "titleNow": 0.2644,
    "playoffWas": 0.72,
    "playoffNow": 1,
-   "wins": 8.54255,
+   "wins": 8.5422,
    "titleOdds": 260,
    "titleOddsOpen": 460,
    "playoffOdds": -19900
@@ -130,10 +130,10 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.11725,
-   "titleNow": 0.21715,
+   "titleNow": 0.2174,
    "playoffWas": 0.62185,
    "playoffNow": 1,
-   "wins": 8.45745,
+   "wins": 8.4578,
    "titleOdds": 330,
    "titleOddsOpen": 700,
    "playoffOdds": -19900
@@ -143,10 +143,10 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.09825,
-   "titleNow": 0.11985,
+   "titleNow": 0.11965,
    "playoffWas": 0.56745,
    "playoffNow": 1,
-   "wins": 7.3602,
+   "wins": 7.36185,
    "titleOdds": 690,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.36425,
    "playoffNow": 0,
-   "wins": 4.6398,
+   "wins": 4.63815,
    "titleOdds": null,
    "titleOddsOpen": 2000,
    "playoffOdds": null
@@ -211,16 +211,6 @@
    "players": [
     {
      "name": "Parker Washington",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "Lee284",
-   "cost": 0.01475916032258795,
-   "players": [
-    {
-     "name": "Javonte Williams",
      "status": "Questionable"
     }
    ]
