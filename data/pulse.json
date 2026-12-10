@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-10T18:19:08.907Z",
- "at": 1796926748907,
+ "generated": "2026-12-10T23:15:52.742Z",
+ "at": 1796944552742,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -24,7 +24,6 @@
    "points_against": 1586.38,
    "faab_spent": 0,
    "starters_hurt": [
-    "Joe Burrow (Questionable)",
     "D'Andre Swift (Questionable)",
     "DeVonta Smith (Questionable)"
    ]
@@ -85,9 +84,7 @@
    "points_against": 1670.36,
    "faab_spent": 67,
    "starters_hurt": [
-    "Jayden Daniels (Questionable)",
-    "Ollie Gordon II (Questionable)",
-    "Tee Higgins (Questionable)"
+    "Ollie Gordon II (Questionable)"
    ]
   },
   {
@@ -323,5 +320,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 31
+ "free_agent_moves": 32
 }

@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-10T18:19:07.350Z",
+ "generated": "2026-12-10T23:15:50.948Z",
  "week": 14,
  "entries": {
   "2133": {
@@ -86,8 +86,8 @@
    "retChecked": "2026-11-15",
    "irSince": 14
   },
-  "6770": {
-   "n": "Joe Burrow",
+  "5947": {
+   "n": "Jakobi Meyers",
    "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
@@ -115,16 +115,6 @@
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
    "retChecked": "2026-12-10"
-  },
-  "6801": {
-   "n": "Tee Higgins",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 13).",
-   "retChecked": "2026-12-06"
   },
   "7021": {
    "n": "Rico Dowdle",
@@ -229,16 +219,6 @@
    "retNote": "default: Questionable = coming week only",
    "retChecked": "2026-12-10"
   },
-  "9480": {
-   "n": "Brenton Strange",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 13).",
-   "retChecked": "2026-12-05"
-  },
   "9487": {
    "n": "Parker Washington",
    "s": "Questionable",
@@ -278,16 +258,6 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-22"
-  },
-  "11566": {
-   "n": "Jayden Daniels",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
   },
   "11604": {
    "n": "Brock Bowers",
