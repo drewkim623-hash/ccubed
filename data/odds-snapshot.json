@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-10T00:39:06.003Z",
- "at": 1796863146003,
+ "generated": "2026-12-10T11:11:08.537Z",
+ "at": 1796901068537,
  "season": "2026",
  "week": 14,
  "liveWeek": null,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12705,
-   "titleNow": 0.22305,
+   "titleNow": 0.3007,
    "playoffWas": 0.6417,
    "playoffNow": 1,
-   "wins": 9.42605,
-   "titleOdds": 320,
+   "wins": 9.5205,
+   "titleOdds": 210,
    "titleOddsOpen": 640,
    "playoffOdds": -19900
   },
@@ -29,7 +29,7 @@
    "titleNow": 0,
    "playoffWas": 0.4198,
    "playoffNow": 0,
-   "wins": 6.57395,
+   "wins": 6.4795,
    "titleOdds": null,
    "titleOddsOpen": 1530,
    "playoffOdds": null
@@ -42,7 +42,7 @@
    "titleNow": 0,
    "playoffWas": 0.3636,
    "playoffNow": 0,
-   "wins": 5.3796,
+   "wins": 5.4338,
    "titleOdds": null,
    "titleOddsOpen": 2080,
    "playoffOdds": null
@@ -55,7 +55,7 @@
    "titleNow": 0,
    "playoffWas": 0.3452,
    "playoffNow": 0,
-   "wins": 5.6204,
+   "wins": 5.5662,
    "titleOdds": null,
    "titleOddsOpen": 2390,
    "playoffOdds": null
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09825,
-   "titleNow": 0.11335,
+   "titleNow": 0.09805,
    "playoffWas": 0.5693,
    "playoffNow": 1,
-   "wins": 8.4867,
-   "titleOdds": 730,
+   "wins": 8.41205,
+   "titleOdds": 860,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
   },
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0841,
-   "titleNow": 0.03755,
+   "titleNow": 0.0303,
    "playoffWas": 0.53205,
-   "playoffNow": 0.42075,
-   "wins": 6.42075,
-   "titleOdds": 2410,
+   "playoffNow": 0.42245,
+   "wins": 6.42245,
+   "titleOdds": 3010,
    "titleOddsOpen": 1020,
    "playoffOdds": 125
   },
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.5361,
    "playoffNow": 0,
-   "wins": 5.5133,
+   "wins": 5.58795,
    "titleOdds": null,
    "titleOddsOpen": 980,
    "playoffOdds": null
@@ -104,11 +104,11 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03605,
-   "titleNow": 0.0246,
+   "titleNow": 0.01765,
    "playoffWas": 0.3187,
-   "playoffNow": 0.57925,
-   "wins": 7.57925,
-   "titleOdds": 3730,
+   "playoffNow": 0.57755,
+   "wins": 7.57755,
+   "titleOdds": 5250,
    "titleOddsOpen": 2520,
    "playoffOdds": -160
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1677,
-   "titleNow": 0.2644,
+   "titleNow": 0.29695,
    "playoffWas": 0.72,
    "playoffNow": 1,
-   "wins": 8.5422,
-   "titleOdds": 260,
+   "wins": 8.80505,
+   "titleOdds": 220,
    "titleOddsOpen": 460,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.11725,
-   "titleNow": 0.2174,
+   "titleNow": 0.15815,
    "playoffWas": 0.62185,
    "playoffNow": 1,
-   "wins": 8.4578,
-   "titleOdds": 330,
+   "wins": 8.19495,
+   "titleOdds": 500,
    "titleOddsOpen": 700,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.09825,
-   "titleNow": 0.11965,
+   "titleNow": 0.0982,
    "playoffWas": 0.56745,
    "playoffNow": 1,
-   "wins": 7.36185,
-   "titleOdds": 690,
+   "wins": 7.28705,
+   "titleOdds": 860,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
   },
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.36425,
    "playoffNow": 0,
-   "wins": 4.63815,
+   "wins": 4.71295,
    "titleOdds": null,
    "titleOddsOpen": 2000,
    "playoffOdds": null
@@ -167,6 +167,64 @@
  ],
  "games": [],
  "hurt": [
+  {
+   "manager": "andychoe03",
+   "cost": 0.06513249415537992,
+   "players": [
+    {
+     "name": "David Montgomery",
+     "status": "IR"
+    },
+    {
+     "name": "Parker Washington",
+     "status": "Questionable"
+    },
+    {
+     "name": "Harold Fannin Jr.",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "jiddyyyyyy",
+   "cost": 0.05063346222227749,
+   "players": [
+    {
+     "name": "Jahmyr Gibbs",
+     "status": "Questionable"
+    },
+    {
+     "name": "Malik Nabers",
+     "status": "Questionable"
+    },
+    {
+     "name": "KC Concepcion Jr.",
+     "status": "Questionable"
+    },
+    {
+     "name": "Kyle Pitts Sr.",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "tonypng",
+   "cost": 0.04944713637772202,
+   "players": [
+    {
+     "name": "Joe Burrow",
+     "status": "Questionable"
+    },
+    {
+     "name": "D'Andre Swift",
+     "status": "Questionable"
+    },
+    {
+     "name": "DeVonta Smith",
+     "status": "Questionable"
+    }
+   ]
+  },
   {
    "manager": "nikhil1123",
    "cost": 0.040588359937844265,
@@ -186,31 +244,39 @@
    ]
   },
   {
-   "manager": "jiddyyyyyy",
-   "cost": 0.024680316047295148,
+   "manager": "saiky7",
+   "cost": 0.020798788265306123,
    "players": [
     {
-     "name": "Jahmyr Gibbs",
+     "name": "Matthew Golden",
+     "status": "Questionable"
+    },
+    {
+     "name": "Josh Jacobs",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "jjnhwg",
-   "cost": 0.01813604594019036,
+   "manager": "drewkim",
+   "cost": 0.019165661812447832,
    "players": [
     {
-     "name": "Caleb Williams",
+     "name": "Christian Watson",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "andychoe03",
-   "cost": 0.01696509650868483,
+   "manager": "bigmoneyjos",
+   "cost": 0.018869245372567622,
    "players": [
     {
-     "name": "Parker Washington",
+     "name": "Mike Evans",
+     "status": "Questionable"
+    },
+    {
+     "name": "Rico Dowdle",
      "status": "Questionable"
     }
    ]
@@ -226,11 +292,21 @@
    ]
   },
   {
-   "manager": "bigmoneyjos",
-   "cost": 0.005285951589938276,
+   "manager": "Lee284",
+   "cost": 0.010733734379453685,
    "players": [
     {
-     "name": "Rico Dowdle",
+     "name": "Quinshon Judkins",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "jjnhwg",
+   "cost": 0.009654675015016156,
+   "players": [
+    {
+     "name": "Denzel Boston",
      "status": "Questionable"
     }
    ]
