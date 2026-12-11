@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-10T23:27:00.418Z",
+ "generated": "2026-12-11T11:10:31.868Z",
  "week": 14,
  "entries": {
   "2133": {
@@ -32,7 +32,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "4881": {
    "n": "Lamar Jackson",
@@ -94,7 +94,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "6786": {
    "n": "CeeDee Lamb",
@@ -114,7 +114,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "7021": {
    "n": "Rico Dowdle",
@@ -124,7 +124,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "7525": {
    "n": "DeVonta Smith",
@@ -144,7 +144,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "7588": {
    "n": "Javonte Williams",
@@ -154,7 +154,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "8126": {
    "n": "Wan'Dale Robinson",
@@ -186,7 +186,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "8167": {
    "n": "Christian Watson",
@@ -196,7 +196,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "8205": {
    "n": "Isiah Pacheco",
@@ -217,7 +217,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "9487": {
    "n": "Parker Washington",
@@ -237,7 +237,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "11435": {
    "n": "Emanuel Wilson",
@@ -247,7 +247,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "11564": {
    "n": "Drake Maye",
@@ -288,7 +288,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "12481": {
    "n": "Cam Skattebo",
@@ -339,7 +339,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "12506": {
    "n": "Harold Fannin Jr.",
@@ -349,7 +349,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "12512": {
    "n": "Quinshon Judkins",
@@ -379,7 +379,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-10"
+   "retChecked": "2026-12-11"
   },
   "13287": {
    "n": "Jeremiyah Love",

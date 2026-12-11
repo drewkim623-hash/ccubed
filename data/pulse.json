@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-10T23:15:52.742Z",
- "at": 1796944552742,
+ "generated": "2026-12-11T11:10:32.529Z",
+ "at": 1796987432529,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -83,9 +83,7 @@
    "points_for": 1680.6,
    "points_against": 1670.36,
    "faab_spent": 67,
-   "starters_hurt": [
-    "Ollie Gordon II (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "bigmoneyjos",
@@ -159,32 +157,32 @@
   {
    "a": {
     "manager": "yojarshh",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 6,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "saiky7",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 19.5,
+    "startersLeftToPlay": 8
    }
   },
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 15.3,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 11,
+    "startersLeftToPlay": 9
    }
   },
   {
    "a": {
     "manager": "edyun1",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 25.04,
+    "startersLeftToPlay": 7
    },
    "b": {
     "manager": "jiddyyyyyy",
@@ -212,8 +210,8 @@
    },
    "b": {
     "manager": "tonypng",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 10,
+    "startersLeftToPlay": 9
    }
   }
  ],
