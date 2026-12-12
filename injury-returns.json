@@ -11,7 +11,7 @@
       "weeks": 2,
       "checked": "2026-12-07",
       "flag": "consensus",
-      "note": "Consensus: changed from audit [13]; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "2216": {
       "kind": "report",
@@ -135,12 +135,12 @@
       "kind": "report",
       "source": "consensus.mjs",
       "weeks_list": [
-        13
+        14
       ],
       "weeks": 1,
-      "checked": "2026-12-02",
+      "checked": "2026-12-12",
       "flag": "consensus",
-      "note": "Consensus: matches audit; consensus."
+      "note": "Consensus: changed from audit []; consensus."
     },
     "5844": {
       "kind": "report",
@@ -212,8 +212,8 @@
       ],
       "source": "https://www.espn.com/nfl/player/_/id/3126486/deebo-samuel-sr",
       "checked": "2026-12-05",
-      "note": "Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: matches audit; uncertain (audit tiebreak wk 13).",
-      "flag": "uncertain"
+      "note": "Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: matches audit; consensus.",
+      "flag": "consensus"
     },
     "5892": {
       "kind": "report",
@@ -232,7 +232,8 @@
       "weeks_list": [],
       "source": "https://www.espn.com/nfl/player/_/id/4241389/ceedee-lamb",
       "checked": "2026-10-14",
-      "note": "Quad bruise. 'Not considered serious'; Q for Week 6. Consensus: changed from audit [6]; consensus."
+      "note": "Quad bruise. 'Not considered serious'; Q for Week 6. Consensus: matches audit; consensus.",
+      "flag": "consensus"
     },
     "6801": {
       "kind": "report",
@@ -754,18 +755,18 @@
       "weeks_list": [],
       "source": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii",
       "checked": "2026-10-14",
-      "note": "Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
-      "flag": "consensus"
+      "note": "Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; uncertain (audit tiebreak wk 14).",
+      "flag": "uncertain"
     },
     "12512": {
       "kind": "report",
       "weeks": 1,
       "weeks_list": [
-        6
+        14
       ],
       "source": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins",
-      "checked": "2026-10-18",
-      "note": "Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: matches audit; consensus.",
+      "checked": "2026-12-12",
+      "note": "Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: changed from audit []; consensus.",
       "flag": "consensus"
     },
     "12514": {
@@ -925,7 +926,7 @@
       "weeks": 3,
       "checked": "2026-12-07",
       "flag": "consensus",
-      "note": "Consensus: changed from audit [13,14]; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "13330": {
       "kind": "report",
