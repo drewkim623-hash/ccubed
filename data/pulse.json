@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-11T11:10:32.529Z",
- "at": 1796987432529,
+ "generated": "2026-12-12T11:08:33.655Z",
+ "at": 1797073713655,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -24,8 +24,7 @@
    "points_against": 1586.38,
    "faab_spent": 0,
    "starters_hurt": [
-    "D'Andre Swift (Questionable)",
-    "DeVonta Smith (Questionable)"
+    "D'Andre Swift (Questionable)"
    ]
   },
   {
@@ -36,7 +35,7 @@
    "points_against": 1652.94,
    "faab_spent": 31,
    "starters_hurt": [
-    "Quinshon Judkins (Questionable)"
+    "Quinshon Judkins (Out)"
    ]
   },
   {
@@ -47,8 +46,7 @@
    "points_against": 1655.7,
    "faab_spent": 66,
    "starters_hurt": [
-    "Josh Jacobs (Questionable)",
-    "Matthew Golden (Questionable)"
+    "Josh Jacobs (Questionable)"
    ]
   },
   {
@@ -60,9 +58,7 @@
    "faab_spent": 40,
    "starters_hurt": [
     "Jahmyr Gibbs (Questionable)",
-    "Malik Nabers (Questionable)",
-    "Kyle Pitts Sr. (Questionable)",
-    "KC Concepcion Jr. (Questionable)"
+    "Kyle Pitts Sr. (Questionable)"
    ]
   },
   {
@@ -72,9 +68,7 @@
    "points_for": 1511.12,
    "points_against": 1596.66,
    "faab_spent": 36,
-   "starters_hurt": [
-    "Denzel Boston (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "nikhil1123",
@@ -113,9 +107,7 @@
    "points_for": 1567.88,
    "points_against": 1700.96,
    "faab_spent": 20,
-   "starters_hurt": [
-    "Christian Watson (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "andychoe03",
@@ -126,7 +118,7 @@
    "faab_spent": 63,
    "starters_hurt": [
     "Parker Washington (Questionable)",
-    "Harold Fannin Jr. (Questionable)"
+    "Deebo Samuel Sr. (Questionable)"
    ]
   },
   {

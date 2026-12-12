@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-11T14:29:21.220Z",
+ "generated": "2026-12-12T11:08:33.023Z",
  "week": 14,
  "entries": {
   "2133": {
@@ -32,7 +32,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
+   "retChecked": "2026-12-12"
   },
   "4881": {
    "n": "Lamar Jackson",
@@ -47,7 +47,7 @@
   },
   "5022": {
    "n": "Dallas Goedert",
-   "s": "Questionable",
+   "s": "Out",
    "ret": "2026-12-13",
    "retWeeks": null,
    "retSource": "report",
@@ -94,7 +94,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
+   "retChecked": "2026-12-12"
   },
   "6786": {
    "n": "CeeDee Lamb",
@@ -114,7 +114,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
+   "retChecked": "2026-12-12"
   },
   "7021": {
    "n": "Rico Dowdle",
@@ -124,17 +124,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
-  },
-  "7525": {
-   "n": "DeVonta Smith",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Hamstring. 'Has a shot' at Week 6; ESPN Q. Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-06"
+   "retChecked": "2026-12-12"
   },
   "7553": {
    "n": "Kyle Pitts Sr.",
@@ -144,17 +134,17 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
+   "retChecked": "2026-12-12"
   },
   "7588": {
    "n": "Javonte Williams",
    "s": "Questionable",
-   "ret": "2026-12-20",
-   "retWeeks": null,
-   "retSource": "espn-return-date",
-   "retEstimated": false,
-   "retNote": "ESPN return date",
-   "retChecked": "2026-12-11"
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-12"
   },
   "8126": {
    "n": "Wan'Dale Robinson",
@@ -178,26 +168,6 @@
    "retChecked": "2026-11-15",
    "irSince": 6
   },
-  "8150": {
-   "n": "Kyren Williams",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
-  },
-  "8167": {
-   "n": "Christian Watson",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
-  },
   "8205": {
    "n": "Isiah Pacheco",
    "s": "IR",
@@ -217,7 +187,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
+   "retChecked": "2026-12-12"
   },
   "9487": {
    "n": "Parker Washington",
@@ -237,17 +207,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
-  },
-  "11435": {
-   "n": "Emanuel Wilson",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
+   "retChecked": "2026-12-12"
   },
   "11564": {
    "n": "Drake Maye",
@@ -280,26 +240,6 @@
    "retChecked": "2026-11-30",
    "irSince": 13
   },
-  "11632": {
-   "n": "Malik Nabers",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
-  },
-  "12481": {
-   "n": "Cam Skattebo",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 13).",
-   "retChecked": "2026-12-05"
-  },
   "12487": {
    "n": "Terrance Ferguson",
    "s": "IR",
@@ -323,7 +263,7 @@
   },
   "12495": {
    "n": "Ollie Gordon II",
-   "s": "Questionable",
+   "s": "Doubtful",
    "ret": "2026-12-13",
    "retWeeks": null,
    "retSource": "report",
@@ -331,29 +271,9 @@
    "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
    "retChecked": "2026-10-14"
   },
-  "12501": {
-   "n": "Matthew Golden",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
-  },
-  "12506": {
-   "n": "Harold Fannin Jr.",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-11"
-  },
   "12512": {
    "n": "Quinshon Judkins",
-   "s": "Questionable",
+   "s": "Out",
    "ret": "2026-12-13",
    "retWeeks": null,
    "retSource": "report",
@@ -379,7 +299,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-11"
+   "retChecked": "2026-12-12"
   },
   "13287": {
    "n": "Jeremiyah Love",
@@ -392,16 +312,6 @@
    "retChecked": "2026-11-23",
    "irSince": 9
   },
-  "13298": {
-   "n": "KC Concepcion Jr.",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4870653/kc-concepcion — Concussion. In protocol; Week 6 status pending. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-14"
-  },
   "13301": {
    "n": "Antonio Williams",
    "s": "Out",
@@ -411,16 +321,6 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: changed from audit [13,14]; consensus.",
    "retChecked": "2026-12-07"
-  },
-  "13346": {
-   "n": "Denzel Boston",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 13).",
-   "retChecked": "2026-11-29"
   }
  }
 }
