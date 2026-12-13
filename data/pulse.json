@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-13T15:37:55.783Z",
- "at": 1797176275783,
+ "generated": "2026-12-13T16:16:29.143Z",
+ "at": 1797178589144,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -57,7 +57,7 @@
    "points_against": 1667.16,
    "faab_spent": 40,
    "starters_hurt": [
-    "Jahmyr Gibbs (Questionable)",
+    "Isiah Pacheco (Questionable)",
     "Kyle Pitts Sr. (Questionable)"
    ]
   },
@@ -310,5 +310,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 32
+ "free_agent_moves": 33
 }
