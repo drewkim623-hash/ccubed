@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-12T11:08:33.655Z",
- "at": 1797073713655,
+ "generated": "2026-12-13T11:09:12.077Z",
+ "at": 1797160152077,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -117,7 +117,7 @@
    "points_against": 1584.54,
    "faab_spent": 63,
    "starters_hurt": [
-    "Parker Washington (Questionable)",
+    "Parker Washington (Out)",
     "Deebo Samuel Sr. (Questionable)"
    ]
   },

@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-12T14:26:40.402Z",
+ "generated": "2026-12-13T11:09:11.409Z",
  "week": 14,
  "entries": {
   "2133": {
@@ -32,7 +32,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "4881": {
    "n": "Lamar Jackson",
@@ -86,16 +86,6 @@
    "retChecked": "2026-11-15",
    "irSince": 14
   },
-  "5947": {
-   "n": "Jakobi Meyers",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
-  },
   "6786": {
    "n": "CeeDee Lamb",
    "s": "Questionable",
@@ -114,7 +104,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "7021": {
    "n": "Rico Dowdle",
@@ -124,7 +114,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "7553": {
    "n": "Kyle Pitts Sr.",
@@ -134,7 +124,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "7588": {
    "n": "Javonte Williams",
@@ -144,7 +134,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "8126": {
    "n": "Wan'Dale Robinson",
@@ -170,14 +160,13 @@
   },
   "8205": {
    "n": "Isiah Pacheco",
-   "s": "IR",
+   "s": "Questionable",
    "ret": "2026-12-13",
    "retWeeks": null,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "https://www.cbssports.com/nfl/news/isiah-pacheco-injury-update-lions/ — Back surgery (nerve). 12-week recovery from Sep 14 surgery, December target => ~Week 13. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-14",
-   "irSince": 6
+   "retChecked": "2026-10-14"
   },
   "9221": {
    "n": "Jahmyr Gibbs",
@@ -187,11 +176,11 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "9487": {
    "n": "Parker Washington",
-   "s": "Questionable",
+   "s": "Out",
    "ret": "2026-12-13",
    "retWeeks": null,
    "retSource": "report",
@@ -207,7 +196,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "11564": {
    "n": "Drake Maye",
@@ -299,7 +288,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-12"
+   "retChecked": "2026-12-13"
   },
   "13287": {
    "n": "Jeremiyah Love",
