@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-13T16:16:27.436Z",
+ "generated": "2026-12-13T16:54:26.392Z",
  "week": 14,
  "entries": {
   "2133": {
@@ -26,12 +26,12 @@
   },
   "2505": {
    "n": "Darren Waller",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
+   "retNote": "default: Out = coming week only",
    "retChecked": "2026-12-13"
   },
   "4881": {
@@ -98,26 +98,16 @@
   },
   "6790": {
    "n": "D'Andre Swift",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-13"
   },
   "7021": {
    "n": "Rico Dowdle",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-13"
-  },
-  "7553": {
-   "n": "Kyle Pitts Sr.",
    "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
@@ -158,24 +148,14 @@
    "retChecked": "2026-11-15",
    "irSince": 6
   },
-  "8205": {
-   "n": "Isiah Pacheco",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.cbssports.com/nfl/news/isiah-pacheco-injury-update-lions/ — Back surgery (nerve). 12-week recovery from Sep 14 surgery, December target => ~Week 13. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-14"
-  },
   "9221": {
    "n": "Jahmyr Gibbs",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
    "retChecked": "2026-12-13"
   },
   "9487": {
@@ -185,17 +165,7 @@
    "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
-   "retChecked": "2026-12-13"
-  },
-  "9502": {
-   "n": "Tank Dell",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-13"
   },
   "11564": {
@@ -252,12 +222,12 @@
   },
   "12495": {
    "n": "Ollie Gordon II",
-   "s": "Doubtful",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: changed from audit []; consensus.",
+   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
    "retChecked": "2026-12-13"
   },
   "12512": {
