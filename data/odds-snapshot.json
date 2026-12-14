@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-14T11:11:34.074Z",
- "at": 1797246694074,
+ "generated": "2026-12-14T14:31:38.022Z",
+ "at": 1797258698022,
  "season": "2026",
  "week": 14,
  "liveWeek": 14,
@@ -13,7 +13,7 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12705,
-   "titleNow": 0.3033,
+   "titleNow": 0.30385,
    "playoffWas": 0.6417,
    "playoffNow": 1,
    "wins": 9.99995,
@@ -65,7 +65,7 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09825,
-   "titleNow": 0.1759,
+   "titleNow": 0.17555,
    "playoffWas": 0.5693,
    "playoffNow": 1,
    "wins": 9,
@@ -78,7 +78,7 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0841,
-   "titleNow": 0.06525,
+   "titleNow": 0.0652,
    "playoffWas": 0.53205,
    "playoffNow": 1,
    "wins": 7,
@@ -117,7 +117,7 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1677,
-   "titleNow": 0.22405,
+   "titleNow": 0.2239,
    "playoffWas": 0.72,
    "playoffNow": 1,
    "wins": 8.98815,
@@ -130,7 +130,7 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.11725,
-   "titleNow": 0.12955,
+   "titleNow": 0.1298,
    "playoffWas": 0.62185,
    "playoffNow": 1,
    "wins": 8.01185,
@@ -143,10 +143,10 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.09825,
-   "titleNow": 0.10195,
+   "titleNow": 0.1017,
    "playoffWas": 0.56745,
    "playoffNow": 1,
-   "wins": 7.93895,
+   "wins": 7.9391,
    "titleOdds": 830,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.36425,
    "playoffNow": 0,
-   "wins": 4.06105,
+   "wins": 4.0609,
    "titleOdds": null,
    "titleOddsOpen": 2000,
    "playoffOdds": null
@@ -171,8 +171,8 @@
    "b": "jiddyyyyyy",
    "aPts": 87.64,
    "bPts": 124.62,
-   "pA": 0.06039019207984514,
-   "pB": 0.9396098079201549,
+   "pA": 0.06035608078329924,
+   "pB": 0.9396439192167008,
    "settled": false,
    "aLeft": 2,
    "bLeft": 0,
@@ -184,8 +184,8 @@
    "b": "tonypng",
    "aPts": 131.28,
    "bPts": 104.98,
-   "pA": 0.9882992620494735,
-   "pB": 0.011700737950526507,
+   "pA": 0.9882814329596057,
+   "pB": 0.011718567040394312,
    "settled": false,
    "aLeft": 0,
    "bLeft": 1,
@@ -197,8 +197,8 @@
    "b": "bigmoneyjos",
    "aPts": 137.24,
    "bPts": 103.74,
-   "pA": 0.9999613326094912,
-   "pB": 0.000038667390508839716,
+   "pA": 0.9999614810633566,
+   "pB": 0.00003851893664341688,
    "settled": false,
    "aLeft": 1,
    "bLeft": 1,
@@ -277,6 +277,26 @@
    ]
   },
   {
+   "manager": "yojarshh",
+   "cost": 0.0314755468858855,
+   "players": [
+    {
+     "name": "Tucker Kraft",
+     "status": "Out"
+    }
+   ]
+  },
+  {
+   "manager": "jiddyyyyyy",
+   "cost": 0.02049103303284172,
+   "players": [
+    {
+     "name": "Patrick Mahomes",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "bigmoneyjos",
    "cost": 0.010600099601593582,
    "players": [
@@ -286,17 +306,7 @@
     },
     {
      "name": "Sione Vaki",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "saiky7",
-   "cost": 0.004345938474624278,
-   "players": [
-    {
-     "name": "Josh Jacobs",
-     "status": "Questionable"
+     "status": "Out"
     }
    ]
   }
@@ -306,7 +316,7 @@
   "pre": 1,
   "live": 0,
   "post": 14,
-  "at": 1797246692643
+  "at": 1797258696753
  },
  "articles": [
   {
