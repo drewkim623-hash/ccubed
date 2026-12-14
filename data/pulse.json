@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-13T18:18:08.710Z",
- "at": 1797185888711,
+ "generated": "2026-12-14T11:11:05.885Z",
+ "at": 1797246665885,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
@@ -43,9 +43,7 @@
    "points_for": 1679.46,
    "points_against": 1655.7,
    "faab_spent": 66,
-   "starters_hurt": [
-    "Josh Jacobs (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "jiddyyyyyy",
@@ -54,7 +52,9 @@
    "points_for": 1706.52,
    "points_against": 1667.16,
    "faab_spent": 40,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Patrick Mahomes (Questionable)"
+   ]
   },
   {
    "manager": "jjnhwg",
@@ -63,7 +63,9 @@
    "points_for": 1511.12,
    "points_against": 1596.66,
    "faab_spent": 36,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Denzel Boston (Out)"
+   ]
   },
   {
    "manager": "nikhil1123",
@@ -82,7 +84,8 @@
    "points_against": 1625.82,
    "faab_spent": 83,
    "starters_hurt": [
-    "Mike Evans (Questionable)"
+    "Caleb Douglas (Questionable)",
+    "Sione Vaki (Out)"
    ]
   },
   {
@@ -92,7 +95,9 @@
    "points_for": 1575.5,
    "points_against": 1669.48,
    "faab_spent": 50,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Tucker Kraft (Out)"
+   ]
   },
   {
    "manager": "drewkim",
@@ -111,8 +116,7 @@
    "points_against": 1584.54,
    "faab_spent": 63,
    "starters_hurt": [
-    "Parker Washington (Out)",
-    "Deebo Samuel Sr. (Questionable)"
+    "Parker Washington (Out)"
    ]
   },
   {
@@ -122,82 +126,80 @@
    "points_for": 1521.88,
    "points_against": 1760.46,
    "faab_spent": 12,
-   "starters_hurt": [
-    "Brock Bowers (Questionable)"
-   ]
+   "starters_hurt": []
   }
  ],
  "this_week": [
   {
    "a": {
     "manager": "drewkim",
-    "points": 15,
-    "startersLeftToPlay": 10
+    "points": 156.16,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "andychoe03",
-    "points": 19.4,
-    "startersLeftToPlay": 10
+    "points": 112.98,
+    "startersLeftToPlay": 1
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 9.7,
-    "startersLeftToPlay": 9
+    "points": 118.64,
+    "startersLeftToPlay": 1
    },
    "b": {
     "manager": "saiky7",
-    "points": 26.14,
-    "startersLeftToPlay": 8
+    "points": 198.68,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 32.06,
-    "startersLeftToPlay": 9
+    "points": 142.86,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 14.56,
-    "startersLeftToPlay": 9
+    "points": 121.08,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "edyun1",
-    "points": 28.24,
-    "startersLeftToPlay": 7
+    "points": 87.64,
+    "startersLeftToPlay": 2
    },
    "b": {
     "manager": "jiddyyyyyy",
-    "points": 2.66,
-    "startersLeftToPlay": 10
+    "points": 124.62,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "asierbelay",
-    "points": 1.1,
-    "startersLeftToPlay": 10
+    "points": 137.24,
+    "startersLeftToPlay": 1
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 24.1,
-    "startersLeftToPlay": 10
+    "points": 103.74,
+    "startersLeftToPlay": 1
    }
   },
   {
    "a": {
     "manager": "Lee284",
-    "points": 6.5,
-    "startersLeftToPlay": 10
+    "points": 131.28,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "tonypng",
-    "points": 40.66,
-    "startersLeftToPlay": 9
+    "points": 104.98,
+    "startersLeftToPlay": 1
    }
   }
  ],
@@ -260,7 +262,7 @@
      "name": "Sione Vaki",
      "pos": "RB",
      "team": "DET",
-     "status": null,
+     "status": "Out",
      "to": "bigmoneyjos"
     }
    ],

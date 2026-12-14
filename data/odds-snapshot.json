@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-13T20:55:22.709Z",
- "at": 1797195322709,
+ "generated": "2026-12-14T11:11:34.074Z",
+ "at": 1797246694074,
  "season": "2026",
  "week": 14,
  "liveWeek": 14,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.12705,
-   "titleNow": 0.2944,
+   "titleNow": 0.3033,
    "playoffWas": 0.6417,
    "playoffNow": 1,
-   "wins": 9.46045,
-   "titleOdds": 220,
+   "wins": 9.99995,
+   "titleOdds": 210,
    "titleOddsOpen": 640,
    "playoffOdds": -19900
   },
@@ -29,7 +29,7 @@
    "titleNow": 0,
    "playoffWas": 0.4198,
    "playoffNow": 0,
-   "wins": 6.53955,
+   "wins": 6.00005,
    "titleOdds": null,
    "titleOddsOpen": 1530,
    "playoffOdds": null
@@ -42,7 +42,7 @@
    "titleNow": 0,
    "playoffWas": 0.3636,
    "playoffNow": 0,
-   "wins": 5.5855,
+   "wins": 5,
    "titleOdds": null,
    "titleOddsOpen": 2080,
    "playoffOdds": null
@@ -55,7 +55,7 @@
    "titleNow": 0,
    "playoffWas": 0.3452,
    "playoffNow": 0,
-   "wins": 5.4145,
+   "wins": 6,
    "titleOdds": null,
    "titleOddsOpen": 2390,
    "playoffOdds": null
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.09825,
-   "titleNow": 0.11,
+   "titleNow": 0.1759,
    "playoffWas": 0.5693,
    "playoffNow": 1,
-   "wins": 8.83635,
-   "titleOdds": 760,
+   "wins": 9,
+   "titleOdds": 440,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
   },
@@ -78,13 +78,13 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.0841,
-   "titleNow": 0.0561,
+   "titleNow": 0.06525,
    "playoffWas": 0.53205,
-   "playoffNow": 0.74375,
-   "wins": 6.74375,
-   "titleOdds": 1580,
+   "playoffNow": 1,
+   "wins": 7,
+   "titleOdds": 1350,
    "titleOddsOpen": 1020,
-   "playoffOdds": -370
+   "playoffOdds": -19900
   },
   {
    "uid": "997714306332491776",
@@ -94,7 +94,7 @@
    "titleNow": 0,
    "playoffWas": 0.5361,
    "playoffNow": 0,
-   "wins": 5.16365,
+   "wins": 5,
    "titleOdds": null,
    "titleOddsOpen": 980,
    "playoffOdds": null
@@ -104,24 +104,24 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03605,
-   "titleNow": 0.00885,
+   "titleNow": 0,
    "playoffWas": 0.3187,
-   "playoffNow": 0.25625,
-   "wins": 7.25625,
-   "titleOdds": 10560,
+   "playoffNow": 0,
+   "wins": 7,
+   "titleOdds": null,
    "titleOddsOpen": 2520,
-   "playoffOdds": 270
+   "playoffOdds": null
   },
   {
    "uid": "1057211129820213248",
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.1677,
-   "titleNow": 0.2445,
+   "titleNow": 0.22405,
    "playoffWas": 0.72,
    "playoffNow": 1,
-   "wins": 8.4454,
-   "titleOdds": 290,
+   "wins": 8.98815,
+   "titleOdds": 320,
    "titleOddsOpen": 460,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.11725,
-   "titleNow": 0.1915,
+   "titleNow": 0.12955,
    "playoffWas": 0.62185,
    "playoffNow": 1,
-   "wins": 8.5546,
-   "titleOdds": 390,
+   "wins": 8.01185,
+   "titleOdds": 630,
    "titleOddsOpen": 700,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.09825,
-   "titleNow": 0.09465,
+   "titleNow": 0.10195,
    "playoffWas": 0.56745,
    "playoffNow": 1,
-   "wins": 7.95815,
-   "titleOdds": 900,
+   "wins": 7.93895,
+   "titleOdds": 830,
    "titleOddsOpen": 860,
    "playoffOdds": -19900
   },
@@ -159,7 +159,7 @@
    "titleNow": 0,
    "playoffWas": 0.36425,
    "playoffNow": 0,
-   "wins": 4.04185,
+   "wins": 4.06105,
    "titleOdds": null,
    "titleOddsOpen": 2000,
    "playoffOdds": null
@@ -167,96 +167,92 @@
  ],
  "games": [
   {
-   "a": "asierbelay",
-   "b": "bigmoneyjos",
-   "aPts": 68.98,
-   "bPts": 59.1,
-   "pA": 0.46090464933667097,
-   "pB": 0.539095350663329,
+   "a": "edyun1",
+   "b": "jiddyyyyyy",
+   "aPts": 87.64,
+   "bPts": 124.62,
+   "pA": 0.06039019207984514,
+   "pB": 0.9396098079201549,
    "settled": false,
-   "aLeft": 9,
-   "bLeft": 10,
-   "aFrac": 0.7019358199526922,
-   "bFrac": 0.7682968369170363
+   "aLeft": 2,
+   "bLeft": 0,
+   "aFrac": 0.17406462098925346,
+   "bFrac": 0
   },
   {
    "a": "Lee284",
    "b": "tonypng",
-   "aPts": 62.1,
-   "bPts": 99,
-   "pA": 0.4503793221638713,
-   "pB": 0.5496206778361288,
+   "aPts": 131.28,
+   "bPts": 104.98,
+   "pA": 0.9882992620494735,
+   "pB": 0.011700737950526507,
    "settled": false,
-   "aLeft": 10,
-   "bLeft": 8,
-   "aFrac": 0.6881650118728367,
-   "bFrac": 0.4718127770087559
+   "aLeft": 0,
+   "bLeft": 1,
+   "aFrac": 0,
+   "bFrac": 0.08097484674121154
+  },
+  {
+   "a": "asierbelay",
+   "b": "bigmoneyjos",
+   "aPts": 137.24,
+   "bPts": 103.74,
+   "pA": 0.9999613326094912,
+   "pB": 0.000038667390508839716,
+   "settled": false,
+   "aLeft": 1,
+   "bLeft": 1,
+   "aFrac": 0.13340656483686147,
+   "bFrac": 0.06946470643136352
   },
   {
    "a": "drewkim",
    "b": "andychoe03",
-   "aPts": 38.3,
-   "bPts": 66.9,
-   "pA": 0.41470337768880744,
-   "pB": 0.5852966223111926,
+   "aPts": 156.16,
+   "bPts": 112.98,
+   "pA": 0.9999993104813436,
+   "pB": 6.895186563937727e-7,
    "settled": false,
-   "aLeft": 10,
-   "bLeft": 10,
-   "aFrac": 0.7953027560343751,
-   "bFrac": 0.6745340777278276
-  },
-  {
-   "a": "nikhil1123",
-   "b": "jjnhwg",
-   "aPts": 115.24,
-   "bPts": 117.3,
-   "pA": 0.7389856768194589,
-   "pB": 0.2610143231805411,
-   "settled": false,
-   "aLeft": 8,
-   "bLeft": 7,
-   "aFrac": 0.48372779155231005,
-   "bFrac": 0.3849652345559451
+   "aLeft": 0,
+   "bLeft": 1,
+   "aFrac": 0,
+   "bFrac": 0.09484759479887049
   },
   {
    "a": "yojarshh",
    "b": "saiky7",
-   "aPts": 55.1,
-   "bPts": 73.72,
-   "pA": 0.16140979098336816,
-   "pB": 0.8385902090166318,
+   "aPts": 118.64,
+   "bPts": 198.68,
+   "pA": 0,
+   "pB": 1,
    "settled": false,
-   "aLeft": 8,
-   "bLeft": 8,
-   "aFrac": 0.6033827318764992,
-   "bFrac": 0.6633844679730443
+   "aLeft": 1,
+   "bLeft": 0,
+   "aFrac": 0.06239707641654455,
+   "bFrac": 0
   },
   {
-   "a": "edyun1",
-   "b": "jiddyyyyyy",
-   "aPts": 56.94,
-   "bPts": 91.72,
-   "pA": 0.041117775488798525,
-   "pB": 0.9588822245112014,
-   "settled": false,
-   "aLeft": 7,
-   "bLeft": 9,
-   "aFrac": 0.5287960390630321,
-   "bFrac": 0.5524493871706868
+   "a": "nikhil1123",
+   "b": "jjnhwg",
+   "aPts": 142.86,
+   "bPts": 121.08,
+   "pA": 1,
+   "pB": 0,
+   "settled": true,
+   "aLeft": 0,
+   "bLeft": 0,
+   "aFrac": 0,
+   "bFrac": 0
   }
  ],
  "hurt": [
   {
    "manager": "andychoe03",
-   "cost": 0.08777349221170583,
+   "cost": 0.07453524892831376,
    "players": [
     {
      "name": "Parker Washington",
      "status": "Out"
-    },
-    {
-     "name": "Deebo Samuel Sr.",
-     "status": "Questionable"
     }
    ]
   },
@@ -271,21 +267,25 @@
    ]
   },
   {
-   "manager": "bigmoneyjos",
-   "cost": 0.014252988047808723,
+   "manager": "jjnhwg",
+   "cost": 0.038618700060064404,
    "players": [
     {
-     "name": "Mike Evans",
-     "status": "Questionable"
+     "name": "Denzel Boston",
+     "status": "Out"
     }
    ]
   },
   {
-   "manager": "edyun1",
-   "cost": 0.013819868136193625,
+   "manager": "bigmoneyjos",
+   "cost": 0.010600099601593582,
    "players": [
     {
-     "name": "Brock Bowers",
+     "name": "Caleb Douglas",
+     "status": "Questionable"
+    },
+    {
+     "name": "Sione Vaki",
      "status": "Questionable"
     }
    ]
@@ -303,10 +303,10 @@
  ],
  "settled": false,
  "nfl": {
-  "pre": 5,
-  "live": 8,
-  "post": 2,
-  "at": 1797195320810
+  "pre": 1,
+  "live": 0,
+  "post": 14,
+  "at": 1797246692643
  },
  "articles": [
   {

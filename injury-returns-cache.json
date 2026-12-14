@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-13T20:54:52.121Z",
+ "generated": "2026-12-14T11:11:04.887Z",
  "week": 14,
  "entries": {
   "2133": {
@@ -22,7 +22,17 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-13"
+   "retChecked": "2026-12-14"
+  },
+  "4046": {
+   "n": "Patrick Mahomes",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-14"
   },
   "4881": {
    "n": "Lamar Jackson",
@@ -44,16 +54,6 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-12"
-  },
-  "5850": {
-   "n": "Josh Jacobs",
-   "s": "Questionable",
-   "ret": "2026-12-13",
-   "retWeeks": null,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Commissioner exempt list (not an injury). No return date; possible 4-6 game suspension after activation. Default 1 week used but true absence could be much longer. Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-22"
   },
   "5892": {
    "n": "David Montgomery",
@@ -94,7 +94,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-13"
+   "retChecked": "2026-12-14"
   },
   "7588": {
    "n": "Javonte Williams",
@@ -104,7 +104,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-13"
+   "retChecked": "2026-12-14"
   },
   "8126": {
    "n": "Wan'Dale Robinson",
@@ -137,6 +137,16 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
    "retChecked": "2026-12-13"
+  },
+  "9484": {
+   "n": "Tucker Kraft",
+   "s": "Out",
+   "ret": null,
+   "retWeeks": 99,
+   "retSource": "espn-outlook",
+   "retEstimated": true,
+   "retNote": "season ending",
+   "retChecked": "2026-12-14"
   },
   "9487": {
    "n": "Parker Washington",
@@ -171,13 +181,13 @@
   },
   "11729": {
    "n": "Sione Vaki",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-13"
+   "retNote": "default: Out = coming week only",
+   "retChecked": "2026-12-14"
   },
   "12487": {
    "n": "Terrance Ferguson",
@@ -238,7 +248,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-13"
+   "retChecked": "2026-12-14"
   },
   "13287": {
    "n": "Jeremiyah Love",
