@@ -223,6 +223,24 @@
         {"manager": "andychoe03", "blurb": "A 125.66 lost to asierbelay by 2.14, the week's closest game, despite Rome Odunze's 29.9 and Jordan Love's 24.76; that is two straight losses, a 5-8 record and 1,517.22 season points."},
         {"manager": "edyun1", "blurb": "A 95.38 lost to tonypng by 6.06 despite Kirk Cousins's 22.68 and free-agent add AJ Barner's 16.6; that is four straight losses, a 4-9 record and 1,521.88 season points."}
       ]
+    },
+    {
+      "season": "2026",
+      "week": 14,
+      "teams": [
+        {"manager": "asierbelay", "blurb": "A 146.64 beat bigmoneyjos by 33.9 after trailing 24.1 to 3.26 on Sunday afternoon, behind Chuba Hubbard's 39.5; the regular season ends with two straight wins, a 10-4 record and 1,957.38 points."},
+        {"manager": "saiky7", "blurb": "A 198.68, the season high, beat yojarshh by 70.04 behind Jaxon Smith-Njigba's 42.1 and Bryce Young's 28.18, with 62.54 left on the bench; that is three straight wins, a 9-5 record and 1,878.14 points."},
+        {"manager": "Lee284", "blurb": "A 131.28 beat tonypng by 17.1 after trailing 99 to 62.1 on Sunday, behind Tony Pollard's 24.8 and $30 claim Cade Otton's 21.5; that is three straight wins, a 9-5 record and 1,961.72 points."},
+        {"manager": "tonypng", "blurb": "A 114.18 lost to Lee284 by 17.1 despite Amon-Ra St. Brown's 25.2 and free-agent add Raheim Sanders's 22.7, with DeVonta Smith scoring 0; the record is 8-6 with 1,959.06 points and no FAAB spent."},
+        {"manager": "jiddyyyyyy", "blurb": "A 124.62 beat edyun1 by 13.88, the week's closest game, behind Carnell Tate's 23.2 and KC Concepcion Jr.'s 16.9; the regular season ends at 8-6 with 1,831.14 points."},
+        {"manager": "nikhil1123", "blurb": "A 142.86 beat jjnhwg by 21.78 behind Jameson Williams's 31.5 and Isaiah Likely's 19.6, finishing 7-7 with 1,823.46 points, 191.26 more than jjnhwg, the other 7-7 team."},
+        {"manager": "jjnhwg", "blurb": "A 121.08 lost to nikhil1123 by 21.78 with Jared Goff's 25.84 on the bench behind Caleb Williams's 17.88; $35 claim Pat Bryant scored 17.9, and two straight losses leave 7-7 with 1,632.20 points."},
+        {"manager": "drewkim", "blurb": "A 156.16, the week's second-highest score, beat andychoe03 by 43.18 after trailing 66.9 to 38.3 on Sunday, behind Sam Darnold's 29.36 and James Cook III's 26.7; the record is 6-8 with 1,724.04 points."},
+        {"manager": "bigmoneyjos", "blurb": "A 112.74 lost to asierbelay by 33.9 and ended a five-game winning streak, with Travis Kelce's 23 the high and Mike Evans scoring 2.8; the record is 6-8 with 1,642.66 points."},
+        {"manager": "yojarshh", "blurb": "A 128.64, the week's highest losing score, fell to saiky7 by 70.04 despite Josh Allen's 36.14, with Rashee Rice at 5.5; the record is 5-9 with 1,704.14 points."},
+        {"manager": "andychoe03", "blurb": "A 112.98 lost to drewkim by 43.18 after leading 66.9 to 38.3 on Sunday afternoon, with Jordan Love's 29.28 the high and Parker Washington scoring 0; three straight losses leave 5-9 and 1,630.20 points."},
+        {"manager": "edyun1", "blurb": "A 110.74, the week's low, lost to jiddyyyyyy by 13.88 after a 28.24-4.06 Sunday lead, with Kirk Cousins scoring 6.54; five straight losses leave a 4-10 record and 1,632.62 points."}
+      ]
     }
   ]
 }
