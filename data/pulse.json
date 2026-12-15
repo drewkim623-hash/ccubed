@@ -1,11 +1,11 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-14T11:11:05.885Z",
- "at": 1797246665885,
+ "generated": "2026-12-15T04:40:16.732Z",
+ "at": 1797309616732,
  "season": "2026",
  "nfl_week": 14,
  "season_type": "regular",
- "week_in_progress": true,
+ "week_in_progress": false,
  "standings": [
   {
    "manager": "asierbelay",
@@ -85,7 +85,8 @@
    "faab_spent": 83,
    "starters_hurt": [
     "Caleb Douglas (Questionable)",
-    "Sione Vaki (Out)"
+    "Sione Vaki (Out)",
+    "Mike Evans (Questionable)"
    ]
   },
   {
@@ -116,6 +117,7 @@
    "points_against": 1584.54,
    "faab_spent": 63,
    "starters_hurt": [
+    "Deebo Samuel Sr. (Questionable)",
     "Parker Washington (Out)"
    ]
   },
@@ -139,14 +141,14 @@
    "b": {
     "manager": "andychoe03",
     "points": 112.98,
-    "startersLeftToPlay": 1
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 118.64,
-    "startersLeftToPlay": 1
+    "points": 128.64,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "saiky7",
@@ -169,8 +171,8 @@
   {
    "a": {
     "manager": "edyun1",
-    "points": 87.64,
-    "startersLeftToPlay": 2
+    "points": 110.74,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "jiddyyyyyy",
@@ -181,13 +183,13 @@
   {
    "a": {
     "manager": "asierbelay",
-    "points": 137.24,
-    "startersLeftToPlay": 1
+    "points": 146.64,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 103.74,
-    "startersLeftToPlay": 1
+    "points": 112.74,
+    "startersLeftToPlay": 0
    }
   },
   {
@@ -198,8 +200,8 @@
    },
    "b": {
     "manager": "tonypng",
-    "points": 104.98,
-    "startersLeftToPlay": 1
+    "points": 114.18,
+    "startersLeftToPlay": 0
    }
   }
  ],
