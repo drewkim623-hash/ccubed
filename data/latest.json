@@ -3,12 +3,12 @@
  "season": "2026",
  "week": 14,
  "file": "data/week-2026-14.json",
- "generated": "2026-12-15T04:40:13.650Z",
- "generated_at": "2026-12-15T04:40:13.650Z",
+ "generated": "2026-12-15T05:40:55.735Z",
+ "generated_at": "2026-12-15T05:40:55.735Z",
  "final": true,
  "sleeper_state": {
-  "week": 14,
-  "leg": 14,
+  "week": 15,
+  "leg": 15,
   "display_week": 14,
   "season_type": "regular",
   "season": "2026"
