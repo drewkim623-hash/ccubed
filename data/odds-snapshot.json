@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-15T05:41:32.086Z",
- "at": 1797313292086,
+ "generated": "2026-12-15T11:10:57.140Z",
+ "at": 1797333057140,
  "season": "2026",
  "week": null,
  "liveWeek": null,
@@ -178,6 +178,16 @@
     {
      "name": "Deebo Samuel Sr.",
      "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "tonypng",
+   "cost": 0.053600374626274316,
+   "players": [
+    {
+     "name": "D'Andre Swift",
+     "status": "Out"
     }
    ]
   },
