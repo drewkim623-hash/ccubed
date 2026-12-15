@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-15T11:10:24.194Z",
+ "generated": "2026-12-15T14:29:24.910Z",
  "week": 15,
  "entries": {
   "2133": {
@@ -10,7 +10,7 @@
    "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit [14]; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-14",
    "irSince": 7
   },
@@ -62,7 +62,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 14).",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 15).",
    "retChecked": "2026-12-12"
   },
   "5872": {
@@ -103,7 +103,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 14).",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-13"
   },
   "7523": {
@@ -155,7 +155,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 14).",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-13"
   },
   "9484": {
@@ -165,7 +165,7 @@
    "retWeeks": 3,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-14"
   },
   "9487": {
@@ -175,7 +175,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 15).",
    "retChecked": "2026-12-13"
   },
   "10219": {
@@ -183,9 +183,9 @@
    "s": "Out",
    "ret": null,
    "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Out = coming week only",
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
    "retChecked": "2026-12-15"
   },
   "11564": {
@@ -237,7 +237,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; uncertain (audit tiebreak wk 14).",
+   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; uncertain (audit tiebreak wk 15).",
    "retChecked": "2026-12-13"
   },
   "12512": {
@@ -247,7 +247,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins — Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: matches audit; uncertain (audit tiebreak wk 14).",
+   "retNote": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins — Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: matches audit; uncertain (audit tiebreak wk 15).",
    "retChecked": "2026-12-12"
   },
   "12517": {
@@ -277,7 +277,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 15).",
    "retChecked": "2026-11-23",
    "irSince": 9
   },
@@ -288,7 +288,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Ankle. Missed 3 straight; MIA bye Week 6, ESPN return date Oct 25 (Week 7). 0 games missed. Consensus: matches audit; consensus.",
+   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Ankle. Missed 3 straight; MIA bye Week 6, ESPN return date Oct 25 (Week 7). 0 games missed. Consensus: matches audit; uncertain (audit tiebreak wk 15).",
    "retChecked": "2026-10-14"
   },
   "13301": {
@@ -308,7 +308,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 15).",
    "retChecked": "2026-11-29"
   }
  }

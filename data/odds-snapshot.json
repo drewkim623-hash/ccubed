@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-15T11:10:57.140Z",
- "at": 1797333057140,
+ "generated": "2026-12-15T14:29:47.678Z",
+ "at": 1797344987678,
  "season": "2026",
  "week": null,
  "liveWeek": null,
@@ -254,6 +254,14 @@
  "nfl": null,
  "articles": [
   {
+   "slug": "n2-takes-the-last-playoff-place-and-all-six-in-the-field-outscored-their-opponents",
+   "kicker": "2026 · week 14",
+   "headline": "n² Takes the Last Playoff Place, and All Six in the Field Outscored Their Opponents",
+   "dek": "Week 14 closed the regular season. n² (nikhil1123) beat Uzzz uzz uzz (jjnhwg) 142.86 to 121.08, the two finished 7-7 with their meetings split, and points for, 1,823.46 to 1,632.20, decides the last playoff place. The six teams in the field are the only six that outscored their opponents. Every game in full, below.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-15"
+  },
+  {
    "slug": "jug-gained-11-83-points-of-title-chance-and-is-68-8-percent-in-a-game-it-trails-10-to-0",
    "kicker": "2026 · week 14",
    "headline": "Jug Has Gained 11.83 Points of Title Chance Since Dec 3, and the Board Has It 68.8 Percent in a Game It Trails 10 to 0",
@@ -268,14 +276,6 @@
    "dek": "The waiver run after week 13 moved $97 on four paid claims, the most of any week. Uzzz uzz uzz (jjnhwg), 57.925 percent to make the playoffs, paid $35 for a receiver Jug (Lee284) once dropped, and Jug paid $30 for a tight end jjnhwg once dropped.",
    "byline": "C Cubed desk",
    "date": "2026-12-09"
-  },
-  {
-   "slug": "five-teams-are-at-100-percent-and-the-two-splitting-the-last-spot-meet-in-week-14",
-   "kicker": "2026 · week 13",
-   "headline": "Five Teams Are at 100 Percent, and the Two Splitting the Last Spot Meet in Week 14",
-   "dek": "The site's odds board has AB x B, Tshough (tonypng), Jug, yerra x ecj and Team Meta/Bloomberg at 100 percent to make the playoffs and splits the rest between Uzzz uzz uzz (jjnhwg), at 70.675, and n² (nikhil1123), at 29.325, who play each other in week 14. Every game in full, below.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-08"
   }
  ]
 }
