@@ -1,11 +1,11 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-15T04:40:16.732Z",
- "at": 1797309616732,
+ "generated": "2026-12-15T05:18:27.004Z",
+ "at": 1797311907004,
  "season": "2026",
- "nfl_week": 14,
+ "nfl_week": 15,
  "season_type": "regular",
- "week_in_progress": false,
+ "week_in_progress": true,
  "standings": [
   {
    "manager": "asierbelay",
@@ -135,178 +135,77 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 156.16,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
+    "manager": "saiky7",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
     "manager": "andychoe03",
-    "points": 112.98,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "jiddyyyyyy",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 128.64,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "saiky7",
-    "points": 198.68,
-    "startersLeftToPlay": 0
+    "manager": "Lee284",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 142.86,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "jjnhwg",
-    "points": 121.08,
-    "startersLeftToPlay": 0
+    "manager": "asierbelay",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "edyun1",
-    "points": 110.74,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "jiddyyyyyy",
-    "points": 124.62,
-    "startersLeftToPlay": 0
+    "manager": "jjnhwg",
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   },
   {
    "a": {
-    "manager": "asierbelay",
-    "points": 146.64,
-    "startersLeftToPlay": 0
+    "manager": "tonypng",
+    "points": 0,
+    "startersLeftToPlay": 10
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 112.74,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "Lee284",
-    "points": 131.28,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "tonypng",
-    "points": 114.18,
-    "startersLeftToPlay": 0
+    "points": 0,
+    "startersLeftToPlay": 10
    }
   }
  ],
  "trades": [],
- "waivers": [
-  {
-   "week": 13,
-   "type": "waiver",
-   "managers": [
-    "jjnhwg"
-   ],
-   "adds": [
-    {
-     "name": "Pat Bryant",
-     "pos": "WR",
-     "team": "DEN",
-     "status": null,
-     "to": "jjnhwg"
-    }
-   ],
-   "drops": [
-    {
-     "name": "Sean Tucker",
-     "pos": "RB",
-     "team": "TB",
-     "status": null,
-     "from": "jjnhwg"
-    }
-   ],
-   "faab": 35,
-   "picks": []
-  },
-  {
-   "week": 13,
-   "type": "waiver",
-   "managers": [
-    "Lee284"
-   ],
-   "adds": [
-    {
-     "name": "Cade Otton",
-     "pos": "TE",
-     "team": "TB",
-     "status": null,
-     "to": "Lee284"
-    }
-   ],
-   "drops": [],
-   "faab": 30,
-   "picks": []
-  },
-  {
-   "week": 13,
-   "type": "waiver",
-   "managers": [
-    "bigmoneyjos"
-   ],
-   "adds": [
-    {
-     "name": "Sione Vaki",
-     "pos": "RB",
-     "team": "DET",
-     "status": "Out",
-     "to": "bigmoneyjos"
-    }
-   ],
-   "drops": [
-    {
-     "name": "A.J. Brown",
-     "pos": "WR",
-     "team": "NE",
-     "status": "IR",
-     "from": "bigmoneyjos"
-    }
-   ],
-   "faab": 25,
-   "picks": []
-  },
-  {
-   "week": 13,
-   "type": "waiver",
-   "managers": [
-    "saiky7"
-   ],
-   "adds": [
-    {
-     "name": "Cleveland Browns",
-     "pos": "DEF",
-     "team": "CLE",
-     "status": null,
-     "to": "saiky7"
-    }
-   ],
-   "drops": [
-    {
-     "name": "Green Bay Packers",
-     "pos": "DEF",
-     "team": "GB",
-     "status": null,
-     "from": "saiky7"
-    }
-   ],
-   "faab": 7,
-   "picks": []
-  }
- ],
- "free_agent_moves": 34
+ "waivers": [],
+ "free_agent_moves": 10
 }
