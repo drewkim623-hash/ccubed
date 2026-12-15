@@ -16,8 +16,9 @@
  * the standings table, the toilet-bowl order, last place):
  *   1. Wins. A tied game counts half.
  *   2. Exactly TWO teams level: head to head (their games against each
- *      other, ties half); then points for. No division-record step for two
- *      teams, even when they share a division.
+ *      other, ties half); then, ONLY if the two share a division, division
+ *      record (as in 3 below); then points for. Two teams in different
+ *      divisions go from head to head straight to points for.
  *   3. THREE OR MORE level, ALL in one division: division record (win % in
  *      every division game of the season, ties half; none played = .500)
  *      orders the whole group; any teams still level after it go to points
@@ -26,10 +27,11 @@
  *      whole group. Never head to head.
  *   4. No restart. The group is sized ONCE, when it is level on wins. A step
  *      that separates some but not all places the pieces in order, and the
- *      pieces still level fall to the NEXT step of the SAME list (points
- *      for). They never go back to head to head and never re-ask the
- *      division question. Points for separating nobody keeps the incoming
- *      order.
+ *      pieces still level fall to the NEXT step of the SAME list (for 3+:
+ *      points for; for a same-division pair still level after head to head:
+ *      division record, then points for). They never go back to head to head
+ *      and never re-ask the division question. Points for separating nobody
+ *      keeps the incoming order.
  * A tie is sized inside the list being ranked (a division, the division
  * winners, the wild-card pool, the whole league).
  *
@@ -79,18 +81,20 @@
     const sameDiv = g => g.every(x => dOf(x) != null && dOf(x) === dOf(g[0]));
     // Order one group level on wins (g arrives in points-for order). The
     // steps are picked ONCE, from the size of g:
-    //   exactly two teams (same division or not): head to head, points for;
+    //   exactly two teams, same division: head to head, division record, points for;
+    //   exactly two teams, different divisions: head to head, points for;
     //   3+ teams, all in one division: division record, points for;
     //   3+ teams, not all in one division: points for only.
     // Each step orders every still-level piece in one pass; the pieces it
-    // leaves level go to the NEXT step of the same list. No restart: a piece
+    // leaves level go to the NEXT step of the same list. No restart: a pair
+    // never goes back to head to head after division record, and a piece
     // left by a 3+ group never uses head to head and never re-asks the
     // division question. Points for separating nobody keeps the incoming
     // order. `trace`, if given, gets one entry per step applied to a piece
     // of 2+ teams.
     const resolve = g => {
       if (g.length < 2) return g.slice();
-      const steps = g.length === 2 ? ["h2h", "pf"] : (sameDiv(g) ? ["div", "pf"] : ["pf"]);
+      const steps = g.length === 2 ? (sameDiv(g) ? ["h2h", "div", "pf"] : ["h2h", "pf"]) : (sameDiv(g) ? ["div", "pf"] : ["pf"]);
       let groups = [g.slice()];
       for (const step of steps) {
         const next = [];
@@ -156,9 +160,10 @@
    *   games: decided regular-season games [{ a: roster_id, b: roster_id, a_pts, b_pts }].
    *          Missing/empty = no head to head (wins, then points for).
    *   opts.division: roster_id => division, overriding row.division.
-   * Division record (3+ level, all one division) runs only when every row has
-   * a division; otherwise a 3+ tie goes straight to points for. A two-way tie
-   * is always head to head, then points for.
+   * Division record (3+ level, all one division; or a same-division pair
+   * after head to head) runs only when every row has a division; otherwise a
+   * 3+ tie goes straight to points for and a two-way tie is head to head,
+   * then points for.
    * Returns a new array of the same row objects, best first.
    */
   function rankStandings(rows, games, opts) {
@@ -198,7 +203,7 @@
     return out;
   }
 
-  const RULE_TEXT = "wins (a tie counts half); two teams level: head to head, then points for; three or more level, all in one division: division record (win % in every division game of the season; none played = .500), then points for for anyone still level; three or more level, not all in one division: points for; head to head is only for a two-team tie, and once a tie moves to a later step it stays there for every remaining spot (never back to head to head)";
+  const RULE_TEXT = "wins (a tie counts half); two teams level: head to head, then division record if they share a division, then points for; three or more level, all in one division: division record (win % in every division game of the season; none played = .500), then points for for anyone still level; three or more level, not all in one division: points for; head to head is only for a two-team tie, and once a tie moves to a later step it stays there for every remaining spot (never back to head to head)";
 
   globalThis.LeagueTiebreak = { tieOrder, divisionRecord, h2hFromGames, rankStandings, gamesFromMatchups, RULE_TEXT };
 })();
