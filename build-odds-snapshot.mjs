@@ -54,10 +54,55 @@ if (!useLocal) {
     else await route.continue();
   });
 }
+const pageErrors = [];
+page.on("pageerror", e => pageErrors.push(String((e && e.message) || e)));
+page.on("console", m => { if (m.type() === "error") pageErrors.push(m.text()); });
+
+/** Stop with a reason the Actions log can show, rather than a bare timeout. */
+async function fail(why) {
+  let state = null;
+  try {
+    state = await page.evaluate(() => {
+      const W = window, m = W.__ODDS;
+      const host = document.getElementById("liveHost");
+      return {
+        modelOk: m ? !!m.ok : null, playoffTeams: m ? m.playoffTeams : null,
+        teams: m && m.teams ? m.teams.length : null,
+        sim: !!W.__SIM, liveReady: document.body.dataset.liveReady || null,
+        liveHost: !!host, noBoard: /No board today/.test(document.body.innerText || ""),
+      };
+    });
+  } catch (e) { state = { evaluate: String(e.message || e) }; }
+  console.error(`build-odds-snapshot: ${why}`);
+  console.error(`  page state: ${JSON.stringify(state)}`);
+  if (pageErrors.length) console.error(`  page errors:\n    ${pageErrors.slice(0, 10).join("\n    ")}`);
+  await browser.close().catch(() => {});
+  if (server) server.close();
+  process.exit(1);
+}
+
 await page.goto(base, { waitUntil: "domcontentloaded" });
-await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 120000 });
+await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 120000 })
+  .catch(() => fail("the page never finished loading (body.dataset.ready !== \"1\" after 120 s)"));
 await page.click('#tabs button[data-tab="odds"]');
-await page.waitForFunction(() => document.body.dataset.liveReady, null, { timeout: 180000 });
+// The Odds tab either reaches a ready state (liveReady = "1", "waiting" or
+// "error") or it has no board at all — the model is not ok, #liveHost is
+// removed and liveReady is never set. Don't sit out a long timeout for the
+// second case: say so and stop.
+const outcome = await page.waitForFunction(() => {
+  if (document.body.dataset.liveReady) return "ready";
+  const m = window.__ODDS;
+  // __ODDS/__SIM are set before body.dataset.ready, so these are final here.
+  if (!m || !m.ok) return "model-not-ok";
+  if (!window.__SIM) return "no-sim";
+  if (/No board today/.test(document.body.innerText || "")) return "no-board";
+  return false;
+}, null, { timeout: 90000, polling: 250 }).then(h => h.jsonValue())
+  .catch(() => "timeout");
+if (outcome === "model-not-ok") await fail("the odds model is missing or not ok (unsupported format?), so the Odds tab shows \"No board today\", removes #liveHost and never sets liveReady");
+if (outcome === "no-sim") await fail("the odds model is ok but there is no simulation (window.__SIM), so #liveHost is removed and liveReady is never set");
+if (outcome === "no-board") await fail("the Odds tab shows \"No board today\", so liveReady will never be set");
+if (outcome === "timeout") await fail("liveReady was not set within 90 s of opening the Odds tab");
 
 const D = await page.evaluate(() => {
   const W = window, F = W.__CCUBED;
@@ -114,7 +159,8 @@ const D = await page.evaluate(() => {
 
   return {
     season: season.season,
-    week: season.liveWeek || (L && L.adjWeek) || null,
+    // After the regular season, the bracket round being played or next up.
+    week: season.liveWeek || (L && (L.adjWeek || L.playoffWeek)) || null,
     liveWeek: season.liveWeek || null,
     decided: L ? L.decided : 0,
     remaining: L ? L.remaining + (L.pending || []).length : 0,
