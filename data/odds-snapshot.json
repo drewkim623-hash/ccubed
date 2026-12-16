@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-16T20:09:27.553Z",
- "at": 1797451767553,
+ "generated": "2026-12-16T23:49:23.440Z",
+ "at": 1797464963440,
  "season": "2026",
  "week": 15,
  "liveWeek": null,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.2648,
+   "titleNow": 0.26665,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 260,
+   "titleOdds": 250,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.16315,
+   "titleNow": 0.1525,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 480,
+   "titleOdds": 520,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.08805,
-   "titleNow": 0.0902,
+   "titleNow": 0.10065,
    "playoffWas": 0.62115,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 950,
+   "titleOdds": 840,
    "titleOddsOpen": 970,
    "playoffOdds": -19900
   },
@@ -104,11 +104,11 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03935,
-   "titleNow": 0.04105,
+   "titleNow": 0.0475,
    "playoffWas": 0.3975,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 2200,
+   "titleOdds": 1890,
    "titleOddsOpen": 2300,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.1896,
+   "titleNow": 0.17935,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 400,
+   "titleOdds": 430,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,7 +130,7 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.1701,
+   "titleNow": 0.17165,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0993,
-   "titleNow": 0.0811,
+   "titleNow": 0.0817,
    "playoffWas": 0.6495,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 1060,
+   "titleOdds": 1050,
    "titleOddsOpen": 850,
    "playoffOdds": -19900
   },
@@ -169,25 +169,29 @@
  "hurt": [
   {
    "manager": "jiddyyyyyy",
-   "cost": 0.11082712759629798,
+   "cost": 0.055936838286027024,
    "players": [
     {
      "name": "Jahmyr Gibbs",
-     "status": "Out"
+     "status": "Questionable"
     },
     {
      "name": "Patrick Mahomes",
+     "status": "Questionable"
+    },
+    {
+     "name": "Bucky Irving",
      "status": "Questionable"
     }
    ]
   },
   {
    "manager": "andychoe03",
-   "cost": 0.07989118076216106,
+   "cost": 0.029973849273275066,
    "players": [
     {
      "name": "Parker Washington",
-     "status": "Out"
+     "status": "Questionable"
     },
     {
      "name": "Deebo Samuel Sr.",
@@ -196,38 +200,8 @@
    ]
   },
   {
-   "manager": "tonypng",
-   "cost": 0.053600374626274316,
-   "players": [
-    {
-     "name": "D'Andre Swift",
-     "status": "Out"
-    }
-   ]
-  },
-  {
-   "manager": "jjnhwg",
-   "cost": 0.03596606279203218,
-   "players": [
-    {
-     "name": "Denzel Boston",
-     "status": "Out"
-    }
-   ]
-  },
-  {
-   "manager": "nikhil1123",
-   "cost": 0.03593279768326618,
-   "players": [
-    {
-     "name": "Ollie Gordon II",
-     "status": "Out"
-    }
-   ]
-  },
-  {
    "manager": "bigmoneyjos",
-   "cost": 0.026454232856349735,
+   "cost": 0.02452003152031812,
    "players": [
     {
      "name": "Mike Evans",
@@ -239,7 +213,7 @@
     },
     {
      "name": "Sione Vaki",
-     "status": "Out"
+     "status": "Questionable"
     }
    ]
   },
@@ -249,6 +223,36 @@
    "players": [
     {
      "name": "Javonte Williams",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "saiky7",
+   "cost": 0.010169710887514283,
+   "players": [
+    {
+     "name": "T.J. Hockenson",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "jjnhwg",
+   "cost": 0.008991515698008046,
+   "players": [
+    {
+     "name": "Denzel Boston",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "nikhil1123",
+   "cost": 0.00898319942081649,
+   "players": [
+    {
+     "name": "Ollie Gordon II",
      "status": "Questionable"
     }
    ]

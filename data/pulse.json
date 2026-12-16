@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-16T20:08:56.188Z",
- "at": 1797451736188,
+ "generated": "2026-12-16T23:48:54.744Z",
+ "at": 1797464934745,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -24,6 +24,7 @@
    "points_against": 1784.34,
    "faab_spent": 66,
    "starters_hurt": [
+    "Josh Jacobs (Questionable)",
     "T.J. Hockenson (Questionable)"
    ]
   },
@@ -35,7 +36,7 @@
    "points_against": 1767.12,
    "faab_spent": 31,
    "starters_hurt": [
-    "Javonte Williams (Questionable)"
+    "Tony Pollard (Questionable)"
    ]
   },
   {
@@ -45,7 +46,9 @@
    "points_for": 1959.06,
    "points_against": 1717.66,
    "faab_spent": 25,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Bhayshul Tuten (Questionable)"
+   ]
   },
   {
    "manager": "jiddyyyyyy",
@@ -57,7 +60,8 @@
    "starters_hurt": [
     "Patrick Mahomes (Questionable)",
     "Jahmyr Gibbs (Questionable)",
-    "Bucky Irving (Questionable)"
+    "Bucky Irving (Questionable)",
+    "Kyle Pitts Sr. (Questionable)"
    ]
   },
   {
@@ -111,7 +115,9 @@
    "points_for": 1704.14,
    "points_against": 1868.16,
    "faab_spent": 100,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Zay Flowers (Questionable)"
+   ]
   },
   {
    "manager": "andychoe03",
@@ -122,6 +128,7 @@
    "faab_spent": 63,
    "starters_hurt": [
     "Deebo Samuel Sr. (Questionable)",
+    "Harold Fannin Jr. (Questionable)",
     "Parker Washington (Questionable)"
    ]
   },
@@ -132,7 +139,10 @@
    "points_for": 1632.62,
    "points_against": 1885.08,
    "faab_spent": 12,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Brock Bowers (Questionable)",
+    "Chris Boswell (Questionable)"
+   ]
   }
  ],
  "this_week": [
@@ -207,7 +217,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "status": null,
+     "status": "Questionable",
      "from": "yojarshh"
     }
    ],
@@ -242,5 +252,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 15
+ "free_agent_moves": 16
 }
