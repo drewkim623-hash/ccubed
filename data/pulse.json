@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-15T11:10:24.857Z",
- "at": 1797333024857,
+ "generated": "2026-12-16T20:08:56.188Z",
+ "at": 1797451736188,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -23,7 +23,9 @@
    "points_for": 1878.14,
    "points_against": 1784.34,
    "faab_spent": 66,
-   "starters_hurt": []
+   "starters_hurt": [
+    "T.J. Hockenson (Questionable)"
+   ]
   },
   {
    "manager": "Lee284",
@@ -33,7 +35,7 @@
    "points_against": 1767.12,
    "faab_spent": 31,
    "starters_hurt": [
-    "Quinshon Judkins (Out)"
+    "Javonte Williams (Questionable)"
    ]
   },
   {
@@ -42,10 +44,8 @@
    "losses": 6,
    "points_for": 1959.06,
    "points_against": 1717.66,
-   "faab_spent": 0,
-   "starters_hurt": [
-    "D'Andre Swift (Out)"
-   ]
+   "faab_spent": 25,
+   "starters_hurt": []
   },
   {
    "manager": "jiddyyyyyy",
@@ -55,7 +55,9 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
-    "Patrick Mahomes (Questionable)"
+    "Patrick Mahomes (Questionable)",
+    "Jahmyr Gibbs (Questionable)",
+    "Bucky Irving (Questionable)"
    ]
   },
   {
@@ -65,7 +67,9 @@
    "points_for": 1823.46,
    "points_against": 1791.44,
    "faab_spent": 67,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Ollie Gordon II (Questionable)"
+   ]
   },
   {
    "manager": "jjnhwg",
@@ -75,7 +79,7 @@
    "points_against": 1739.52,
    "faab_spent": 36,
    "starters_hurt": [
-    "Denzel Boston (Out)"
+    "Denzel Boston (Questionable)"
    ]
   },
   {
@@ -96,7 +100,7 @@
    "faab_spent": 83,
    "starters_hurt": [
     "Caleb Douglas (Questionable)",
-    "Sione Vaki (Out)",
+    "Sione Vaki (Questionable)",
     "Mike Evans (Questionable)"
    ]
   },
@@ -106,10 +110,8 @@
    "losses": 9,
    "points_for": 1704.14,
    "points_against": 1868.16,
-   "faab_spent": 50,
-   "starters_hurt": [
-    "Tucker Kraft (Out)"
-   ]
+   "faab_spent": 100,
+   "starters_hurt": []
   },
   {
    "manager": "andychoe03",
@@ -120,7 +122,7 @@
    "faab_spent": 63,
    "starters_hurt": [
     "Deebo Samuel Sr. (Questionable)",
-    "Parker Washington (Out)"
+    "Parker Washington (Questionable)"
    ]
   },
   {
@@ -141,31 +143,7 @@
     "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "saiky7",
-    "points": 0,
-    "startersLeftToPlay": 10
-   }
-  },
-  {
-   "a": {
-    "manager": "andychoe03",
-    "points": 0,
-    "startersLeftToPlay": 10
-   },
-   "b": {
-    "manager": "jiddyyyyyy",
-    "points": 0,
-    "startersLeftToPlay": 10
-   }
-  },
-  {
-   "a": {
-    "manager": "yojarshh",
-    "points": 0,
-    "startersLeftToPlay": 10
-   },
-   "b": {
-    "manager": "Lee284",
+    "manager": "bigmoneyjos",
     "points": 0,
     "startersLeftToPlay": 10
    }
@@ -177,14 +155,14 @@
     "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "asierbelay",
+    "manager": "Lee284",
     "points": 0,
     "startersLeftToPlay": 10
    }
   },
   {
    "a": {
-    "manager": "edyun1",
+    "manager": "saiky7",
     "points": 0,
     "startersLeftToPlay": 10
    },
@@ -196,18 +174,73 @@
   },
   {
    "a": {
-    "manager": "tonypng",
+    "manager": "jiddyyyyyy",
     "points": 0,
     "startersLeftToPlay": 10
    },
    "b": {
-    "manager": "bigmoneyjos",
+    "manager": "tonypng",
     "points": 0,
     "startersLeftToPlay": 10
    }
   }
  ],
  "trades": [],
- "waivers": [],
- "free_agent_moves": 10
+ "waivers": [
+  {
+   "week": 14,
+   "type": "waiver",
+   "managers": [
+    "yojarshh"
+   ],
+   "adds": [
+    {
+     "name": "Sean Tucker",
+     "pos": "RB",
+     "team": "TB",
+     "status": null,
+     "to": "yojarshh"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Tank Dell",
+     "pos": "WR",
+     "team": "HOU",
+     "status": null,
+     "from": "yojarshh"
+    }
+   ],
+   "faab": 50,
+   "picks": []
+  },
+  {
+   "week": 14,
+   "type": "waiver",
+   "managers": [
+    "tonypng"
+   ],
+   "adds": [
+    {
+     "name": "Tampa Bay Buccaneers",
+     "pos": "DEF",
+     "team": "TB",
+     "status": null,
+     "to": "tonypng"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Raheim Sanders",
+     "pos": "RB",
+     "team": "CLE",
+     "status": null,
+     "from": "tonypng"
+    }
+   ],
+   "faab": 25,
+   "picks": []
+  }
+ ],
+ "free_agent_moves": 15
 }
