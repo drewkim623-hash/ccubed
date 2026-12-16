@@ -235,6 +235,8 @@ var model = await page.evaluate(() => {
   const { ODDS: M, SIM } = window.__CCUBED;
   return {
     ok: M.ok, teams: M.teams.length, weeks: M.weeks, playoffTeams: M.playoffTeams,
+    // The league's own setting, as Sleeper reports it — what the model must follow.
+    sleeperPlayoffTeams: Number(window.__CCUBED.DB.seasons[0].settings.playoff_teams) || null,
     divs: [...M.divNames.entries()], season: M.season, status: M.status,
     carry: M.carry, weekSd: M.weekSd, seasonSd: M.seasonSd, skillSd: M.skillSd,
     sims: SIM.sims, schedWeeks: M.sched.length,
@@ -246,7 +248,11 @@ var model = await page.evaluate(() => {
 check("model priced the board", model.ok);
 check("twelve teams", model.teams === 12, `${model.teams}`);
 check("fourteen-week regular season", model.weeks === 14 && model.schedWeeks === 14, `${model.weeks}/${model.schedWeeks}`);
-check("six playoff teams", model.playoffTeams === 6);
+check("playoff teams read from Sleeper's playoff_teams, in a format the board prices (6 or 7)",
+  model.playoffTeams === model.sleeperPlayoffTeams && [6, 7].includes(model.playoffTeams),
+  `model ${model.playoffTeams} / Sleeper ${model.sleeperPlayoffTeams}`);
+// Byes: two in a six-team field, one in a seven-team field.
+var PO_BYES = model.playoffTeams === 6 ? 2 : 1;
 check("three divisions, named from Sleeper metadata", model.divs.length === 3, JSON.stringify(model.divs));
 check("division names are the real ones", model.divs.map(d => d[1]).join("|") === "cville|chaps|tech", model.divs.map(d => d[1]).join("|"));
 check("pricing the current pre-draft season", model.season === "2026" && model.status === "pre_draft", `${model.season}/${model.status}`);
@@ -375,13 +381,13 @@ for (const [key, m] of Object.entries(markets)) {
   check(`${key}: favourites negative, longshots positive`, m.signOk);
   check(`${key}: the favourite carries the shortest price`, m.favShortest);
 }
-check("playoff market: exactly 6 of 12 qualify per season", near(markets.playoffSum, 6, 0.002), `${markets.playoffSum.toFixed(4)}`);
+check(`playoff market: exactly ${model.playoffTeams} of 12 qualify per season`, near(markets.playoffSum, model.playoffTeams, 0.002), `${markets.playoffSum.toFixed(4)}`);
 check("playoff yes/no pairs each hold ~6%", markets.playoffEach.every(x => x.sum > 1.045 && x.sum < 1.075));
 check("playoff yes/no pairs price the right way round", markets.playoffEach.every(x => x.signs));
 check("playoff yes/no: the likelier side is the shorter price", markets.playoffEach.every(x => x.ordered));
 check("exactly 3 division winners per season", near(markets.divWinTotal, 3, 0.002), `${markets.divWinTotal.toFixed(4)}`);
 check("exactly 3 division cellar-dwellers per season", near(markets.divLastTotal, 3, 0.002), `${markets.divLastTotal.toFixed(4)}`);
-check("exactly 2 first-round byes per season", near(markets.byeTotal, 2, 0.002), `${markets.byeTotal.toFixed(4)}`);
+check(`exactly ${PO_BYES} first-round bye(s) per season`, near(markets.byeTotal, PO_BYES, 0.002), `${markets.byeTotal.toFixed(4)}`);
 
 } catch (e) {
   check(`group ran to completion: ${"Market probabilities"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
@@ -466,7 +472,8 @@ var dom = await page.evaluate(() => {
     boards: p.querySelectorAll(".board").length,
     rows: p.querySelectorAll(".orow").length,
     prices: prices.length,
-    wellFormed: prices.every(t => /^[+-]\d+$/.test(t)),
+    // A runner with no chance at all (eliminated: 0.0%) has no price to post.
+    wellFormed: prices.every((t, i) => /^[+-]\d+$/.test(t) || (t === "—" && truths[i] === "0.0%")),
     truthsWellFormed: truths.every(t => /^\d+\.\d%$/.test(t)),
     holdsWellFormed: holds.every(t => /^Hold \d+\.\d%$/.test(t)),
     notice: !!p.querySelector(".notice"),
@@ -1219,7 +1226,7 @@ check("the projection ranks every manager exactly once", projB.n === 12 && projB
 check("it is ordered by projected scoring", projB.sortedByProjection);
 check("it is the odds model itself, not a second opinion", projB.matchesOddsModel);
 check("the draft and record split adds back to the edge", projB.splitAddsUp);
-check("projected playoff odds still sum to six", near(projB.playoffSum, 6, 0.02), `${projB.playoffSum}`);
+check(`projected playoff odds still sum to the ${model.playoffTeams} playoff places`, near(projB.playoffSum, model.playoffTeams, 0.02), `${projB.playoffSum}`);
 check("projected wins still sum to 84", near(projB.winsSum, 84, 0.05), `${projB.winsSum}`);
 check("no NaN in the projection", projB.finite);
 
@@ -2254,7 +2261,12 @@ await ppV4Mobile.close();
 var ppInj = await page.evaluate(async () => {
   const D = window.__CCUBED, L = await D.liveOnce();
   if (!L.live || !L.model) return { skip: true };
-  const cut = L.live.teams.map((_, i) => (i === 0 ? 0.6 : 1)), pws = L.live.pws;
+  // With regular-season weeks left the cut shows in wins. After the regular
+  // season (bracket phase) wins are banked, so it must show in the title odds of
+  // a team still in the field.
+  const bracketPhase = !L.live.weeks.length && !(L.live.pending || []).length;
+  const k = bracketPhase && L.lsim ? Math.max(0, L.lsim.title.findIndex(t => t > 0)) : 0;
+  const cut = L.live.teams.map((_, i) => (i === k ? 0.6 : 1)), pws = L.live.pws;
   const multByWeek = new Map([...L.live.weeks.map(w => w.week), pws, pws + 1, pws + 2].map(w => [w, cut]));
   const live2 = { ...L.live, multByWeek };
   const job = structuredClone(D.pictureJob(L.model, live2, 400, 3000));   // what the worker receives
@@ -2267,7 +2279,7 @@ var ppInj = await page.evaluate(async () => {
     carries: job.live.multByWeek instanceof Map && job.live.multByWeek.size === multByWeek.size && job.live.pws === pws,
     mainExact: run.main.playoff.every((p, i) => p === direct.playoff[i]),
     forcedExact: !g || run.forced[0].ifA.playoff.every((p, i) => p === dForced.playoff[i]),
-    cutBites: direct.wins[0] < healthy.wins[0],
+    cutBites: bracketPhase ? direct.title[k] < healthy.title[k] : direct.wins[0] < healthy.wins[0],
   };
 });
 if (ppInj.skip) {
@@ -2525,7 +2537,7 @@ var ppEng = await page.evaluate(async () => {
 });
 check(`every team's seed odds plus miss odds sum to 100% (${ppEng.src})`, ppEng.rowsOk && ppEng.pctOk);
 check("every seed column sums to 100% across teams", ppEng.colsOk);
-check("seed columns match the playoff-seed count", ppEng.P === 6);
+check("seed columns match the playoff-seed count", ppEng.P === model.playoffTeams && ppEng.P === model.sleeperPlayoffTeams, `${ppEng.P}`);
 check("playoff odds are the sum of the seed odds", ppEng.playoffIsSeedSum);
 check("the picture's playoff odds equal the Odds tab's for the same inputs, exactly", ppEng.equalsOdds);
 check("the Odds tab's default path is unchanged by the new options", ppEng.preUnchanged);
@@ -4676,6 +4688,83 @@ check("the draft-day projection is kept alongside it", post.priorKept);
   check(`group ran to completion: ${"The line moves on results, slowly"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
 }
 try {
+group("The odds snapshot's ready condition is reached");
+// build-odds-snapshot.mjs waits for body.dataset.liveReady after opening the
+// Odds tab. If the model is not ok, the tab removes #liveHost and never sets
+// it — the Dec 2026 failure, when Sleeper moved the league to seven playoff
+// teams. Catch that here, with the same wait the snapshot makes.
+await page.click('#tabs button[data-tab="odds"]');
+const lrReached = await page.waitForFunction(() => document.body.dataset.liveReady, null, { timeout: 90000 })
+  .then(() => true).catch(() => false);
+var lr = await page.evaluate(() => {
+  const D = window.__CCUBED, M = window.__ODDS, S = window.__SIM, L = window.__LIVE, LS = window.__LSIM;
+  const season = D.DB.seasons[0];
+  const n = LS ? LS.sims : 0, sum = a => a.reduce((x, y) => x + y, 0);
+  const wb = season.wb || [];
+  const drawnField = new Set();
+  for (const m of wb) for (const [t, f] of [[m.t1, m.t1_from], [m.t2, m.t2_from]]) if (t != null && !f) drawnField.add(t);
+  const regOver = !!L && !L.weeks.length && !(L.pending || []).length;
+  const reg = season.games.filter(g => !g.playoff);
+  const W = new Map();
+  for (const g of reg) {
+    const w = g.a.pts > g.b.pts ? g.a.rid : g.b.pts > g.a.pts ? g.b.rid : null;
+    for (const s of [g.a, g.b]) W.set(s.rid, (W.get(s.rid) || 0) + (w == null ? 0.5 : w === s.rid ? 1 : 0));
+  }
+  return {
+    liveReady: document.body.dataset.liveReady || null,
+    liveHost: !!document.getElementById("liveHost"),
+    modelOk: !!(M && M.ok), sim: !!S, P: M && M.playoffTeams, live: !!L, lsim: !!LS, regOver,
+    title: LS ? sum(LS.title) / n : null, last: LS ? sum(LS.last) / n : null,
+    bye: LS ? sum(LS.bye) / n : null, playoff: LS ? sum(LS.playoff) / n : null,
+    // Once the regular season is over the field is settled: in or out, nothing between.
+    settled: LS ? LS.playoff.every(c => c === 0 || c === n) : null,
+    // ...and it is the field Sleeper drew, when it has drawn one.
+    drawnMatch: LS && wb.length && drawnField.size
+      ? L.teams.every((t, i) => (LS.playoff[i] === n) === drawnField.has(t.rid)) : null,
+    // A playoff game never banks a regular-season win.
+    w0Reg: L ? L.teams.every((t, i) => Math.abs(L.W0[i] - (W.get(t.rid) || 0)) < 1e-9) : null,
+    // Only a team in the field can win the title.
+    titleInField: LS ? LS.title.every((c, i) => c === 0 || LS.playoff[i] > 0) : null,
+  };
+});
+check("liveReady is set after opening the Odds tab (what build-odds-snapshot.mjs waits for)", lrReached && !!lr.liveReady,
+  JSON.stringify({ liveReady: lr.liveReady, liveHost: lr.liveHost, modelOk: lr.modelOk, sim: lr.sim, P: lr.P }));
+check("the live board is priced, not waiting, while the title is still being played for", lr.liveReady === "1" || !lr.regOver,
+  `${lr.liveReady}`);
+if (lr.lsim) {
+  check("live board: exactly one champion per season", near(lr.title, 1, 1e-9), `${lr.title}`);
+  check("live board: exactly one last place per season", near(lr.last, 1, 1e-9), `${lr.last}`);
+  check(`live board: exactly ${lr.P} playoff teams`, near(lr.playoff, lr.P, 1e-9), `${lr.playoff}`);
+  check(`live board: ${lr.P === 6 ? 2 : 1} first-round bye(s)`, near(lr.bye, lr.P === 6 ? 2 : 1, 1e-9), `${lr.bye}`);
+  check("live board: only playoff teams can win the title", lr.titleInField);
+  check("live board: the banked record is regular-season games only", lr.w0Reg);
+  if (lr.regOver) {
+    check("regular season over: playoff odds are exactly 1 or 0", lr.settled);
+    if (lr.drawnMatch !== null) check("regular season over: the field is the one Sleeper drew", lr.drawnMatch);
+  }
+}
+// The seven-team bracket and bowl, on a field we choose (seeds 0..6, bowl 7..11).
+var b7 = await page.evaluate(() => {
+  const D = window.__CCUBED;
+  const wb = D.bracket7([0, 1, 2, 3, 4, 5, 6]), lb = D.bowl5([7, 8, 9, 10, 11]);
+  const r1 = wb.filter(m => m.r === 1).map(m => [m.t1, m.t2].sort((a, b) => a - b).join("v")).sort();
+  const r1b = lb.filter(m => m.r === 1).map(m => [m.t1, m.t2].sort((a, b) => a - b).join("v"));
+  return {
+    r1, byeOnly0: !wb.filter(m => m.r === 1).some(m => m.t1 === 0 || m.t2 === 0),
+    seed1MeetsW45: wb.some(m => m.r === 2 && m.t1 === 0 && m.t2_from && m.t2_from.w === wb.find(x => x.t1 === 3 && x.t2 === 4).m),
+    final: wb.filter(m => m.p === 1).length === 1,
+    r1b, bowlByes: [9, 10, 11].every(i => !lb.some(m => m.r === 1 && (m.t1 === i || m.t2 === i))),
+    sameField: D.sameField(wb, [0, 1, 2, 3, 4, 5, 6]) && !D.sameField(wb, [0, 1, 2, 3, 4, 5, 7]),
+  };
+});
+check("7-team bracket: round one is 4v5, 3v6, 2v7", JSON.stringify(b7.r1) === JSON.stringify(["1v6", "2v5", "3v4"]), JSON.stringify(b7.r1));
+check("7-team bracket: only seed 1 has a bye, and meets the 4v5 winner", b7.byeOnly0 && b7.seed1MeetsW45 && b7.final);
+check("5-team bowl: seeds 8 and 9 play round one, seeds 10-12 have byes", JSON.stringify(b7.r1b) === '["7v8"]' && b7.bowlByes, JSON.stringify(b7.r1b));
+check("a drawn bracket is only used when its field is the seeded field", b7.sameField);
+} catch (e) {
+  check(`group ran to completion: ${"The odds snapshot's ready condition is reached"}`, false, String(e && e.message || e).split("\n")[0].slice(0, 200));
+}
+try {
 group("The live board prices the season being played");
 
 var lsim = await page.evaluate(() => {
@@ -4731,9 +4820,9 @@ check("injuries are charged to the next week and no other", lsim.adjWeek === 8, 
 check("the banked record is carried in exactly", lsim.w0, "7-0 / 0-7 split not preserved");
 check("42 games banked, 42 left", lsim.decided === 42 && lsim.remaining === 42, `${lsim.decided}/${lsim.remaining}`);
 check("exactly one champion per simulated season", near(lsim.title, 1, 1e-9), `${lsim.title}`);
-check("exactly six playoff teams", near(lsim.playoff, 6, 1e-9), `${lsim.playoff}`);
+check(`exactly ${model.playoffTeams} playoff teams`, near(lsim.playoff, model.playoffTeams, 1e-9), `${lsim.playoff}`);
 check("exactly three division winners", near(lsim.divWin, 3, 1e-9), `${lsim.divWin}`);
-check("exactly two byes", near(lsim.bye, 2, 1e-9), `${lsim.bye}`);
+check(`exactly ${PO_BYES} bye(s)`, near(lsim.bye, PO_BYES, 1e-9), `${lsim.bye}`);
 check("exactly one team finishes twelfth", near(lsim.last, 1, 1e-9), `${lsim.last}`);
 check("teams that won every game are nearly certain to make it", lsim.winnersIn > 0.95, `${lsim.winnersIn}`);
 check("teams that lost every game are nearly certain not to", lsim.losersIn < 0.05, `${lsim.losersIn}`);
@@ -5780,8 +5869,9 @@ if (fxLive.ok) {
   const hv = await page.evaluate(() => {
     const lb = [...document.querySelectorAll('#liveHost [data-board="live"]')]
       .find(b => /To make the playoffs/.test(b.querySelector(".bt").textContent));
-    const fx = document.querySelector('.fxm .fxm-line-view[data-line="live"] .fxm-mkt[data-market="playoff"] .hold');
-    return { board: lb && lb.querySelector(".hold").textContent.trim(), fxm: fx && fx.textContent.trim() };
+    const fx = document.querySelector('.fxm .fxm-line-view[data-line="live"] .fxm-mkt[data-market="playoff"] :is(.hold, .settled)');
+    // A settled market (field set) posts "Settled" instead of a hold; both labels must still agree.
+    return { board: lb && lb.querySelector(":is(.hold, .settled)").textContent.trim(), fxm: fx && fx.textContent.trim() };
   });
   check("futures: the live Make playoffs hold label equals the live playoff board's", !!hv.board && hv.fxm === hv.board, `${hv.fxm} vs ${hv.board}`);
 } else check("futures: the live Make playoffs hold label equals the live playoff board's", true, FX_SKIP);
@@ -5796,7 +5886,9 @@ var fxRows = mk => page.evaluate(mk => {
 var byBoard = rows => Object.values(rows.reduce((a, r) => ((a[r.board] = a[r.board] || []).push(r), a), {}));
 var ranked = rows => byBoard(rows).every(g => g.every((r, i) => r.rk === String(i + 1)));
 var oddsOrdered = (rows, priced = true) => byBoard(rows).every(g =>
-  g.every((r, i) => i === 0 || (g[i - 1].key >= r.key && (!priced || g[i - 1].price <= r.price))));
+  g.every((r, i) => i === 0 || (g[i - 1].key >= r.key && (!priced || g[i - 1].price <= r.price
+    // a runner with no chance (key 0) has no price to post, and sorts last
+    || (Number.isNaN(r.price) && r.key === 0)))));
 
 var so = {};
 for (const mk of ["title", "playoff", "divWin", "wins"]) {

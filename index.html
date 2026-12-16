@@ -545,7 +545,7 @@
     padding:12px 15px;background:var(--raised);border-bottom:1px solid var(--grid)}
   .bhead .bt{font-size:14.5px;font-weight:800;letter-spacing:-.01em;min-width:0}
   .bhead .bs{font-size:11.5px;color:var(--muted);font-weight:600;display:block;margin-top:2px;line-height:1.4}
-  .bhead .hold{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  .bhead .hold,.bhead .settled{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
     color:var(--hold);border:1px solid rgba(185,140,255,.4);background:rgba(185,140,255,.09);
     border-radius:6px;padding:4px 7px;white-space:nowrap;font-weight:700;flex:none}
 
@@ -6272,15 +6272,25 @@ function priceBinary(rows, hold = ODDS_HOLD) {
   });
 }
 
+/** A board's hold label; a settled market (null) holds nothing and says so. */
+const holdTag = h => h == null ? `<span class="settled">Settled</span>`
+  : `<span class="hold">Hold ${(h * 100).toFixed(1)}%</span>`;
+
 /**
  * What the book actually holds once prices are rounded to real increments.
  * A yes/no market holds on each runner separately, so it is the average of the
  * two-way overrounds rather than the sum of the field.
  */
 const marketHold = priced => {
-  if (priced.length && priced[0] && priced[0].noPostedP != null) {
-    return priced.reduce((a, r) => a + ((r.postedP || 0) + (r.noPostedP || 0) - 1), 0) / priced.length;
+  if (priced.length && priced[0] && "noPostedP" in priced[0]) {
+    // A settled runner (clinched or out) has only one side to post, so it
+    // holds nothing; average over the runners still taking both sides.
+    const open = priced.filter(r => r.postedP != null && r.noPostedP != null);
+    if (!open.length) return null;   // every runner settled: no book to hold
+    return open.reduce((a, r) => a + (r.postedP + r.noPostedP - 1), 0) / open.length;
   }
+  // One runner certain (a division already won): the market is settled.
+  if (priced.some(r => r.p === 1)) return null;
   return priced.reduce((a, r) => a + (r.postedP || 0), 0) - 1;
 };
 
@@ -6336,6 +6346,9 @@ function buildSchedule(teams, weeks) {
  * just the roster he happened to have that year, then keep only the first.
  * Returns null whenever the league isn't in a shape this can honestly price.
  */
+/** Playoff field sizes the simulator has a bracket for (12 teams, 3 divisions). */
+const ODDS_PLAYOFF_SIZES = [6, 7];
+
 async function oddsModel() {
   const cur = DB.seasons[0];
   if (!cur || !cur.rosters || !cur.divCount) return null;
@@ -6446,16 +6459,21 @@ async function oddsModel() {
   const playoffTeams = cur.playoffTeams || 6;
   const sched = buildSchedule(teams, weeks);
 
-  // The consolation bracket below is the one Sleeper actually builds for a
-  // 12-team, 6-playoff-team league. Anything else and we don't post a board.
+  // The brackets below are the ones Sleeper actually builds for a 12-team league
+  // with 6 playoff teams (two byes, 6-team toilet bowl) or 7 (one bye, 5-team
+  // toilet bowl) — playoff_teams is read from Sleeper, never assumed. Anything
+  // else and we don't post a board.
   // Year one has no history to rank on, so the draft has to have happened or
   // there is genuinely nothing to price and the board stays shut.
   const haveSignal = haveHist || postDraft;
   const ok = !!sched && haveSignal
-    && teams.length === 12 && playoffTeams === 6 && cur.divCount === 3;
+    && teams.length === 12 && ODDS_PLAYOFF_SIZES.includes(playoffTeams) && cur.divCount === 3;
 
   return {
     ok, postDraft, teams, sched, weeks, playoffTeams, weekSd,
+    // Sleeper's brackets as drawn (empty until the regular season ends), so the
+    // live board can play the real pairings and bank the real playoff results.
+    wb: cur.wb || [], lb: cur.lb || [], pws: cur.pws || 15,
     // What the board is standing on, so the page can say it out loud.
     haveHist, weekSdFitted, borrowed: !haveHist || weekSdFitted == null,
     priorSource: PRIOR.source,
@@ -6540,6 +6558,82 @@ function h2hFrom(games, idxOf, N) {
   return H;
 }
 
+/* ------------------------------------------- the seven-team playoff */
+
+/**
+ * The brackets in Sleeper's own shape — {m, r, p, t1, t2, t1_from, t2_from,
+ * w, l} with team indexes in place of roster ids — so the drawn bracket and the
+ * fallback below are played by the same code. In the toilet bowl Sleeper's `w`
+ * is the team that LOST the game and fell a rung (see placementsOf), so the
+ * p:1 match's `w` is last place.
+ *
+ * Seven teams, as Sleeper draws them: seed 1 sits out round one, which is
+ * 4v5, 3v6 and 2v7; seed 1 then meets the 4v5 winner while the other two
+ * round-one winners meet; the two survivors play the final. `seeds` is the
+ * field best first.
+ */
+function bracket7(s) {
+  return [
+    { m: 1, r: 1, t1: s[3], t2: s[4] },
+    { m: 2, r: 1, t1: s[2], t2: s[5] },
+    { m: 3, r: 1, t1: s[1], t2: s[6] },
+    { m: 4, r: 2, t1: s[0], t2_from: { w: 1 } },
+    { m: 5, r: 2, t1_from: { w: 2 }, t2_from: { w: 3 } },
+    { m: 7, r: 3, p: 1, t1_from: { w: 4 }, t2_from: { w: 5 } },
+  ];
+}
+
+/**
+ * The five-team toilet bowl, losers advancing. `L` is seeds 8-12, best first.
+ * Seeds 8 and 9 play round one and the loser falls to meet seed 12; seeds 10
+ * and 11 meet in round two; the two losers of round two play the final, and
+ * its loser is last. Seeds 10-12 are the three bowl byes.
+ */
+function bowl5(L) {
+  return [
+    { m: 1, r: 1, t1: L[1], t2: L[0] },
+    { m: 2, r: 2, t1: L[4], t2_from: { w: 1 } },
+    { m: 3, r: 2, t1: L[3], t2: L[2] },
+    { m: 4, r: 3, p: 1, t1_from: { w: 2 }, t2_from: { w: 3 } },
+  ];
+}
+
+const playoffKey = (week, a, b) => `${week}|${Math.min(a, b)}-${Math.max(a, b)}`;
+
+/** True when the teams a bracket names outright are exactly `field`. */
+function sameField(matches, field) {
+  const named = new Set();
+  for (const mt of matches) for (const t of [mt.t1, mt.t2]) if (t != null && !(mt.t1_from && t === mt.t1) && !(mt.t2_from && t === mt.t2)) named.add(t);
+  return named.size === field.length && field.every(i => named.has(i));
+}
+
+/**
+ * Sleeper's drawn brackets and the playoff games already played or in flight,
+ * in the simulator's team indexes. A bracket is used only when round one is
+ * fully drawn and every roster in it is known; otherwise it is null and the
+ * simulator draws the bracket itself.
+ */
+function drawnPlayoffs(model, live, teams) {
+  const idx = new Map(teams.map((t, i) => [t.rid, i]));
+  const conv = list => {
+    const ms = (list || []).filter(Boolean);
+    const r1 = ms.filter(m => Number(m.r) === 1);
+    if (!r1.length || r1.some(m => !idx.has(m.t1) || !idx.has(m.t2))) return null;
+    const at = rid => (rid != null && idx.has(rid) ? idx.get(rid) : null);
+    return ms.map(m => ({
+      m: m.m, r: Number(m.r), p: m.p, t1: at(m.t1), t2: at(m.t2),
+      t1_from: m.t1_from || null, t2_from: m.t2_from || null, w: at(m.w), l: at(m.l),
+    })).sort((x, y) => x.r - y.r || x.m - y.m);
+  };
+  const done = new Map(), inPlay = new Map();
+  for (const g of live.playoffDone || []) {
+    if (g.aPts === g.bPts) continue;
+    done.set(playoffKey(g.week, g.a, g.b), g.aPts > g.bPts ? [g.a, g.b] : [g.b, g.a]);
+  }
+  for (const g of live.playoffLive || []) inPlay.set(playoffKey(g.week, g.a, g.b), g);
+  return { wb: conv(model.wb), lb: conv(model.lb), done, inPlay, pws: live.pws || model.pws || 15 };
+}
+
 /**
  * Run the season out and count what happens.
  *
@@ -6595,6 +6689,11 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
     H0 = new Float64Array(N * N);
     for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) H0[a * N + b] = live.H2H0[a][b] || 0;
   }
+  // Seven-team format only: once the regular season is fully banked the seeds
+  // cannot move, so Sleeper's drawn brackets and the playoff results so far are
+  // the ground truth. Before that (and for six teams) nothing here is read.
+  const PO = playoffTeams === 7 && live && !slate.length && !hasPending
+    ? drawnPlayoffs(model, live, teams) : null;
 
   for (let s = 0; s < sims; s++) {
     // Preseason: the roster nobody has drafted yet, one draw per manager per
@@ -6657,7 +6756,9 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
     for (const i of seeds) C.playoff[i]++;
     for (let k = 0; k < seeds.length; k++) C.seed[seeds[k]][k]++;
     for (let i = 0; i < N; i++) if (!seeds.includes(i)) C.miss[i]++;
-    C.bye[seeds[0]]++; C.bye[seeds[1]]++;
+    // Six teams: seeds 1-2 sit out round one. Seven: only seed 1 does.
+    C.bye[seeds[0]]++;
+    if (playoffTeams === 6) C.bye[seeds[1]]++;
 
     // Playoff rounds are weeks pws, pws+1, pws+2; an injury plan that runs into
     // them (a return date past the regular season, or season-ending) cuts them too.
@@ -6673,6 +6774,53 @@ function simulateSeason(model, sims = ODDS_SIMS, live = null, opts = null) {
     const roll = (i, r) => gau(lvl[i] * pcut(i, r) - plost(i, r), weekSd);
     const duel = (a, b, r = 0) => roll(a, r) > roll(b, r) ? [a, b] : [b, a];
     const sp = new Map(seeds.map((x, i) => [x, i]));
+
+    if (playoffTeams === 7) {
+      // Seven-team field, five-team toilet bowl: played as Sleeper drew them
+      // once it has, otherwise as Sleeper draws them (see bracket7/bowl5).
+      // A tie already played (or being played) is banked or drawn from where
+      // it stands; only the rest is simulated. Returns the team in the p:1
+      // match's `w` slot — the champion, or in the toilet bowl the team that
+      // advanced by losing the last game: last place.
+      const playBracket = (matches, toilet) => {
+        const res = new Map();
+        const side = (t, from) => {
+          if (!from) return t;
+          const r = res.get(from.w != null ? from.w : from.l);
+          return r ? (from.w != null ? r.w : r.l) : null;
+        };
+        let top = null;
+        for (const mt of matches) {
+          const a = side(mt.t1, mt.t1_from), b = side(mt.t2, mt.t2_from);
+          if (a == null || b == null) continue;
+          let r;
+          if (mt.w != null && mt.l != null && (mt.w === a || mt.w === b)) r = { w: mt.w, l: mt.l };
+          else {
+            const key = playoffKey(PO ? PO.pws + mt.r - 1 : PW + mt.r - 1, a, b);
+            const done = PO && PO.done.get(key), inPlay = PO && PO.inPlay.get(key);
+            let gw, gl;
+            if (done) [gw, gl] = done;
+            else if (inPlay) {
+              const sa = gau(inPlay.eA, inPlay.sdA), sb = gau(inPlay.eB, inPlay.sdB);
+              [gw, gl] = sa > sb ? [inPlay.a, inPlay.b] : [inPlay.b, inPlay.a];
+            } else [gw, gl] = duel(a, b, mt.r - 1);
+            r = toilet ? { w: gl, l: gw } : { w: gw, l: gl };
+          }
+          res.set(mt.m, r);
+          if (mt.p === 1) top = r.w;
+        }
+        return top;
+      };
+      const L = rest.slice(wilds);
+      for (let k = 0; k < L.length; k++) C.bowlSeed[L[k]][k]++;
+      const drawn = PO && PO.wb && sameField(PO.wb, seeds) ? PO.wb : null;
+      const bowl = PO && PO.lb && sameField(PO.lb, L) ? PO.lb : null;
+      const champ = playBracket(drawn || bracket7(seeds), false);
+      const dead = playBracket(bowl || bowl5(L), true);
+      C.title[champ]++;
+      C.last[dead]++;
+      continue;
+    }
 
     // Winners bracket, weeks 15-17. Seeds 1-2 sit out the first round.
     const [w1] = duel(seeds[2], seeds[5]);
@@ -7679,19 +7827,44 @@ function liveState(model, season, R, avail, board, throughWeek = null, plan = nu
   // out of the schedule and carry it as pending, priced off where the lineups
   // actually stand, so the board moves on Sunday afternoon instead of Tuesday.
   const liveWk = board && board.ok && board.games.length ? board.week : null;
-  const pending = [];
+  const pws = season.pws || 15;
+  // A playoff week in flight is a bracket game, not a regular-season result:
+  // it must never bank a win or points-for, so it is carried apart and played
+  // inside the bracket instead. (Seven-team format; the six-team board is left
+  // exactly as it was.)
+  const liveIsPlayoff = model.playoffTeams === 7 && liveWk != null && liveWk >= pws;
+  const pending = [], playoffLive = [];
   if (liveWk != null) {
     for (const g of board.games) {
       const a = idx.get(g.a.rid), b = idx.get(g.b.rid);
       if (a == null || b == null) continue;
-      pending.push({ a, b, eA: g.A.expected, eB: g.B.expected, sdA: g.A.sd, sdB: g.B.sd, pA: g.pA });
+      const row = { a, b, eA: g.A.expected, eB: g.B.expected, sdA: g.A.sd, sdB: g.B.sd, pA: g.pA };
+      if (liveIsPlayoff) playoffLive.push({ ...row, week: liveWk });
+      else pending.push(row);
     }
+  }
+  // Finished playoff games, for the bracket only (DB.games tags them playoff).
+  const playoffDone = [];
+  for (const g of season.games || []) {
+    if (!g.playoff) continue;
+    const a = idx.get(g.a.rid), b = idx.get(g.b.rid);
+    if (a == null || b == null) continue;
+    playoffDone.push({ week: g.week, a, b, aPts: g.a.pts, bPts: g.b.pts });
   }
   const weeks = weeksOf((R.upcoming || []).filter(g => g.week !== liveWk), idx);
   const H2H0 = h2hFrom(R.decided, rid => idx.get(rid), N);
   // Nothing banked and nothing in flight means there is nothing to reprice from.
   if (!played && !pending.length) return null;
-  if (!weeks.length && !pending.length) return null;
+  // The regular season is over. With a six-team field that is the end of the
+  // live board, as it always was. With seven, the title is still being played
+  // for: price it off the bracket until Sleeper has a champion.
+  const wbFinal = (season.wb || []).find(m => m && m.p === 1);
+  const bracketOpen = model.playoffTeams === 7 && !season.complete && !(wbFinal && wbFinal.w != null);
+  if (!weeks.length && !pending.length && !bracketOpen) return null;
+  // The bracket round to come (or being played) once the regular season is done.
+  const lastPlayoffDone = Math.max(pws - 1, ...playoffDone.map(g => g.week));
+  const playoffWeek = weeks.length || pending.length ? null
+    : liveIsPlayoff ? liveWk : Math.min(pws + 2, lastPlayoffDone + 1);
   // The single next-week haircut, kept for callers without an injury plan.
   const mult = teams.map(t => {
     const a = avail && avail.get(t.rid);
@@ -7717,7 +7890,7 @@ function liveState(model, season, R, avail, board, throughWeek = null, plan = nu
   }
   return {
     teams, idx, W0, PF0, H2H0, weeks, mult, multByWeek, lostByWeek, plan, pending, liveWeek: liveWk, throughWeek,
-    pws: season.pws || 15,
+    pws, playoffLive, playoffDone, playoffWeek,
     // Injuries bite on the next week nobody has started. A week already in
     // flight is priced off who has actually played, not off a status.
     adjWeek: weeks.length ? weeks[0].week : null,
@@ -7779,7 +7952,7 @@ function oddsBoard(title, sub, priced, noteFn) {
   b.dataset.board = "opening";
   b.innerHTML = `<div class="bhead">
     <span class="bt">${esc(title)}${sub ? `<span class="bs">${esc(sub)}</span>` : ""}</span>
-    <span class="hold">Hold ${(marketHold(priced) * 100).toFixed(1)}%</span></div>`;
+    ${holdTag(marketHold(priced))}</div>`;
   priced.forEach((r, i) => {
     const btn = el("button", "orow");
     btn.innerHTML = `<span class="rk">${i + 1}</span>${avatarHTML(r.uid, "sm avcell")}
@@ -8062,7 +8235,7 @@ function liveBoard(title, sub, priced, openBy, noteFn) {
   b.dataset.board = "live";
   b.innerHTML = `<div class="bhead">
     <span class="bt">${esc(title)}${sub ? `<span class="bs">${esc(sub)}</span>` : ""}</span>
-    <span class="hold">Hold ${(marketHold(priced) * 100).toFixed(1)}%</span></div>`;
+    ${holdTag(marketHold(priced))}</div>`;
   priced.forEach((r, i) => {
     const was = openBy.get(r.uid);
     const btn = el("button", "orow live");
@@ -8797,12 +8970,18 @@ function renderLive(host, model, sim, live, lsim, inj, avail, board, R, asOf = n
   const n = lsim.sims, o = sim.sims, T = model.teams;
   const inFlight = live.liveWeek;
   const lastDone = inFlight != null ? inFlight - 1
-    : (live.adjWeek != null ? live.adjWeek - 1 : 0);
+    : live.adjWeek != null ? live.adjWeek - 1
+    : live.playoffWeek != null ? live.playoffWeek - 1 : 0;
+  // After the regular season (seven-team format) the title is priced off the bracket.
+  const bracketPhase = inFlight == null && live.adjWeek == null && live.playoffWeek != null;
 
   host.appendChild(sechead("The live board",
     `${inFlight != null
       ? `Week ${inFlight} is being played, and these prices move with it — every matchup is valued off
          where the lineups actually stand, not off who happens to be ahead.`
+      : bracketPhase
+      ? `The regular season is over: ${live.decided} games banked and the field is set. The title is
+         priced off the playoff bracket as Sleeper drew it, with every playoff result banked as it comes in.`
       : `Repriced off ${live.decided} finished game${live.decided === 1 ? "" : "s"} and the
          ${live.remaining} fixtures still on the schedule.`}
      The opening line is kept beside every price so you can see what the season has changed.`));
@@ -8844,7 +9023,7 @@ function renderLive(host, model, sim, live, lsim, inj, avail, board, R, asOf = n
   strip.innerHTML = `
     <span><span class="k">Through</span><b>Week ${Math.max(0, lastDone)}</b></span>
     <span><span class="k">${inFlight != null ? "In play" : "Next up"}</span>
-      <b>Week ${inFlight != null ? inFlight : (live.adjWeek ?? "—")}</b></span>
+      <b>Week ${inFlight != null ? inFlight : (live.adjWeek ?? live.playoffWeek ?? "—")}</b></span>
     <span><span class="k">Games banked</span><b>${live.decided}</b></span>
     <span><span class="k">Left to play</span><b>${live.remaining + (live.pending || []).length}</b></span>
     <span><span class="k">Updated</span><b>${esc(new Date(live.at || Date.now())
@@ -9668,13 +9847,13 @@ function futuresMarkets(model, sim, hero) {
     // live boards price it (priceMarket over the field, marketHold for the hold).
     const race = (title, sub, ids, key, note, div, injured) => {
       const priced = priceMarket(ids.map(i => ({ uid: T[i].uid, i, p: S[key][i] / n })));
-      return { title, sub, div, hold: `Hold ${(marketHold(priced) * 100).toFixed(1)}%`,
+      return { title, sub, div, hold: holdTag(marketHold(priced)),
         rows: priced.map(r => ({ i: r.i, key: r.p, prices: [r], labels: [null], note: note(r.i), inj: injured ? inj(r.i) : "" })) };
     };
     // A yes/no book holds on each runner separately: the label is marketHold's
     // average two-way overround, exactly as the live board's playoff board posts it.
-    const twoWayHold = rows => `Hold ${(marketHold(rows.map(r =>
-      ({ postedP: r.prices[0].postedP, noPostedP: r.prices[1].postedP }))) * 100).toFixed(1)}%`;
+    const twoWayHold = rows => holdTag(marketHold(rows.map(r =>
+      ({ postedP: r.prices[0].postedP, noPostedP: r.prices[1].postedP }))));
     // Every manager is his own yes/no book, as the playoff board always priced it.
     const yesNo = (title, sub, key, note, injured) => {
       const rows = all.map(i => {
@@ -9760,7 +9939,7 @@ function futuresMarkets(model, sim, hero) {
         if (bd.div != null) bd.el.dataset.div = bd.div;
         bd.el.innerHTML = `<div class="bhead">
           <span class="bt">${esc(bd.title)}<span class="bs">${esc(bd.sub)}</span></span>
-          <span class="hold">${bd.hold}</span></div>`;
+          ${bd.hold}</div>`;
         bd.items = bd.rows.map(r => {
           const uid = T[r.i].uid, row = el("button", `orow fxm-row${m.two ? " two" : ""}`);
           row.type = "button";
@@ -10064,7 +10243,7 @@ function panelOdds(model, sim) {
     p.appendChild(notice);
     p.appendChild(el("div", "empty",
       `<b>No board today</b>The simulation only prices the format it has been checked
-       against — twelve teams, three divisions, six playoff teams, a fourteen-week
+       against — twelve teams, three divisions, six or seven playoff teams, a fourteen-week
        season. This league doesn't currently match it, so rather than post numbers
        that don't mean anything, it posts nothing.`));
     return p;
@@ -11873,10 +12052,14 @@ function currentGames(model, live) {
 function pictureJob(model, live, whatIfSims = WHATIF_SIMS, sims = ODDS_SIMS) {
   const m = {
     ok: model.ok, weekSd: model.weekSd, seasonSd: model.seasonSd, playoffTeams: model.playoffTeams,
-    weeks: model.weeks, sched: model.sched, teams: model.teams.map(t => ({ mean: t.mean, div: t.div })),
+    weeks: model.weeks, sched: model.sched, teams: model.teams.map(t => ({ mean: t.mean, div: t.div, rid: t.rid })),
+    // The drawn brackets (seven-team format), as plain data.
+    wb: model.wb || [], lb: model.lb || [], pws: model.pws,
   };
   const l = live ? {
-    teams: live.teams.map(t => ({ mean: t.mean, levelSd: t.levelSd, div: t.div })),
+    teams: live.teams.map(t => ({ mean: t.mean, levelSd: t.levelSd, div: t.div, rid: t.rid })),
+    playoffLive: (live.playoffLive || []).map(g => ({ ...g })),
+    playoffDone: (live.playoffDone || []).map(g => ({ ...g })),
     weeks: live.weeks.map(w => ({ week: w.week, pairs: w.pairs.map(p => p.slice()) })),
     W0: live.W0.slice(), PF0: live.PF0.slice(), mult: live.mult.slice(), adjWeek: live.adjWeek,
     H2H0: live.H2H0 ? live.H2H0.map(r => r.slice()) : null,
@@ -11931,6 +12114,8 @@ function pictureWorkerSource() {
     rng.toString(), `const gaussFrom = ${gaussFrom.toString()};`,
     `const LeagueTiebreak = { tieOrder: ${LeagueTiebreak.tieOrder.toString()} };`,
     seedField.toString(), tieOrder.toString(), simulateSeason.toString(), pictureRun.toString(),
+    bracket7.toString(), bowl5.toString(), sameField.toString(), drawnPlayoffs.toString(),
+    `const playoffKey = ${playoffKey.toString()};`,
     `onmessage = e => {
       let msg;
       try { msg = { id: e.data.id, ok: true, out: pictureRun(e.data.job) }; }
@@ -16111,6 +16296,7 @@ async function boot() {
       nameOf, teamOf,
       DB, AT, RB, DIST, draftAnalysis, winProb, titleOdds, scoringDist,
       ODDS, SIM, oddsModel, simulateSeason, winTotals, buildSchedule, roundRobin,
+      bracket7, bowl5, sameField, drawnPlayoffs,
       americanOdds, impliedProb, roundOdds, addVig, priceMarket, priceBinary, marketHold,
       fmtOdds, futuresMarkets, liveNow: () => LIVE_NOW,
       ODDS_HOLD, ODDS_SIMS, panelOdds, loadADP, adpValue, adpKey, rosterValue,
