@@ -6818,6 +6818,137 @@
     }
    ],
    "teaser": "🚨 C CUBED | WEEK 14\n\nN² TAKES THE LAST PLAYOFF PLACE, AND ALL SIX IN THE FIELD OUTSCORED THEIR OPPONENTS\n\n🧮 n² (nikhil1123) and Uzzz uzz uzz (jjnhwg) both finished 7-7, and 191.26 points for split them\n🔥 yerra x ecj (saiky7) scored 198.68, the season high, with Jaxon Smith-Njigba's 42.1\n📊 The six playoff teams are the only six above zero on points differential, from +32.02 to +241.40\n\nFull story 👇\nhttps://drewkim623-hash.github.io/ccubed/news/n2-takes-the-last-playoff-place-and-all-six-in-the-field-outscored-their-opponents.html"
+  },
+  {
+   "season": "2026",
+   "slug": "a-team-at-0-percent-paid-50-for-sean-tucker-the-seasons-second-largest-claim",
+   "aliases": [],
+   "date": "2026-12-17",
+   "kind": "opinion",
+   "source": "watch",
+   "kicker": "2026 · week 15",
+   "headline": "A Team at 0 Percent Paid $50 for Sean Tucker, the Season's Second-Largest Claim",
+   "dek": "S2? #jtw #imwallin (yojarshh), 5-9 and at 0 percent to make the playoffs on the site's board, paid $50 for a running back who scored 0 in his one C Cubed start. Tshough (tonypng) spent its first FAAB dollars, $25 on the Buccaneers defense.",
+   "byline": "C Cubed desk",
+   "standfirst": "Waivers · $75 · 2 paid claims",
+   "blocks": [
+    {
+     "type": "p",
+     "lead": true,
+     "text": "The waiver run that cleared after week 14, ahead of week 15, moved $75 on two paid claims, and the bigger one came from a team whose season is over. <b>S2? #jtw #imwallin (yojarshh)</b>, 5-9, paid $50 for Sean Tucker, a Tampa Bay running back, and dropped Tank Dell. The site's odds board has yojarshh at 0 percent to make the playoffs. <b>Tshough (tonypng)</b>, 8-6 and in the field, paid $25 for the Buccaneers defense."
+    },
+    {
+     "type": "stat",
+     "n": "$50",
+     "text": "for Sean Tucker, the second-largest claim of the season behind nikhil1123's $55 for Ollie Gordon in week 3. The season total is now $568 on 47 paid claims."
+    },
+    {
+     "type": "h",
+     "eyebrow": "the $50",
+     "text": "A back who has scored 0 in a C Cubed lineup"
+    },
+    {
+     "type": "p",
+     "text": "Tucker has started once in this league. <b>Uzzz uzz uzz (jjnhwg)</b> added him as a free agent in week 13, started him that week for 0, and dropped him a week later to pay $35 for Pat Bryant. yojarshh lost week 14 to <b>yerra x ecj (saiky7)</b>, 198.68 to 128.64."
+    },
+    {
+     "type": "p",
+     "text": "Dell cost yojarshh $6 in week 6. He started twice, for 5.7 and 6.5, and his best week, 20.5 in week 9, came on the bench. He is listed questionable with a shoulder injury. The claim takes yojarshh to $100 for the season, the most of any team; bigmoneyjos is next at $83."
+    },
+    {
+     "type": "h",
+     "eyebrow": "the $25",
+     "text": "Tshough's first FAAB dollars, on a defense four teams have held"
+    },
+    {
+     "type": "p",
+     "text": "tonypng was the last team that had not paid for a player. To make room for the Buccaneers it dropped Raheim Sanders, a Cleveland back it added as a free agent during week 14 and started that week for 22.7. tonypng has started the Broncos defense in eight weeks, for 72 points, and it scored 1 in week 14, a 114.18 loss."
+    },
+    {
+     "type": "p",
+     "text": "Tampa Bay's defense has now been on four rosters. edyun1 paid $2 for it in week 1, and it has started three times, for 2, 18 and 0. The board gives tonypng a 16.86 percent title chance, priced at +460."
+    },
+    {
+     "type": "p",
+     "text": "The run's one other claim cost nothing: <b>AB x B (asierbelay)</b> took Anthony Richardson Sr. for $0 and dropped Geno Smith, who started twice for it, for 19.44 and 13.52."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "yojarshh",
+       "big": "$50",
+       "sub": "Sean Tucker, RB, TB",
+       "lead": true,
+       "rows": [
+        {
+         "label": "Dropped",
+         "value": "Tank Dell, WR"
+        },
+        {
+         "label": "Record",
+         "value": "5-9"
+        },
+        {
+         "label": "Playoff chance",
+         "value": "0%"
+        },
+        {
+         "label": "Season FAAB",
+         "value": "$100"
+        }
+       ]
+      },
+      {
+       "title": "tonypng",
+       "big": "$25",
+       "sub": "Buccaneers defense",
+       "rows": [
+        {
+         "label": "Dropped",
+         "value": "Raheim Sanders, RB"
+        },
+        {
+         "label": "Record",
+         "value": "8-6"
+        },
+        {
+         "label": "Title chance",
+         "value": "16.86%"
+        },
+        {
+         "label": "Season FAAB",
+         "value": "$25"
+        }
+       ]
+      },
+      {
+       "title": "asierbelay",
+       "big": "$0",
+       "sub": "Anthony Richardson Sr., QB, IND",
+       "rows": [
+        {
+         "label": "Dropped",
+         "value": "Geno Smith, QB"
+        },
+        {
+         "label": "Record",
+         "value": "10-4"
+        },
+        {
+         "label": "Season FAAB",
+         "value": "$25"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "note",
+     "text": "Claims, prices, rosters and lineups are from the week files Sleeper produced for C Cubed; records and season FAAB totals are from the daily league file; playoff and title odds are the site's own board; injury designations are from the site's injury report. Nobody is quoted."
+    }
+   ],
+   "teaser": "🚨 C CUBED | WEEK 15\n\nA TEAM AT 0 PERCENT PAID $50 FOR SEAN TUCKER, THE SEASON'S SECOND-LARGEST CLAIM\n\n💰 S2? #jtw #imwallin (yojarshh), at 0 percent, paid $50 for Sean Tucker\n🏈 Tucker's one C Cubed start scored 0; Tank Dell went the other way\n🧾 Tshough (tonypng) spent its first $25, on the Bucs defense; $568 on 47 claims this season\n\nFull story 👇\nhttps://drewkim623-hash.github.io/ccubed/news/a-team-at-0-percent-paid-50-for-sean-tucker-the-seasons-second-largest-claim.html"
   }
  ]
 }
