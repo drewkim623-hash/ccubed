@@ -139,8 +139,8 @@
       ],
       "weeks": 1,
       "checked": "2026-12-12",
-      "flag": "uncertain",
-      "note": "Consensus: matches audit; uncertain (audit tiebreak wk 15)."
+      "flag": "consensus",
+      "note": "Consensus: matches audit; consensus."
     },
     "5844": {
       "kind": "report",
@@ -509,8 +509,8 @@
       ],
       "weeks": 1,
       "checked": "2026-12-13",
-      "flag": "uncertain",
-      "note": "Consensus: matches audit; uncertain (audit tiebreak wk 15)."
+      "flag": "consensus",
+      "note": "Consensus: matches audit; consensus."
     },
     "9488": {
       "kind": "report",
@@ -640,6 +640,17 @@
       "checked": "2026-10-14",
       "note": "Core muscle surgery. Canales: 6-8 weeks from Sep 23 => return Week 9-11; midpoint Week 10. Consensus: matches audit; consensus.",
       "flag": "consensus"
+    },
+    "11584": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        15
+      ],
+      "weeks": 1,
+      "checked": "2026-12-17",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
     },
     "11604": {
       "kind": "report",
@@ -803,8 +814,8 @@
       ],
       "source": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii",
       "checked": "2026-12-13",
-      "note": "Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; uncertain (audit tiebreak wk 15).",
-      "flag": "uncertain"
+      "note": "Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
+      "flag": "consensus"
     },
     "12512": {
       "kind": "report",
@@ -814,8 +825,8 @@
       ],
       "source": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins",
       "checked": "2026-12-12",
-      "note": "Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: matches audit; uncertain (audit tiebreak wk 15).",
-      "flag": "uncertain"
+      "note": "Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: matches audit; consensus.",
+      "flag": "consensus"
     },
     "12514": {
       "kind": "report",
@@ -940,8 +951,8 @@
       ],
       "weeks": 3,
       "checked": "2026-11-23",
-      "flag": "uncertain",
-      "note": "Consensus: matches audit; uncertain (audit tiebreak wk 15)."
+      "flag": "consensus",
+      "note": "Consensus: matches audit; consensus."
     },
     "13296": {
       "kind": "report",
@@ -949,8 +960,8 @@
       "weeks_list": [],
       "source": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more",
       "checked": "2026-10-14",
-      "note": "Ankle. Missed 3 straight; MIA bye Week 6, ESPN return date Oct 25 (Week 7). 0 games missed. Consensus: matches audit; uncertain (audit tiebreak wk 15).",
-      "flag": "uncertain"
+      "note": "Ankle. Missed 3 straight; MIA bye Week 6, ESPN return date Oct 25 (Week 7). 0 games missed. Consensus: matches audit; consensus.",
+      "flag": "consensus"
     },
     "13298": {
       "kind": "report",
@@ -966,15 +977,11 @@
     "13301": {
       "kind": "report",
       "source": "consensus.mjs",
-      "weeks_list": [
-        13,
-        14,
-        15
-      ],
-      "weeks": 3,
-      "checked": "2026-12-07",
+      "weeks_list": [],
+      "weeks": 0,
+      "checked": "2026-12-17",
       "flag": "consensus",
-      "note": "Consensus: matches audit; consensus."
+      "note": "Consensus: changed from audit [15]; consensus."
     },
     "13330": {
       "kind": "report",
@@ -1004,8 +1011,8 @@
       ],
       "weeks": 1,
       "checked": "2026-11-29",
-      "flag": "uncertain",
-      "note": "Consensus: matches audit; uncertain (audit tiebreak wk 15)."
+      "flag": "consensus",
+      "note": "Consensus: matches audit; consensus."
     },
     "13424": {
       "kind": "report",

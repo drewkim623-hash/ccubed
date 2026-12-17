@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-17T11:08:14.740Z",
- "at": 1797505694740,
+ "generated": "2026-12-17T14:25:21.479Z",
+ "at": 1797517521479,
  "season": "2026",
  "week": 15,
  "liveWeek": null,
@@ -304,6 +304,14 @@
  "nfl": null,
  "articles": [
   {
+   "slug": "a-team-at-0-percent-paid-50-for-sean-tucker-the-seasons-second-largest-claim",
+   "kicker": "2026 · week 15",
+   "headline": "A Team at 0 Percent Paid $50 for Sean Tucker, the Season's Second-Largest Claim",
+   "dek": "S2? #jtw #imwallin (yojarshh), 5-9 and at 0 percent to make the playoffs on the site's board, paid $50 for a running back who scored 0 in his one C Cubed start. Tshough (tonypng) spent its first FAAB dollars, $25 on the Buccaneers defense.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-17"
+  },
+  {
    "slug": "n2-takes-the-last-playoff-place-and-all-six-in-the-field-outscored-their-opponents",
    "kicker": "2026 · week 14",
    "headline": "n² Takes the Last Playoff Place, and All Six in the Field Outscored Their Opponents",
@@ -318,14 +326,6 @@
    "dek": "Jug (Lee284) is 30.2 percent to win the title at +210 after the largest gain on the site's odds board since Dec 3. Team Meta/Bloomberg (jiddyyyyyy) reached 100 percent to make the playoffs and lost 5.735 points of title chance.",
    "byline": "C Cubed desk",
    "date": "2026-12-12"
-  },
-  {
-   "slug": "uzzz-uzz-uzz-paid-35-for-jugs-castoff-and-jug-paid-30-for-uzzz-uzz-uzzs",
-   "kicker": "2026 · week 14",
-   "headline": "Uzzz Uzz Uzz Paid $35 for Jug's Castoff, and Jug Paid $30 for Uzzz Uzz Uzz's",
-   "dek": "The waiver run after week 13 moved $97 on four paid claims, the most of any week. Uzzz uzz uzz (jjnhwg), 57.925 percent to make the playoffs, paid $35 for a receiver Jug (Lee284) once dropped, and Jug paid $30 for a tight end jjnhwg once dropped.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-09"
   }
  ]
 }
