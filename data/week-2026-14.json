@@ -2,8 +2,8 @@
  "_comment": "Written by build-week.mjs in GitHub Actions. The weekly writing job reads this instead of calling Sleeper, which it cannot reach. Everything is already resolved to manager and player names — no ids need looking up.",
  "season": "2026",
  "week": 14,
- "generated": "2026-12-15T11:10:21.814Z",
- "generated_at": "2026-12-15T11:10:21.814Z",
+ "generated": "2026-12-17T11:07:21.120Z",
+ "generated_at": "2026-12-17T11:07:21.120Z",
  "final": true,
  "standings_through_week": 14,
  "standings_folded": false,
@@ -1162,7 +1162,7 @@
    "ties": 0,
    "points_for": 1959.06,
    "points_against": 1717.66,
-   "waiver_budget_used": 0
+   "waiver_budget_used": 25
   },
   {
    "manager": "jiddyyyyyy",
@@ -1228,7 +1228,7 @@
    "ties": 0,
    "points_for": 1704.14,
    "points_against": 1868.16,
-   "waiver_budget_used": 50
+   "waiver_budget_used": 100
   },
   {
    "manager": "andychoe03",
@@ -1254,6 +1254,78 @@
   }
  ],
  "transactions": [
+  {
+   "type": "waiver",
+   "managers": [
+    "yojarshh"
+   ],
+   "adds": [
+    {
+     "name": "Sean Tucker",
+     "pos": "RB",
+     "team": "TB",
+     "to": "yojarshh"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Tank Dell",
+     "pos": "WR",
+     "team": "HOU",
+     "from": "yojarshh"
+    }
+   ],
+   "faab": 50,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "tonypng"
+   ],
+   "adds": [
+    {
+     "name": "Tampa Bay Buccaneers",
+     "pos": "DEF",
+     "team": "TB",
+     "to": "tonypng"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Raheim Sanders",
+     "pos": "RB",
+     "team": "CLE",
+     "from": "tonypng"
+    }
+   ],
+   "faab": 25,
+   "picks": []
+  },
+  {
+   "type": "waiver",
+   "managers": [
+    "asierbelay"
+   ],
+   "adds": [
+    {
+     "name": "Anthony Richardson Sr.",
+     "pos": "QB",
+     "team": "IND",
+     "to": "asierbelay"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Geno Smith",
+     "pos": "QB",
+     "team": "NYJ",
+     "from": "asierbelay"
+    }
+   ],
+   "faab": 0,
+   "picks": []
+  },
   {
    "type": "free_agent",
    "managers": [
