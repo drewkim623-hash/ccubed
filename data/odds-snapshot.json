@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-18T07:14:21.035Z",
- "at": 1797578061035,
+ "generated": "2026-12-18T08:16:10.447Z",
+ "at": 1797581770448,
  "season": "2026",
  "week": 15,
  "liveWeek": 15,
@@ -171,8 +171,8 @@
    "b": "tonypng",
    "aPts": 10,
    "bPts": 0,
-   "pA": 0.46237143484815385,
-   "pB": 0.5376285651518462,
+   "pA": 0.46237143484815413,
+   "pB": 0.5376285651518459,
    "settled": false,
    "aLeft": 9,
    "bLeft": 10,
@@ -207,6 +207,20 @@
   }
  ],
  "hurt": [
+  {
+   "manager": "bigmoneyjos",
+   "cost": 0.04547519795692245,
+   "players": [
+    {
+     "name": "Mike Evans",
+     "status": "Out"
+    },
+    {
+     "name": "Zach Charbonnet",
+     "status": "Questionable"
+    }
+   ]
+  },
   {
    "manager": "jiddyyyyyy",
    "cost": 0.04471922509576265,
@@ -282,20 +296,6 @@
    ]
   },
   {
-   "manager": "bigmoneyjos",
-   "cost": 0.015832331162338176,
-   "players": [
-    {
-     "name": "Mike Evans",
-     "status": "Questionable"
-    },
-    {
-     "name": "Zach Charbonnet",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "saiky7",
    "cost": 0.015590569994955783,
    "players": [
@@ -335,7 +335,7 @@
   "pre": 15,
   "live": 0,
   "post": 1,
-  "at": 1797578059817
+  "at": 1797581768553
  },
  "articles": [
   {

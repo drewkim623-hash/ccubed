@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-18T07:13:54.639Z",
- "at": 1797578034639,
+ "generated": "2026-12-18T08:15:39.965Z",
+ "at": 1797581739966,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -58,8 +58,8 @@
    "faab_spent": 40,
    "starters_hurt": [
     "Jahmyr Gibbs (Questionable)",
-    "Bucky Irving (Questionable)",
-    "Kyle Pitts Sr. (Questionable)"
+    "Kyle Pitts Sr. (Questionable)",
+    "Bucky Irving (Questionable)"
    ]
   },
   {
