@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-17T11:07:23.568Z",
- "at": 1797505643568,
+ "generated": "2026-12-18T07:13:54.639Z",
+ "at": 1797578034639,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -35,9 +35,7 @@
    "points_for": 1961.72,
    "points_against": 1767.12,
    "faab_spent": 31,
-   "starters_hurt": [
-    "Tony Pollard (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "tonypng",
@@ -47,6 +45,7 @@
    "points_against": 1717.66,
    "faab_spent": 25,
    "starters_hurt": [
+    "Joe Burrow (Questionable)",
     "Bhayshul Tuten (Questionable)"
    ]
   },
@@ -58,7 +57,6 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
-    "Patrick Mahomes (Questionable)",
     "Jahmyr Gibbs (Questionable)",
     "Bucky Irving (Questionable)",
     "Kyle Pitts Sr. (Questionable)"
@@ -70,7 +68,7 @@
    "losses": 7,
    "points_for": 1823.46,
    "points_against": 1791.44,
-   "faab_spent": 67,
+   "faab_spent": 77,
    "starters_hurt": [
     "Ollie Gordon II (Questionable)"
    ]
@@ -103,8 +101,8 @@
    "points_against": 1772.46,
    "faab_spent": 83,
    "starters_hurt": [
-    "Caleb Douglas (Questionable)",
-    "Mike Evans (Questionable)"
+    "Zach Charbonnet (Questionable)",
+    "Mike Evans (Out)"
    ]
   },
   {
@@ -127,8 +125,7 @@
    "faab_spent": 63,
    "starters_hurt": [
     "Deebo Samuel Sr. (Questionable)",
-    "Harold Fannin Jr. (Questionable)",
-    "Parker Washington (Questionable)"
+    "Harold Fannin Jr. (Questionable)"
    ]
   },
   {
@@ -139,6 +136,7 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
+    "Rhamondre Stevenson (Questionable)",
     "Brock Bowers (Questionable)",
     "Chris Boswell (Questionable)"
    ]
@@ -148,13 +146,13 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 22.4,
+    "startersLeftToPlay": 8
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 43.8,
+    "startersLeftToPlay": 8
    }
   },
   {
@@ -165,8 +163,8 @@
    },
    "b": {
     "manager": "Lee284",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 23.58,
+    "startersLeftToPlay": 9
    }
   },
   {
@@ -184,8 +182,8 @@
   {
    "a": {
     "manager": "jiddyyyyyy",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 10,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "tonypng",
@@ -248,6 +246,33 @@
     }
    ],
    "faab": 25,
+   "picks": []
+  },
+  {
+   "week": 15,
+   "type": "waiver",
+   "managers": [
+    "nikhil1123"
+   ],
+   "adds": [
+    {
+     "name": "Raheim Sanders",
+     "pos": "RB",
+     "team": "CLE",
+     "status": null,
+     "to": "nikhil1123"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Jaylen Wright",
+     "pos": "RB",
+     "team": "MIA",
+     "status": null,
+     "from": "nikhil1123"
+    }
+   ],
+   "faab": 10,
    "picks": []
   }
  ],

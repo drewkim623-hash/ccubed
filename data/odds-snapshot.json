@@ -1,10 +1,10 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-17T23:24:55.810Z",
- "at": 1797549895810,
+ "generated": "2026-12-18T07:14:21.035Z",
+ "at": 1797578061035,
  "season": "2026",
  "week": 15,
- "liveWeek": null,
+ "liveWeek": 15,
  "decided": 84,
  "remaining": 0,
  "teams": [
@@ -13,7 +13,7 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.26715,
+   "titleNow": 0.27035,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.1505,
+   "titleNow": 0.1484,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 530,
+   "titleOdds": 540,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.08805,
-   "titleNow": 0.10005,
+   "titleNow": 0.08745,
    "playoffWas": 0.62115,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 840,
+   "titleOdds": 980,
    "titleOddsOpen": 970,
    "playoffOdds": -19900
   },
@@ -104,11 +104,11 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03935,
-   "titleNow": 0.0487,
+   "titleNow": 0.0493,
    "playoffWas": 0.3975,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 1840,
+   "titleOdds": 1810,
    "titleOddsOpen": 2300,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.1804,
+   "titleNow": 0.19905,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 420,
+   "titleOdds": 370,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.1686,
+   "titleNow": 0.1415,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 460,
+   "titleOdds": 570,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0993,
-   "titleNow": 0.0846,
+   "titleNow": 0.10395,
    "playoffWas": 0.6495,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 1020,
+   "titleOdds": 810,
    "titleOddsOpen": 850,
    "playoffOdds": -19900
   },
@@ -165,18 +165,54 @@
    "playoffOdds": null
   }
  ],
- "games": [],
+ "games": [
+  {
+   "a": "jiddyyyyyy",
+   "b": "tonypng",
+   "aPts": 10,
+   "bPts": 0,
+   "pA": 0.46237143484815385,
+   "pB": 0.5376285651518462,
+   "settled": false,
+   "aLeft": 9,
+   "bLeft": 10,
+   "aFrac": 0.9384855990703694,
+   "bFrac": 1
+  },
+  {
+   "a": "nikhil1123",
+   "b": "Lee284",
+   "aPts": 0,
+   "bPts": 23.58,
+   "pA": 0.3642876532558829,
+   "pB": 0.635712346744117,
+   "settled": false,
+   "aLeft": 10,
+   "bLeft": 9,
+   "aFrac": 1,
+   "bFrac": 0.8501666836959652
+  },
+  {
+   "a": "drewkim",
+   "b": "bigmoneyjos",
+   "aPts": 22.4,
+   "bPts": 43.8,
+   "pA": 0.28018171448949625,
+   "pB": 0.7198182855105038,
+   "settled": false,
+   "aLeft": 8,
+   "bLeft": 8,
+   "aFrac": 0.8101999854181623,
+   "bFrac": 0.792950093162549
+  }
+ ],
  "hurt": [
   {
    "manager": "jiddyyyyyy",
-   "cost": 0.06108928528942925,
+   "cost": 0.04471922509576265,
    "players": [
     {
      "name": "Jahmyr Gibbs",
-     "status": "Questionable"
-    },
-    {
-     "name": "Patrick Mahomes",
      "status": "Questionable"
     },
     {
@@ -190,27 +226,13 @@
    ]
   },
   {
-   "manager": "andychoe03",
-   "cost": 0.04669823387845595,
-   "players": [
-    {
-     "name": "Harold Fannin Jr.",
-     "status": "Questionable"
-    },
-    {
-     "name": "Parker Washington",
-     "status": "Questionable"
-    },
-    {
-     "name": "Deebo Samuel Sr.",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "edyun1",
-   "cost": 0.02133827752634987,
+   "cost": 0.03658715361830733,
    "players": [
+    {
+     "name": "Rhamondre Stevenson",
+     "status": "Questionable"
+    },
     {
      "name": "Brock Bowers",
      "status": "Questionable"
@@ -222,15 +244,29 @@
    ]
   },
   {
-   "manager": "bigmoneyjos",
-   "cost": 0.01801374212901652,
+   "manager": "tonypng",
+   "cost": 0.03359812080875946,
    "players": [
     {
-     "name": "Mike Evans",
+     "name": "Joe Burrow",
      "status": "Questionable"
     },
     {
-     "name": "Caleb Douglas",
+     "name": "Bhayshul Tuten",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "andychoe03",
+   "cost": 0.030059123382160657,
+   "players": [
+    {
+     "name": "Harold Fannin Jr.",
+     "status": "Questionable"
+    },
+    {
+     "name": "Deebo Samuel Sr.",
      "status": "Questionable"
     }
    ]
@@ -246,6 +282,20 @@
    ]
   },
   {
+   "manager": "bigmoneyjos",
+   "cost": 0.015832331162338176,
+   "players": [
+    {
+     "name": "Mike Evans",
+     "status": "Questionable"
+    },
+    {
+     "name": "Zach Charbonnet",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "saiky7",
    "cost": 0.015590569994955783,
    "players": [
@@ -255,26 +305,6 @@
     },
     {
      "name": "Josh Jacobs",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "Lee284",
-   "cost": 0.012156082251545186,
-   "players": [
-    {
-     "name": "Tony Pollard",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "tonypng",
-   "cost": 0.012055144412310703,
-   "players": [
-    {
-     "name": "Bhayshul Tuten",
      "status": "Questionable"
     }
    ]
@@ -300,8 +330,13 @@
    ]
   }
  ],
- "settled": true,
- "nfl": null,
+ "settled": false,
+ "nfl": {
+  "pre": 15,
+  "live": 0,
+  "post": 1,
+  "at": 1797578059817
+ },
  "articles": [
   {
    "slug": "a-team-at-0-percent-paid-50-for-sean-tucker-the-seasons-second-largest-claim",

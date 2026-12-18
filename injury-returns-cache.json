@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-17T23:24:19.960Z",
+ "generated": "2026-12-18T07:13:52.806Z",
  "week": 15,
  "entries": {
   "1945": {
@@ -11,7 +11,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "2133": {
    "n": "Davante Adams",
@@ -26,7 +26,7 @@
   },
   "2216": {
    "n": "Mike Evans",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -42,7 +42,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "4147": {
    "n": "Samaje Perine",
@@ -52,7 +52,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "4881": {
    "n": "Lamar Jackson",
@@ -124,7 +124,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "7523": {
    "n": "Trevor Lawrence",
@@ -134,7 +134,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "7553": {
    "n": "Kyle Pitts Sr.",
@@ -144,7 +144,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "7611": {
    "n": "Rhamondre Stevenson",
@@ -177,16 +177,6 @@
    "retNote": "https://www.espn.com.sg/nfl/story/_/id/50034054/colts-officially-place-wr-alec-pierce-ir-heel-issue — Heel (aggravated, rehab, no surgery). Week 7 is only the earliest eligible date; CBS (Sep 28): 'without a timeline'. No newer report. Consensus: matches audit; consensus.",
    "retChecked": "2026-11-15",
    "irSince": 6
-  },
-  "8150": {
-   "n": "Kyren Williams",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
   },
   "8205": {
    "n": "Isiah Pacheco",
@@ -237,7 +227,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "11564": {
    "n": "Drake Maye",
@@ -288,7 +278,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "12487": {
    "n": "Terrance Ferguson",
@@ -329,7 +319,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "12512": {
    "n": "Quinshon Judkins",
@@ -359,17 +349,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-17"
-  },
-  "12718": {
-   "n": "Konata Mumpfield",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-17"
+   "retChecked": "2026-12-18"
   },
   "13287": {
    "n": "Jeremiyah Love",
