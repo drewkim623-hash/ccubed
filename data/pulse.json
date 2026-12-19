@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-18T11:07:43.536Z",
- "at": 1797592063536,
+ "generated": "2026-12-19T11:06:46.753Z",
+ "at": 1797678406753,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -24,7 +24,6 @@
    "points_against": 1784.34,
    "faab_spent": 66,
    "starters_hurt": [
-    "Josh Jacobs (Questionable)",
     "T.J. Hockenson (Questionable)"
    ]
   },
@@ -44,10 +43,7 @@
    "points_for": 1959.06,
    "points_against": 1717.66,
    "faab_spent": 25,
-   "starters_hurt": [
-    "Joe Burrow (Questionable)",
-    "Bhayshul Tuten (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "jiddyyyyyy",
@@ -57,9 +53,7 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
-    "Jahmyr Gibbs (Questionable)",
-    "Kyle Pitts Sr. (Questionable)",
-    "Bucky Irving (Questionable)"
+    "Bucky Irving (Out)"
    ]
   },
   {
@@ -112,9 +106,7 @@
    "points_for": 1704.14,
    "points_against": 1868.16,
    "faab_spent": 100,
-   "starters_hurt": [
-    "Zay Flowers (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "andychoe03",
@@ -124,8 +116,7 @@
    "points_against": 1740.7,
    "faab_spent": 63,
    "starters_hurt": [
-    "Deebo Samuel Sr. (Questionable)",
-    "Harold Fannin Jr. (Questionable)"
+    "Deebo Samuel Sr. (Questionable)"
    ]
   },
   {
@@ -137,7 +128,6 @@
    "faab_spent": 12,
    "starters_hurt": [
     "Rhamondre Stevenson (Questionable)",
-    "Brock Bowers (Questionable)",
     "Chris Boswell (Questionable)"
    ]
   }
@@ -214,7 +204,7 @@
      "name": "Tank Dell",
      "pos": "WR",
      "team": "HOU",
-     "status": "Questionable",
+     "status": null,
      "from": "yojarshh"
     }
    ],

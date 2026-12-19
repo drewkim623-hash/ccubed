@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-18T14:24:41.998Z",
+ "generated": "2026-12-19T11:06:45.979Z",
  "week": 15,
  "entries": {
   "1945": {
@@ -11,7 +11,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
+   "retChecked": "2026-12-19"
   },
   "2133": {
    "n": "Davante Adams",
@@ -34,16 +34,6 @@
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-12"
   },
-  "4035": {
-   "n": "Alvin Kamara",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
-  },
   "4147": {
    "n": "Samaje Perine",
    "s": "Questionable",
@@ -52,7 +42,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
+   "retChecked": "2026-12-19"
   },
   "4881": {
    "n": "Lamar Jackson",
@@ -85,16 +75,6 @@
    "retNote": "https://www.espn.com/nfl/player/_/id/4036133/tj-hockenson — Concussion. In protocol; MIN on bye Week 6, next game Week 7 Oct 25. 0 games missed. Consensus: matches audit; consensus.",
    "retChecked": "2026-11-14"
   },
-  "5850": {
-   "n": "Josh Jacobs",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Commissioner exempt list (not an injury). No return date; possible 4-6 game suspension after activation. Default 1 week used but true absence could be much longer. Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-22"
-  },
   "5872": {
    "n": "Deebo Samuel Sr.",
    "s": "Questionable",
@@ -116,35 +96,15 @@
    "retChecked": "2026-11-15",
    "irSince": 14
   },
-  "6770": {
-   "n": "Joe Burrow",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
-  },
   "7523": {
    "n": "Trevor Lawrence",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
-  },
-  "7553": {
-   "n": "Kyle Pitts Sr.",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
+   "retNote": "default: Out = coming week only",
+   "retChecked": "2026-12-19"
   },
   "7611": {
    "n": "Rhamondre Stevenson",
@@ -180,23 +140,13 @@
   },
   "8205": {
    "n": "Isiah Pacheco",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "https://www.cbssports.com/nfl/news/isiah-pacheco-injury-update-lions/ — Back surgery (nerve). 12-week recovery from Sep 14 surgery, December target => ~Week 13. Consensus: matches audit; consensus.",
    "retChecked": "2026-10-14"
-  },
-  "9221": {
-   "n": "Jahmyr Gibbs",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-12-13"
   },
   "9484": {
    "n": "Tucker Kraft",
@@ -219,16 +169,6 @@
    "retNote": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet — Knee - ACL (Jan 2026 tear) rehab, PUP. Practice window open, limited; long shot for Week 6 TNF, Week 7 Oct 25 more likely. Consensus: matches audit; consensus.",
    "retChecked": "2026-10-24"
   },
-  "9997": {
-   "n": "Zay Flowers",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
-  },
   "11564": {
    "n": "Drake Maye",
    "s": "Out",
@@ -241,23 +181,13 @@
   },
   "11584": {
    "n": "Bucky Irving",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-17"
-  },
-  "11604": {
-   "n": "Brock Bowers",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-29"
   },
   "11610": {
    "n": "Malik Washington",
@@ -272,13 +202,13 @@
   },
   "11729": {
    "n": "Sione Vaki",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
+   "s": "Out",
+   "ret": "2026-12-28",
+   "retWeeks": null,
+   "retSource": "espn-return-date",
+   "retEstimated": false,
+   "retNote": "ESPN return date",
+   "retChecked": "2026-12-19"
   },
   "12487": {
    "n": "Terrance Ferguson",
@@ -291,16 +221,6 @@
    "retChecked": "2026-11-09",
    "irSince": 7
   },
-  "12490": {
-   "n": "Bhayshul Tuten",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-12-05"
-  },
   "12495": {
    "n": "Ollie Gordon II",
    "s": "Questionable",
@@ -311,19 +231,9 @@
    "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
    "retChecked": "2026-12-13"
   },
-  "12506": {
-   "n": "Harold Fannin Jr.",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-18"
-  },
   "12512": {
    "n": "Quinshon Judkins",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -344,12 +254,12 @@
   "12545": {
    "n": "Tyler Shough",
    "s": "Out",
-   "ret": "2026-12-27",
-   "retWeeks": null,
-   "retSource": "espn-return-date",
-   "retEstimated": false,
-   "retNote": "ESPN return date",
-   "retChecked": "2026-12-18"
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Out = coming week only",
+   "retChecked": "2026-12-19"
   },
   "13287": {
    "n": "Jeremiyah Love",
