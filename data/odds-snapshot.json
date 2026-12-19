@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-19T11:07:09.910Z",
- "at": 1797678429910,
+ "generated": "2026-12-19T14:24:08.156Z",
+ "at": 1797690248156,
  "season": "2026",
  "week": 15,
  "liveWeek": 15,
@@ -13,7 +13,7 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.27035,
+   "titleNow": 0.2684,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.1484,
+   "titleNow": 0.1502,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 540,
+   "titleOdds": 530,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -78,7 +78,7 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.08805,
-   "titleNow": 0.08745,
+   "titleNow": 0.08695,
    "playoffWas": 0.62115,
    "playoffNow": 1,
    "wins": 7,
@@ -104,11 +104,11 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03935,
-   "titleNow": 0.0493,
+   "titleNow": 0.0476,
    "playoffWas": 0.3975,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 1810,
+   "titleOdds": 1880,
    "titleOddsOpen": 2300,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.19905,
+   "titleNow": 0.1983,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 370,
+   "titleOdds": 380,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.1415,
+   "titleNow": 0.16435,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 570,
+   "titleOdds": 470,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0993,
-   "titleNow": 0.10395,
+   "titleNow": 0.0842,
    "playoffWas": 0.6495,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 810,
+   "titleOdds": 1020,
    "titleOddsOpen": 850,
    "playoffOdds": -19900
   },
@@ -171,8 +171,8 @@
    "b": "tonypng",
    "aPts": 10,
    "bPts": 0,
-   "pA": 0.46237143484815413,
-   "pB": 0.5376285651518459,
+   "pA": 0.37890040340162817,
+   "pB": 0.6210995965983719,
    "settled": false,
    "aLeft": 9,
    "bLeft": 10,
@@ -208,6 +208,16 @@
  ],
  "hurt": [
   {
+   "manager": "jiddyyyyyy",
+   "cost": 0.0638100449668102,
+   "players": [
+    {
+     "name": "Bucky Irving",
+     "status": "Out"
+    }
+   ]
+  },
+  {
    "manager": "bigmoneyjos",
    "cost": 0.04547519795692245,
    "players": [
@@ -222,33 +232,11 @@
    ]
   },
   {
-   "manager": "jiddyyyyyy",
-   "cost": 0.04471922509576265,
-   "players": [
-    {
-     "name": "Jahmyr Gibbs",
-     "status": "Questionable"
-    },
-    {
-     "name": "Bucky Irving",
-     "status": "Questionable"
-    },
-    {
-     "name": "Kyle Pitts Sr.",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "edyun1",
-   "cost": 0.03658715361830733,
+   "cost": 0.023198927964636407,
    "players": [
     {
      "name": "Rhamondre Stevenson",
-     "status": "Questionable"
-    },
-    {
-     "name": "Brock Bowers",
      "status": "Questionable"
     },
     {
@@ -258,27 +246,9 @@
    ]
   },
   {
-   "manager": "tonypng",
-   "cost": 0.03359812080875946,
-   "players": [
-    {
-     "name": "Joe Burrow",
-     "status": "Questionable"
-    },
-    {
-     "name": "Bhayshul Tuten",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "andychoe03",
-   "cost": 0.030059123382160657,
+   "cost": 0.013334738776979771,
    "players": [
-    {
-     "name": "Harold Fannin Jr.",
-     "status": "Questionable"
-    },
     {
      "name": "Deebo Samuel Sr.",
      "status": "Questionable"
@@ -286,25 +256,11 @@
    ]
   },
   {
-   "manager": "yojarshh",
-   "cost": 0.015984791397974152,
-   "players": [
-    {
-     "name": "Zay Flowers",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "saiky7",
-   "cost": 0.015590569994955783,
+   "cost": 0.010169710887514283,
    "players": [
     {
      "name": "T.J. Hockenson",
-     "status": "Questionable"
-    },
-    {
-     "name": "Josh Jacobs",
      "status": "Questionable"
     }
    ]
@@ -335,9 +291,17 @@
   "pre": 15,
   "live": 0,
   "post": 1,
-  "at": 1797678428252
+  "at": 1797690247086
  },
  "articles": [
+  {
+   "slug": "uzzz-uzz-uzz-lost-in-week-14-and-still-gained-62-96-points-of-playoff-chance",
+   "kicker": "2026 · week 15",
+   "headline": "Uzzz Uzz Uzz Lost in Week 14 and Still Gained 62.96 Points of Playoff Chance",
+   "dek": "The site's odds board now has seven teams at 100 percent to make the playoffs, Uzzz uzz uzz (jjnhwg) among them at 4.93 percent for the title. Jug (Lee284) won in week 14 and lost 7.34 points of title chance, the largest drop since Dec 10.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-19"
+  },
   {
    "slug": "a-team-at-0-percent-paid-50-for-sean-tucker-the-seasons-second-largest-claim",
    "kicker": "2026 · week 15",
@@ -353,14 +317,6 @@
    "dek": "Week 14 closed the regular season. n² (nikhil1123) beat Uzzz uzz uzz (jjnhwg) 142.86 to 121.08, the two finished 7-7 with their meetings split, and points for, 1,823.46 to 1,632.20, decides the last playoff place. The six teams in the field are the only six that outscored their opponents. Every game in full, below.",
    "byline": "C Cubed desk",
    "date": "2026-12-15"
-  },
-  {
-   "slug": "jug-gained-11-83-points-of-title-chance-and-is-68-8-percent-in-a-game-it-trails-10-to-0",
-   "kicker": "2026 · week 14",
-   "headline": "Jug Has Gained 11.83 Points of Title Chance Since Dec 3, and the Board Has It 68.8 Percent in a Game It Trails 10 to 0",
-   "dek": "Jug (Lee284) is 30.2 percent to win the title at +210 after the largest gain on the site's odds board since Dec 3. Team Meta/Bloomberg (jiddyyyyyy) reached 100 percent to make the playoffs and lost 5.735 points of title chance.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-12"
   }
  ]
 }

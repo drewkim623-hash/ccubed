@@ -140,7 +140,7 @@
       "weeks": 1,
       "checked": "2026-12-17",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "5844": {
       "kind": "report",
@@ -290,6 +290,17 @@
       "checked": "2026-11-28",
       "flag": "consensus",
       "note": "Consensus: matches audit; consensus."
+    },
+    "7523": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        15
+      ],
+      "weeks": 1,
+      "checked": "2026-12-19",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
     },
     "7525": {
       "kind": "report",
@@ -821,11 +832,11 @@
       "kind": "report",
       "weeks": 1,
       "weeks_list": [
-        14
+        15
       ],
       "source": "https://www.espn.com/nfl/player/_/id/4685702/quinshon-judkins",
-      "checked": "2026-12-12",
-      "note": "Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: matches audit; consensus.",
+      "checked": "2026-12-19",
+      "note": "Ankle/foot tweak (walking boot). Monken: day-to-day, not ruled out for Week 6. Q = coming week only. Consensus: changed from audit []; consensus.",
       "flag": "consensus"
     },
     "12514": {
