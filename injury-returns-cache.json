@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-19T14:23:31.453Z",
+ "generated": "2026-12-20T04:13:43.641Z",
  "week": 15,
  "entries": {
   "1945": {
@@ -11,7 +11,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-19"
+   "retChecked": "2026-12-20"
   },
   "2133": {
    "n": "Davante Adams",
@@ -42,7 +42,17 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-19"
+   "retChecked": "2026-12-20"
+  },
+  "4866": {
+   "n": "Saquon Barkley",
+   "s": "Out",
+   "ret": null,
+   "retWeeks": 0,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Hamstring. Week-to-week; team 'hopeful' for Week 6. Consensus: matches audit; consensus.",
+   "retChecked": "2026-10-14"
   },
   "4881": {
    "n": "Lamar Jackson",
@@ -106,15 +116,15 @@
    "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
    "retChecked": "2026-12-19"
   },
-  "7611": {
-   "n": "Rhamondre Stevenson",
+  "7525": {
+   "n": "DeVonta Smith",
    "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-13"
+   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Hamstring. 'Has a shot' at Week 6; ESPN Q. Consensus: matches audit; consensus.",
+   "retChecked": "2026-11-06"
   },
   "8126": {
    "n": "Wan'Dale Robinson",
@@ -161,7 +171,7 @@
   },
   "9753": {
    "n": "Zach Charbonnet",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -203,12 +213,12 @@
   "11729": {
    "n": "Sione Vaki",
    "s": "Out",
-   "ret": "2026-12-28",
-   "retWeeks": null,
-   "retSource": "espn-return-date",
-   "retEstimated": false,
-   "retNote": "ESPN return date",
-   "retChecked": "2026-12-19"
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Out = coming week only",
+   "retChecked": "2026-12-20"
   },
   "12487": {
    "n": "Terrance Ferguson",
@@ -259,7 +269,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-19"
+   "retChecked": "2026-12-20"
   },
   "13287": {
    "n": "Jeremiyah Love",
