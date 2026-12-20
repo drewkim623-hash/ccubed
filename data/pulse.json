@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-20T11:06:47.118Z",
- "at": 1797764807118,
+ "generated": "2026-12-20T15:35:36.665Z",
+ "at": 1797780936665,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -63,9 +63,7 @@
    "points_for": 1823.46,
    "points_against": 1791.44,
    "faab_spent": 77,
-   "starters_hurt": [
-    "Ollie Gordon II (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "jjnhwg",
