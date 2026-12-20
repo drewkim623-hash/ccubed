@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-20T04:13:46.302Z",
- "at": 1797740026302,
+ "generated": "2026-12-20T11:06:47.118Z",
+ "at": 1797764807118,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -135,8 +135,8 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 50.24,
-    "startersLeftToPlay": 7
+    "points": 50.64,
+    "startersLeftToPlay": 6
    },
    "b": {
     "manager": "bigmoneyjos",
@@ -147,8 +147,8 @@
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 14.2,
-    "startersLeftToPlay": 10
+    "points": 29.2,
+    "startersLeftToPlay": 8
    },
    "b": {
     "manager": "Lee284",
@@ -164,8 +164,8 @@
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 30.14,
-    "startersLeftToPlay": 10
+    "points": 36.54,
+    "startersLeftToPlay": 8
    }
   },
   {
@@ -177,7 +177,7 @@
    "b": {
     "manager": "tonypng",
     "points": 36.4,
-    "startersLeftToPlay": 9
+    "startersLeftToPlay": 8
    }
   }
  ],
