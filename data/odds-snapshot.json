@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-20T11:07:10.145Z",
- "at": 1797764830145,
+ "generated": "2026-12-20T14:24:53.788Z",
+ "at": 1797776693788,
  "season": "2026",
  "week": 15,
  "liveWeek": 15,
@@ -13,7 +13,7 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.27545,
+   "titleNow": 0.27585,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
@@ -65,7 +65,7 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.12535,
+   "titleNow": 0.12575,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.08805,
-   "titleNow": 0.08975,
+   "titleNow": 0.09345,
    "playoffWas": 0.62115,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 950,
+   "titleOdds": 910,
    "titleOddsOpen": 970,
    "playoffOdds": -19900
   },
@@ -104,11 +104,11 @@
    "rid": 7,
    "manager": "jjnhwg",
    "titleWas": 0.03935,
-   "titleNow": 0.0591,
+   "titleNow": 0.05915,
    "playoffWas": 0.3975,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 1500,
+   "titleOdds": 1490,
    "titleOddsOpen": 2300,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.20405,
+   "titleNow": 0.1993,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 360,
+   "titleOdds": 370,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,7 +130,7 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.15645,
+   "titleNow": 0.1565,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
@@ -143,7 +143,7 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0993,
-   "titleNow": 0.08985,
+   "titleNow": 0.09,
    "playoffWas": 0.6495,
    "playoffNow": 1,
    "wins": 8,
@@ -197,8 +197,8 @@
    "b": "Lee284",
    "aPts": 29.2,
    "bPts": 38.58,
-   "pA": 0.36595794070653603,
-   "pB": 0.6340420592934639,
+   "pA": 0.3802009940652103,
+   "pB": 0.6197990059347898,
    "settled": false,
    "aLeft": 8,
    "bLeft": 8,
@@ -275,16 +275,6 @@
    ]
   },
   {
-   "manager": "nikhil1123",
-   "cost": 0.00898319942081649,
-   "players": [
-    {
-     "name": "Ollie Gordon II",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "edyun1",
    "cost": 0.007950051872678832,
    "players": [
@@ -300,7 +290,7 @@
   "pre": 13,
   "live": 0,
   "post": 3,
-  "at": 1797764828506
+  "at": 1797776691980
  },
  "articles": [
   {
