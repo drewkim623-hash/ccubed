@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-21T11:07:23.409Z",
- "at": 1797851243409,
+ "generated": "2026-12-21T23:11:32.964Z",
+ "at": 1797894692964,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -80,7 +80,8 @@
    "points_against": 1739.52,
    "faab_spent": 36,
    "starters_hurt": [
-    "Tyler Warren (Questionable)"
+    "Tyler Warren (Questionable)",
+    "Drew Stevens (IR)"
    ]
   },
   {
@@ -273,5 +274,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 16
+ "free_agent_moves": 17
 }
