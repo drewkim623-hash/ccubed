@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-20T15:35:36.665Z",
- "at": 1797780936665,
+ "generated": "2026-12-21T11:07:23.409Z",
+ "at": 1797851243409,
  "season": "2026",
  "nfl_week": 15,
  "season_type": "regular",
@@ -24,7 +24,8 @@
    "points_against": 1784.34,
    "faab_spent": 66,
    "starters_hurt": [
-    "T.J. Hockenson (Questionable)"
+    "Josh Jacobs (Questionable)",
+    "Drake London (Out)"
    ]
   },
   {
@@ -44,7 +45,8 @@
    "points_against": 1717.66,
    "faab_spent": 25,
    "starters_hurt": [
-    "DeVonta Smith (Questionable)"
+    "DeVonta Smith (Questionable)",
+    "Amon-Ra St. Brown (Out)"
    ]
   },
   {
@@ -54,7 +56,10 @@
    "points_for": 1831.14,
    "points_against": 1777.9,
    "faab_spent": 40,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Justice Hill (Questionable)",
+    "Carnell Tate (Out)"
+   ]
   },
   {
    "manager": "nikhil1123",
@@ -63,7 +68,9 @@
    "points_for": 1823.46,
    "points_against": 1791.44,
    "faab_spent": 77,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Jayden Daniels (Questionable)"
+   ]
   },
   {
    "manager": "jjnhwg",
@@ -73,7 +80,7 @@
    "points_against": 1739.52,
    "faab_spent": 36,
    "starters_hurt": [
-    "Denzel Boston (Questionable)"
+    "Tyler Warren (Questionable)"
    ]
   },
   {
@@ -104,7 +111,9 @@
    "points_for": 1704.14,
    "points_against": 1868.16,
    "faab_spent": 100,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Bijan Robinson (Questionable)"
+   ]
   },
   {
    "manager": "andychoe03",
@@ -114,6 +123,7 @@
    "points_against": 1740.7,
    "faab_spent": 63,
    "starters_hurt": [
+    "Chase Brown (Questionable)",
     "Deebo Samuel Sr. (Questionable)"
    ]
   },
@@ -125,7 +135,7 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
-    "Chris Boswell (Questionable)"
+    "Chris Boswell (Out)"
    ]
   }
  ],
@@ -133,49 +143,49 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 50.64,
-    "startersLeftToPlay": 6
+    "points": 102.14,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "bigmoneyjos",
-    "points": 51.5,
-    "startersLeftToPlay": 7
+    "points": 120.64,
+    "startersLeftToPlay": 1
    }
   },
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 29.2,
-    "startersLeftToPlay": 8
+    "points": 143.38,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "Lee284",
-    "points": 38.58,
-    "startersLeftToPlay": 8
+    "points": 155.88,
+    "startersLeftToPlay": 1
    }
   },
   {
    "a": {
     "manager": "saiky7",
-    "points": 24.5,
-    "startersLeftToPlay": 8
+    "points": 126.1,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 36.54,
-    "startersLeftToPlay": 8
+    "points": 121.24,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "jiddyyyyyy",
-    "points": 10,
-    "startersLeftToPlay": 9
+    "points": 114,
+    "startersLeftToPlay": 2
    },
    "b": {
     "manager": "tonypng",
-    "points": 36.4,
-    "startersLeftToPlay": 8
+    "points": 117.88,
+    "startersLeftToPlay": 1
    }
   }
  ],
@@ -255,7 +265,7 @@
      "name": "Jaylen Wright",
      "pos": "RB",
      "team": "MIA",
-     "status": null,
+     "status": "Questionable",
      "from": "nikhil1123"
     }
    ],
