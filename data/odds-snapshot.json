@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-21T11:07:53.305Z",
- "at": 1797851273305,
+ "generated": "2026-12-21T14:25:26.808Z",
+ "at": 1797863126808,
  "season": "2026",
  "week": 15,
  "liveWeek": 15,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.2901,
+   "titleNow": 0.3072,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 230,
+   "titleOdds": 210,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.21535,
+   "titleNow": 0.21885,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 340,
+   "titleOdds": 330,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.3003,
+   "titleNow": 0.2966,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 210,
+   "titleOdds": 220,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.06865,
+   "titleNow": 0.0533,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 1270,
+   "titleOdds": 1670,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0993,
-   "titleNow": 0.12555,
+   "titleNow": 0.124,
    "playoffWas": 0.6495,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 650,
+   "titleOdds": 660,
    "titleOddsOpen": 850,
    "playoffOdds": -19900
   },
@@ -221,15 +221,29 @@
  ],
  "hurt": [
   {
+   "manager": "tonypng",
+   "cost": 0.08276634504881097,
+   "players": [
+    {
+     "name": "Amon-Ra St. Brown",
+     "status": "Out"
+    },
+    {
+     "name": "DeVonta Smith",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "saiky7",
-   "cost": 0.07130744418190993,
+   "cost": 0.06655859240183715,
    "players": [
     {
      "name": "Drake London",
      "status": "Out"
     },
     {
-     "name": "T.J. Hockenson",
+     "name": "Josh Jacobs",
      "status": "Questionable"
     }
    ]
@@ -250,11 +264,29 @@
   },
   {
    "manager": "jiddyyyyyy",
-   "cost": 0.04914898623475428,
+   "cost": 0.053105023726420675,
    "players": [
     {
      "name": "Carnell Tate",
      "status": "Out"
+    },
+    {
+     "name": "Justice Hill",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "andychoe03",
+   "cost": 0.03183922040514675,
+   "players": [
+    {
+     "name": "Chase Brown",
+     "status": "Questionable"
+    },
+    {
+     "name": "Deebo Samuel Sr.",
+     "status": "Questionable"
     }
    ]
   },
@@ -269,21 +301,21 @@
    ]
   },
   {
-   "manager": "nikhil1123",
-   "cost": 0.01519638687570124,
+   "manager": "yojarshh",
+   "cost": 0.02067181590273448,
    "players": [
     {
-     "name": "Jayden Daniels",
+     "name": "Bijan Robinson",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "andychoe03",
-   "cost": 0.013334738776979771,
+   "manager": "nikhil1123",
+   "cost": 0.01519638687570124,
    "players": [
     {
-     "name": "Deebo Samuel Sr.",
+     "name": "Jayden Daniels",
      "status": "Questionable"
     }
    ]
@@ -297,16 +329,6 @@
      "status": "Questionable"
     }
    ]
-  },
-  {
-   "manager": "tonypng",
-   "cost": 0.009739306416781335,
-   "players": [
-    {
-     "name": "DeVonta Smith",
-     "status": "Questionable"
-    }
-   ]
   }
  ],
  "settled": false,
@@ -314,7 +336,7 @@
   "pre": 1,
   "live": 0,
   "post": 15,
-  "at": 1797851271935
+  "at": 1797863124857
  },
  "articles": [
   {
