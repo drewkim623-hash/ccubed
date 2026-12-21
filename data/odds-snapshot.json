@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-21T23:11:53.417Z",
- "at": 1797894713417,
+ "generated": "2026-12-21T23:25:18.625Z",
+ "at": 1797895518625,
  "season": "2026",
  "week": 15,
  "liveWeek": 15,
@@ -13,7 +13,7 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.3082,
+   "titleNow": 0.30855,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
@@ -65,7 +65,7 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.217,
+   "titleNow": 0.2188,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
@@ -117,7 +117,7 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.29455,
+   "titleNow": 0.29645,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.1026,
+   "titleNow": 0.0533,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 820,
+   "titleOdds": 1670,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0993,
-   "titleNow": 0.0776,
+   "titleNow": 0.12285,
    "playoffWas": 0.6495,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 1120,
+   "titleOdds": 670,
    "titleOddsOpen": 850,
    "playoffOdds": -19900
   },
@@ -171,12 +171,12 @@
    "b": "tonypng",
    "aPts": 114,
    "bPts": 117.88,
-   "pA": 0.44315063451945785,
-   "pB": 0.5568493654805422,
+   "pA": 0.7197915734200485,
+   "pB": 0.2802084265799515,
    "settled": false,
-   "aLeft": 1,
+   "aLeft": 2,
    "bLeft": 1,
-   "aFrac": 0.1499297208421677,
+   "aFrac": 0.2271858080292402,
    "bFrac": 0.12992703802351113
   },
   {
@@ -277,6 +277,20 @@
    ]
   },
   {
+   "manager": "jjnhwg",
+   "cost": 0.03360521354209356,
+   "players": [
+    {
+     "name": "Drew Stevens",
+     "status": "IR"
+    },
+    {
+     "name": "Tyler Warren",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "andychoe03",
    "cost": 0.03183922040514675,
    "players": [
@@ -319,16 +333,6 @@
      "status": "Questionable"
     }
    ]
-  },
-  {
-   "manager": "jjnhwg",
-   "cost": 0.009996721042708434,
-   "players": [
-    {
-     "name": "Tyler Warren",
-     "status": "Questionable"
-    }
-   ]
   }
  ],
  "settled": false,
@@ -336,7 +340,7 @@
   "pre": 1,
   "live": 0,
   "post": 15,
-  "at": 1797894712429
+  "at": 1797895516915
  },
  "articles": [
   {
