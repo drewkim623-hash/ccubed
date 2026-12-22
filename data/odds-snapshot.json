@@ -1,10 +1,10 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-21T23:25:18.625Z",
- "at": 1797895518625,
+ "generated": "2026-12-22T04:34:08.336Z",
+ "at": 1797914048336,
  "season": "2026",
- "week": 15,
- "liveWeek": 15,
+ "week": 16,
+ "liveWeek": null,
  "decided": 84,
  "remaining": 0,
  "teams": [
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.30855,
+   "titleNow": 0.2436,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 210,
+   "titleOdds": 290,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.2188,
+   "titleNow": 0.2247,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 330,
+   "titleOdds": 320,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -78,11 +78,11 @@
    "rid": 4,
    "manager": "nikhil1123",
    "titleWas": 0.08805,
-   "titleNow": 0.00005,
+   "titleNow": 0,
    "playoffWas": 0.62115,
    "playoffNow": 1,
    "wins": 7,
-   "titleOdds": 1886690,
+   "titleOdds": null,
    "titleOddsOpen": 970,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.29645,
+   "titleNow": 0.2838,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 220,
+   "titleOdds": 230,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.0533,
+   "titleNow": 0.2479,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 1670,
+   "titleOdds": 280,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -143,11 +143,11 @@
    "rid": 8,
    "manager": "jiddyyyyyy",
    "titleWas": 0.0993,
-   "titleNow": 0.12285,
+   "titleNow": 0,
    "playoffWas": 0.6495,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 670,
+   "titleOdds": null,
    "titleOddsOpen": 850,
    "playoffOdds": -19900
   },
@@ -165,60 +165,7 @@
    "playoffOdds": null
   }
  ],
- "games": [
-  {
-   "a": "jiddyyyyyy",
-   "b": "tonypng",
-   "aPts": 114,
-   "bPts": 117.88,
-   "pA": 0.7197915734200485,
-   "pB": 0.2802084265799515,
-   "settled": false,
-   "aLeft": 2,
-   "bLeft": 1,
-   "aFrac": 0.2271858080292402,
-   "bFrac": 0.12992703802351113
-  },
-  {
-   "a": "nikhil1123",
-   "b": "Lee284",
-   "aPts": 143.38,
-   "bPts": 155.88,
-   "pA": 0.00023771827877394625,
-   "pB": 0.999762281721226,
-   "settled": false,
-   "aLeft": 0,
-   "bLeft": 1,
-   "aFrac": 0,
-   "bFrac": 0.0772560871870725
-  },
-  {
-   "a": "drewkim",
-   "b": "bigmoneyjos",
-   "aPts": 102.14,
-   "bPts": 120.64,
-   "pA": 0.000013071945113685146,
-   "pB": 0.9999869280548863,
-   "settled": false,
-   "aLeft": 0,
-   "bLeft": 1,
-   "aFrac": 0,
-   "bFrac": 0.08182893563493762
-  },
-  {
-   "a": "saiky7",
-   "b": "jjnhwg",
-   "aPts": 126.1,
-   "bPts": 121.24,
-   "pA": 1,
-   "pB": 0,
-   "settled": true,
-   "aLeft": 0,
-   "bLeft": 0,
-   "aFrac": 0,
-   "bFrac": 0
-  }
- ],
+ "games": [],
  "hurt": [
   {
    "manager": "tonypng",
@@ -335,13 +282,8 @@
    ]
   }
  ],
- "settled": false,
- "nfl": {
-  "pre": 1,
-  "live": 0,
-  "post": 15,
-  "at": 1797895516915
- },
+ "settled": true,
+ "nfl": null,
  "articles": [
   {
    "slug": "uzzz-uzz-uzz-lost-in-week-14-and-still-gained-62-96-points-of-playoff-chance",
