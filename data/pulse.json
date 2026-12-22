@@ -1,9 +1,9 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-22T04:33:43.047Z",
- "at": 1797914023047,
+ "generated": "2026-12-22T05:13:52.627Z",
+ "at": 1797916432627,
  "season": "2026",
- "nfl_week": 15,
+ "nfl_week": 16,
  "season_type": "regular",
  "week_in_progress": false,
  "standings": [
@@ -140,112 +140,9 @@
    ]
   }
  ],
- "this_week": [
-  {
-   "a": {
-    "manager": "drewkim",
-    "points": 102.14,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "bigmoneyjos",
-    "points": 131.84,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "nikhil1123",
-    "points": 143.38,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "Lee284",
-    "points": 157.48,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "saiky7",
-    "points": 126.1,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "jjnhwg",
-    "points": 121.24,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "jiddyyyyyy",
-    "points": 128.66,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "tonypng",
-    "points": 142.68,
-    "startersLeftToPlay": 0
-   }
-  }
- ],
+ "this_week": [],
  "trades": [],
  "waivers": [
-  {
-   "week": 14,
-   "type": "waiver",
-   "managers": [
-    "yojarshh"
-   ],
-   "adds": [
-    {
-     "name": "Sean Tucker",
-     "pos": "RB",
-     "team": "TB",
-     "status": null,
-     "to": "yojarshh"
-    }
-   ],
-   "drops": [
-    {
-     "name": "Tank Dell",
-     "pos": "WR",
-     "team": "HOU",
-     "status": "Questionable",
-     "from": "yojarshh"
-    }
-   ],
-   "faab": 50,
-   "picks": []
-  },
-  {
-   "week": 14,
-   "type": "waiver",
-   "managers": [
-    "tonypng"
-   ],
-   "adds": [
-    {
-     "name": "Tampa Bay Buccaneers",
-     "pos": "DEF",
-     "team": "TB",
-     "status": null,
-     "to": "tonypng"
-    }
-   ],
-   "drops": [
-    {
-     "name": "Raheim Sanders",
-     "pos": "RB",
-     "team": "CLE",
-     "status": null,
-     "from": "tonypng"
-    }
-   ],
-   "faab": 25,
-   "picks": []
-  },
   {
    "week": 15,
    "type": "waiver",
@@ -274,5 +171,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 17
+ "free_agent_moves": 6
 }
