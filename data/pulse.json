@@ -1,11 +1,11 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-22T11:07:42.211Z",
- "at": 1797937662211,
+ "generated": "2026-12-23T08:16:47.718Z",
+ "at": 1798013807718,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
- "week_in_progress": false,
+ "week_in_progress": true,
  "standings": [
   {
    "manager": "asierbelay",
@@ -13,7 +13,7 @@
    "losses": 4,
    "points_for": 1957.38,
    "points_against": 1718.44,
-   "faab_spent": 25,
+   "faab_spent": 56,
    "starters_hurt": []
   },
   {
@@ -24,8 +24,10 @@
    "points_against": 1784.34,
    "faab_spent": 66,
    "starters_hurt": [
+    "Aaron Jones Sr. (Questionable)",
     "Josh Jacobs (Questionable)",
-    "Drake London (Out)"
+    "T.J. Hockenson (Questionable)",
+    "Drake London (Questionable)"
    ]
   },
   {
@@ -45,8 +47,8 @@
    "points_against": 1717.66,
    "faab_spent": 25,
    "starters_hurt": [
-    "DeVonta Smith (Questionable)",
-    "Amon-Ra St. Brown (Out)"
+    "Joe Burrow (Questionable)",
+    "Samaje Perine (Questionable)"
    ]
   },
   {
@@ -57,8 +59,7 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
-    "Justice Hill (Questionable)",
-    "Carnell Tate (Out)"
+    "Carnell Tate (Questionable)"
    ]
   },
   {
@@ -68,9 +69,7 @@
    "points_for": 1823.46,
    "points_against": 1791.44,
    "faab_spent": 77,
-   "starters_hurt": [
-    "Jayden Daniels (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "jjnhwg",
@@ -80,7 +79,6 @@
    "points_against": 1739.52,
    "faab_spent": 36,
    "starters_hurt": [
-    "Tyler Warren (Questionable)",
     "Drew Stevens (IR)"
    ]
   },
@@ -91,7 +89,10 @@
    "points_for": 1724.04,
    "points_against": 1813.94,
    "faab_spent": 20,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Christian Watson (Questionable)",
+    "Stefon Diggs (Questionable)"
+   ]
   },
   {
    "manager": "bigmoneyjos",
@@ -101,8 +102,8 @@
    "points_against": 1772.46,
    "faab_spent": 83,
    "starters_hurt": [
-    "Zach Charbonnet (Out)",
-    "Mike Evans (Out)"
+    "Zach Charbonnet (Questionable)",
+    "Mike Evans (Questionable)"
    ]
   },
   {
@@ -136,13 +137,101 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
-    "Chris Boswell (Out)"
+    "Chris Boswell (Questionable)"
    ]
   }
  ],
- "this_week": [],
+ "this_week": [
+  {
+   "a": {
+    "manager": "drewkim",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "edyun1",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "andychoe03",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "yojarshh",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "nikhil1123",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "jjnhwg",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "saiky7",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "Lee284",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  },
+  {
+   "a": {
+    "manager": "asierbelay",
+    "points": 0,
+    "startersLeftToPlay": 10
+   },
+   "b": {
+    "manager": "tonypng",
+    "points": 0,
+    "startersLeftToPlay": 10
+   }
+  }
+ ],
  "trades": [],
  "waivers": [
+  {
+   "week": 15,
+   "type": "waiver",
+   "managers": [
+    "asierbelay"
+   ],
+   "adds": [
+    {
+     "name": "Gunnar Helm",
+     "pos": "TE",
+     "team": "TEN",
+     "status": null,
+     "to": "asierbelay"
+    }
+   ],
+   "drops": [
+    {
+     "name": "Jonathon Brooks",
+     "pos": "RB",
+     "team": "CAR",
+     "status": null,
+     "from": "asierbelay"
+    }
+   ],
+   "faab": 31,
+   "picks": []
+  },
   {
    "week": 15,
    "type": "waiver",

@@ -1,17 +1,17 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-22T14:24:47.347Z",
+ "generated": "2026-12-23T08:16:46.072Z",
  "week": 16,
  "entries": {
   "1945": {
    "n": "Chris Boswell",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-22"
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-23"
   },
   "2133": {
    "n": "Davante Adams",
@@ -26,7 +26,7 @@
   },
   "2216": {
    "n": "Mike Evans",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -34,9 +34,39 @@
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-12"
   },
+  "2449": {
+   "n": "Stefon Diggs",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 0,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Hamstring. Ruled out Week 5; ESPN lists Q for Week 6 (return Oct 19). Coming week only. Consensus: matches audit; consensus.",
+   "retChecked": "2026-10-14"
+  },
+  "4147": {
+   "n": "Samaje Perine",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-23"
+  },
+  "4199": {
+   "n": "Aaron Jones Sr.",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 0,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.espn.com/nfl/player/_/id/3042519/aaron-jones-sr — Leg (brief exit). Finished game, ESPN Active; MIN bye Week 6. 0 games. Consensus: matches audit; consensus.",
+   "retChecked": "2026-10-14"
+  },
   "4866": {
    "n": "Saquon Barkley",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -55,15 +85,15 @@
    "retChecked": "2026-11-03",
    "irSince": 9
   },
-  "5022": {
-   "n": "Dallas Goedert",
-   "s": "Out",
+  "5844": {
+   "n": "T.J. Hockenson",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 15).",
-   "retChecked": "2026-12-17"
+   "retNote": "https://www.espn.com/nfl/player/_/id/4036133/tj-hockenson — Concussion. In protocol; MIN on bye Week 6, next game Week 7 Oct 25. 0 games missed. Consensus: matches audit; consensus.",
+   "retChecked": "2026-11-14"
   },
   "5850": {
    "n": "Josh Jacobs",
@@ -96,19 +126,19 @@
    "retChecked": "2026-11-15",
    "irSince": 14
   },
-  "5995": {
-   "n": "Justice Hill",
+  "6770": {
+   "n": "Joe Burrow",
    "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-22"
+   "retChecked": "2026-12-23"
   },
   "7523": {
    "n": "Trevor Lawrence",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -116,35 +146,25 @@
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-19"
   },
-  "7525": {
-   "n": "DeVonta Smith",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Hamstring. 'Has a shot' at Week 6; ESPN Q. Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-06"
-  },
   "7547": {
    "n": "Amon-Ra St. Brown",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-22"
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-23"
   },
   "8112": {
    "n": "Drake London",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 1,
    "retSource": "default",
    "retEstimated": true,
-   "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-22"
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-23"
   },
   "8126": {
    "n": "Wan'Dale Robinson",
@@ -168,6 +188,16 @@
    "retChecked": "2026-11-15",
    "irSince": 6
   },
+  "8167": {
+   "n": "Christian Watson",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 1,
+   "retSource": "default",
+   "retEstimated": true,
+   "retNote": "default: Questionable = coming week only",
+   "retChecked": "2026-12-23"
+  },
   "9224": {
    "n": "Chase Brown",
    "s": "Questionable",
@@ -176,7 +206,7 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-22"
+   "retChecked": "2026-12-23"
   },
   "9484": {
    "n": "Tucker Kraft",
@@ -197,11 +227,11 @@
    "retSource": "default",
    "retEstimated": true,
    "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-22"
+   "retChecked": "2026-12-23"
   },
   "9753": {
    "n": "Zach Charbonnet",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -219,19 +249,9 @@
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-22"
   },
-  "11566": {
-   "n": "Jayden Daniels",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-22"
-  },
   "11584": {
    "n": "Bucky Irving",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -250,16 +270,6 @@
    "retChecked": "2026-11-30",
    "irSince": 13
   },
-  "11729": {
-   "n": "Sione Vaki",
-   "s": "Out",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Out = coming week only",
-   "retChecked": "2026-12-22"
-  },
   "12487": {
    "n": "Terrance Ferguson",
    "s": "IR",
@@ -273,7 +283,7 @@
   },
   "12495": {
    "n": "Ollie Gordon II",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -283,7 +293,7 @@
   },
   "12512": {
    "n": "Quinshon Judkins",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -293,33 +303,13 @@
   },
   "12517": {
    "n": "Colston Loveland",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-06"
-  },
-  "12518": {
-   "n": "Tyler Warren",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-24"
-  },
-  "12533": {
-   "n": "Jacory Croskey-Merritt",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-20"
   },
   "12545": {
    "n": "Tyler Shough",
@@ -329,11 +319,11 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-22"
+   "retChecked": "2026-12-23"
   },
   "13279": {
    "n": "Carnell Tate",
-   "s": "Out",
+   "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
@@ -352,6 +342,16 @@
    "retChecked": "2026-12-20",
    "irSince": 9
   },
+  "13301": {
+   "n": "Antonio Williams",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 0,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retChecked": "2026-12-17"
+  },
   "13968": {
    "n": "Drew Stevens",
    "s": "IR",
@@ -360,7 +360,7 @@
    "retSource": "espn-return-date",
    "retEstimated": false,
    "retNote": "ESPN return date",
-   "retChecked": "2026-12-22",
+   "retChecked": "2026-12-23",
    "irSince": 15
   }
  }

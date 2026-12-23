@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-22T14:25:11.881Z",
- "at": 1797949511881,
+ "generated": "2026-12-23T08:17:12.704Z",
+ "at": 1798013832704,
  "season": "2026",
  "week": 16,
  "liveWeek": null,
@@ -168,20 +168,6 @@
  "games": [],
  "hurt": [
   {
-   "manager": "tonypng",
-   "cost": 0.08276634504881097,
-   "players": [
-    {
-     "name": "Amon-Ra St. Brown",
-     "status": "Out"
-    },
-    {
-     "name": "DeVonta Smith",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "saiky7",
    "cost": 0.06655859240183715,
    "players": [
@@ -277,6 +263,16 @@
    "players": [
     {
      "name": "Jayden Daniels",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "tonypng",
+   "cost": 0.011238851321810572,
+   "players": [
+    {
+     "name": "DeVonta Smith",
      "status": "Questionable"
     }
    ]
