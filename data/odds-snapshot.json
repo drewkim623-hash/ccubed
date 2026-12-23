@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-23T11:10:06.911Z",
- "at": 1798024206912,
+ "generated": "2026-12-23T14:26:10.344Z",
+ "at": 1798035970344,
  "season": "2026",
  "week": 16,
  "liveWeek": null,
@@ -290,6 +290,14 @@
  "nfl": null,
  "articles": [
   {
+   "slug": "ab-x-b-paid-31-for-a-tight-end-before-its-first-playoff-game",
+   "kicker": "2026 · week 16",
+   "headline": "AB x B Paid $31 for a Tight End Before Its First Playoff Game",
+   "dek": "AB x B (asierbelay), 10-4 and in a semifinal against Tshough (tonypng), paid $31 for Gunnar Helm, the most any team has paid for a tight end this season. Sam LaPorta scored 76.6 points in his first five starts for it and 53.8 in the eight since.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-23"
+  },
+  {
    "slug": "uzzz-uzz-uzz-lost-in-week-14-and-still-gained-62-96-points-of-playoff-chance",
    "kicker": "2026 · week 15",
    "headline": "Uzzz Uzz Uzz Lost in Week 14 and Still Gained 62.96 Points of Playoff Chance",
@@ -304,14 +312,6 @@
    "dek": "S2? #jtw #imwallin (yojarshh), 5-9 and at 0 percent to make the playoffs on the site's board, paid $50 for a running back who scored 0 in his one C Cubed start. Tshough (tonypng) spent its first FAAB dollars, $25 on the Buccaneers defense.",
    "byline": "C Cubed desk",
    "date": "2026-12-17"
-  },
-  {
-   "slug": "n2-takes-the-last-playoff-place-and-all-six-in-the-field-outscored-their-opponents",
-   "kicker": "2026 · week 14",
-   "headline": "n² Takes the Last Playoff Place, and All Six in the Field Outscored Their Opponents",
-   "dek": "Week 14 closed the regular season. n² (nikhil1123) beat Uzzz uzz uzz (jjnhwg) 142.86 to 121.08, the two finished 7-7 with their meetings split, and points for, 1,823.46 to 1,632.20, decides the last playoff place. The six teams in the field are the only six that outscored their opponents. Every game in full, below.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-15"
   }
  ]
 }
