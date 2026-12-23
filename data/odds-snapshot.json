@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-23T17:29:20.297Z",
- "at": 1798046960297,
+ "generated": "2026-12-23T17:49:16.890Z",
+ "at": 1798048156890,
  "season": "2026",
  "week": 16,
  "liveWeek": null,
@@ -169,7 +169,7 @@
  "hurt": [
   {
    "manager": "saiky7",
-   "cost": 0.04186605649507524,
+   "cost": 0.04411903562885555,
    "players": [
     {
      "name": "Drake London",
