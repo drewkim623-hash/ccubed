@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-23T08:17:12.704Z",
- "at": 1798013832704,
+ "generated": "2026-12-23T11:10:06.911Z",
+ "at": 1798024206912,
  "season": "2026",
  "week": 16,
  "liveWeek": null,
@@ -169,56 +169,22 @@
  "hurt": [
   {
    "manager": "saiky7",
-   "cost": 0.06655859240183715,
+   "cost": 0.04186605649507524,
    "players": [
     {
      "name": "Drake London",
-     "status": "Out"
+     "status": "Questionable"
+    },
+    {
+     "name": "Aaron Jones Sr.",
+     "status": "Questionable"
+    },
+    {
+     "name": "T.J. Hockenson",
+     "status": "Questionable"
     },
     {
      "name": "Josh Jacobs",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "bigmoneyjos",
-   "cost": 0.0633293246493527,
-   "players": [
-    {
-     "name": "Mike Evans",
-     "status": "Out"
-    },
-    {
-     "name": "Zach Charbonnet",
-     "status": "Out"
-    }
-   ]
-  },
-  {
-   "manager": "jiddyyyyyy",
-   "cost": 0.05598873988726105,
-   "players": [
-    {
-     "name": "Carnell Tate",
-     "status": "Out"
-    },
-    {
-     "name": "Justice Hill",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "jjnhwg",
-   "cost": 0.03360521354209356,
-   "players": [
-    {
-     "name": "Drew Stevens",
-     "status": "IR"
-    },
-    {
-     "name": "Tyler Warren",
      "status": "Questionable"
     }
    ]
@@ -238,12 +204,40 @@
    ]
   },
   {
-   "manager": "edyun1",
-   "cost": 0.03180020749071555,
+   "manager": "drewkim",
+   "cost": 0.029849884128341664,
    "players": [
     {
-     "name": "Chris Boswell",
-     "status": "Out"
+     "name": "Christian Watson",
+     "status": "Questionable"
+    },
+    {
+     "name": "Stefon Diggs",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "tonypng",
+   "cost": 0.028606196624792357,
+   "players": [
+    {
+     "name": "Joe Burrow",
+     "status": "Questionable"
+    },
+    {
+     "name": "Samaje Perine",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "jjnhwg",
+   "cost": 0.023608492499385236,
+   "players": [
+    {
+     "name": "Drew Stevens",
+     "status": "IR"
     }
    ]
   },
@@ -258,21 +252,35 @@
    ]
   },
   {
-   "manager": "nikhil1123",
-   "cost": 0.01519638687570124,
+   "manager": "bigmoneyjos",
+   "cost": 0.015832331162338176,
    "players": [
     {
-     "name": "Jayden Daniels",
+     "name": "Mike Evans",
+     "status": "Questionable"
+    },
+    {
+     "name": "Zach Charbonnet",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "tonypng",
-   "cost": 0.011238851321810572,
+   "manager": "jiddyyyyyy",
+   "cost": 0.012954470278539576,
    "players": [
     {
-     "name": "DeVonta Smith",
+     "name": "Carnell Tate",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "edyun1",
+   "cost": 0.007950051872678832,
+   "players": [
+    {
+     "name": "Chris Boswell",
      "status": "Questionable"
     }
    ]
