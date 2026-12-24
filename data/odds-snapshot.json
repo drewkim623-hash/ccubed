@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-24T07:49:16.279Z",
- "at": 1798098556279,
+ "generated": "2026-12-24T11:07:58.464Z",
+ "at": 1798110478465,
  "season": "2026",
  "week": 16,
  "liveWeek": null,
@@ -168,8 +168,48 @@
  "games": [],
  "hurt": [
   {
+   "manager": "tonypng",
+   "cost": 0.056280546329388836,
+   "players": [
+    {
+     "name": "Joe Burrow",
+     "status": "Questionable"
+    },
+    {
+     "name": "Amon-Ra St. Brown",
+     "status": "Questionable"
+    },
+    {
+     "name": "Bhayshul Tuten",
+     "status": "Questionable"
+    },
+    {
+     "name": "Pat Freiermuth",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "edyun1",
+   "cost": 0.03658715361830733,
+   "players": [
+    {
+     "name": "Rhamondre Stevenson",
+     "status": "Questionable"
+    },
+    {
+     "name": "Brock Bowers",
+     "status": "Questionable"
+    },
+    {
+     "name": "Chris Boswell",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "saiky7",
-   "cost": 0.04411903562885555,
+   "cost": 0.03340205212136471,
    "players": [
     {
      "name": "Drake London",
@@ -180,25 +220,25 @@
      "status": "Questionable"
     },
     {
-     "name": "T.J. Hockenson",
-     "status": "Questionable"
-    },
-    {
      "name": "Josh Jacobs",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "tonypng",
-   "cost": 0.03979973605445608,
+   "manager": "jiddyyyyyy",
+   "cost": 0.030219344790991864,
    "players": [
     {
-     "name": "Joe Burrow",
+     "name": "Carnell Tate",
      "status": "Questionable"
     },
     {
-     "name": "Amon-Ra St. Brown",
+     "name": "KC Concepcion Jr.",
+     "status": "Questionable"
+    },
+    {
+     "name": "Kyle Pitts Sr.",
      "status": "Questionable"
     }
    ]
@@ -257,26 +297,6 @@
     },
     {
      "name": "Zach Charbonnet",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "jiddyyyyyy",
-   "cost": 0.012954470278539576,
-   "players": [
-    {
-     "name": "Carnell Tate",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "edyun1",
-   "cost": 0.007950051872678832,
-   "players": [
-    {
-     "name": "Chris Boswell",
      "status": "Questionable"
     }
    ]
