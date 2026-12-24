@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-24T11:07:35.982Z",
+ "generated": "2026-12-24T14:24:02.606Z",
  "week": 16,
  "entries": {
   "1945": {
@@ -17,11 +17,11 @@
    "n": "Davante Adams",
    "s": "IR",
    "ret": null,
-   "retWeeks": 0,
+   "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-12-14",
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retChecked": "2026-12-24",
    "irSince": 7
   },
   "2216": {
@@ -284,11 +284,11 @@
    "n": "Bucky Irving",
    "s": "Doubtful",
    "ret": null,
-   "retWeeks": 0,
+   "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-12-17"
+   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retChecked": "2026-12-24"
   },
   "11604": {
    "n": "Brock Bowers",
@@ -339,7 +339,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: changed from audit []; consensus.",
+   "retNote": "https://www.espn.com/nfl/player/_/id/4711533/ollie-gordon-ii — Undisclosed (brief exit). ESPN lists Active; MIA bye Week 6. 0 games. Consensus: matches audit; consensus.",
    "retChecked": "2026-12-20"
   },
   "12512": {
@@ -369,7 +369,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 16).",
    "retChecked": "2026-11-14"
   },
   "13281": {
@@ -389,7 +389,7 @@
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-20",
    "irSince": 9
   },
