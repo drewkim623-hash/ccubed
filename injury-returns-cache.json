@@ -1,18 +1,8 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-24T14:24:02.606Z",
+ "generated": "2026-12-24T23:24:10.872Z",
  "week": 16,
  "entries": {
-  "1945": {
-   "n": "Chris Boswell",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-24"
-  },
   "2133": {
    "n": "Davante Adams",
    "s": "IR",
@@ -20,7 +10,7 @@
    "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-12-24",
    "irSince": 7
   },
@@ -33,36 +23,6 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-12"
-  },
-  "2449": {
-   "n": "Stefon Diggs",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Hamstring. Ruled out Week 5; ESPN lists Q for Week 6 (return Oct 19). Coming week only. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-14"
-  },
-  "4147": {
-   "n": "Samaje Perine",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-24"
-  },
-  "4199": {
-   "n": "Aaron Jones Sr.",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/3042519/aaron-jones-sr — Leg (brief exit). Finished game, ESPN Active; MIN bye Week 6. 0 games. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-14"
   },
   "4866": {
    "n": "Saquon Barkley",
@@ -86,16 +46,6 @@
    "retChecked": "2026-11-03",
    "irSince": 9
   },
-  "5850": {
-   "n": "Josh Jacobs",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "https://www.nbcsports.com/fantasy/football/news/2026-nfl-week-6-injury-report-updates-on-lamar-jackson-david-montgomery-treveyon-henderson-and-more — Commissioner exempt list (not an injury). No return date; possible 4-6 game suspension after activation. Default 1 week used but true absence could be much longer. Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-22"
-  },
   "5872": {
    "n": "Deebo Samuel Sr.",
    "s": "Questionable",
@@ -116,26 +66,6 @@
    "retNote": "https://www.espn.com/nfl/player/_/id/4035538/david-montgomery — Groin. Ryans: week-to-week; trending to miss Week 6. HOU bye Week 8; could extend to Week 7. Consensus: matches audit; consensus.",
    "retChecked": "2026-11-15",
    "irSince": 14
-  },
-  "6770": {
-   "n": "Joe Burrow",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-24"
-  },
-  "7523": {
-   "n": "Trevor Lawrence",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-12-19"
   },
   "7547": {
    "n": "Amon-Ra St. Brown",
@@ -209,16 +139,6 @@
    "retChecked": "2026-11-15",
    "irSince": 6
   },
-  "8167": {
-   "n": "Christian Watson",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 1,
-   "retSource": "default",
-   "retEstimated": true,
-   "retNote": "default: Questionable = coming week only",
-   "retChecked": "2026-12-24"
-  },
   "9224": {
    "n": "Chase Brown",
    "s": "Questionable",
@@ -262,13 +182,13 @@
   },
   "9753": {
    "n": "Zach Charbonnet",
-   "s": "Questionable",
+   "s": "Out",
    "ret": null,
-   "retWeeks": 0,
+   "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet — Knee - ACL (Jan 2026 tear) rehab, PUP. Practice window open, limited; long shot for Week 6 TNF, Week 7 Oct 25 more likely. Consensus: matches audit; consensus.",
-   "retChecked": "2026-10-24"
+   "retNote": "https://www.espn.com/nfl/player/_/id/4426385/zach-charbonnet — Knee - ACL (Jan 2026 tear) rehab, PUP. Practice window open, limited; long shot for Week 6 TNF, Week 7 Oct 25 more likely. Consensus: changed from audit []; consensus.",
+   "retChecked": "2026-12-24"
   },
   "11564": {
    "n": "Drake Maye",
@@ -287,18 +207,8 @@
    "retWeeks": 1,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: changed from audit []; consensus.",
-   "retChecked": "2026-12-24"
-  },
-  "11604": {
-   "n": "Brock Bowers",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-29"
+   "retChecked": "2026-12-24"
   },
   "11610": {
    "n": "Malik Washington",
@@ -310,6 +220,16 @@
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-30",
    "irSince": 13
+  },
+  "11646": {
+   "n": "Jalen Coker",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 0,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "https://www.espn.com/nfl/player/_/id/4695883/jalen-coker — Quad strain. Canales: 'on track' to play Week 6; practiced Tuesday. Sleeper still says Out -> count 0 weeks. Consensus: matches audit; consensus.",
+   "retChecked": "2026-10-14"
   },
   "12487": {
    "n": "Terrance Ferguson",
@@ -372,26 +292,15 @@
    "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 16).",
    "retChecked": "2026-11-14"
   },
-  "13281": {
-   "n": "Jordyn Tyson",
+  "13287": {
+   "n": "Jeremiyah Love",
    "s": "Questionable",
    "ret": null,
    "retWeeks": 0,
    "retSource": "report",
    "retEstimated": false,
-   "retNote": "https://www.espn.com/nfl/player/_/id/4880281/jordyn-tyson — Hamstring strain. Practice window not opened; return after NO Week 8 bye 'probably more realistic' (analyst estimate, no team timetable). Consensus: matches audit; consensus.",
-   "retChecked": "2026-11-08"
-  },
-  "13287": {
-   "n": "Jeremiyah Love",
-   "s": "IR",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-12-20",
-   "irSince": 9
+   "retChecked": "2026-12-20"
   },
   "13298": {
    "n": "KC Concepcion Jr.",
@@ -403,20 +312,10 @@
    "retNote": "https://www.espn.com/nfl/player/_/id/4870653/kc-concepcion — Concussion. In protocol; Week 6 status pending. Consensus: matches audit; consensus.",
    "retChecked": "2026-10-14"
   },
-  "13301": {
-   "n": "Antonio Williams",
-   "s": "Questionable",
-   "ret": null,
-   "retWeeks": 0,
-   "retSource": "report",
-   "retEstimated": false,
-   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
-   "retChecked": "2026-12-17"
-  },
   "13968": {
    "n": "Drew Stevens",
    "s": "IR",
-   "ret": "2027-01-23",
+   "ret": "2027-02-15",
    "retWeeks": null,
    "retSource": "espn-return-date",
    "retEstimated": false,
