@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-23T17:48:50.718Z",
- "at": 1798048130718,
+ "generated": "2026-12-24T07:48:46.077Z",
+ "at": 1798098526077,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -26,7 +26,6 @@
    "starters_hurt": [
     "Aaron Jones Sr. (Questionable)",
     "Josh Jacobs (Questionable)",
-    "T.J. Hockenson (Questionable)",
     "Drake London (Questionable)"
    ]
   },
@@ -48,7 +47,9 @@
    "faab_spent": 25,
    "starters_hurt": [
     "Joe Burrow (Questionable)",
-    "Samaje Perine (Questionable)"
+    "Pat Freiermuth (Questionable)",
+    "Amon-Ra St. Brown (Questionable)",
+    "Bhayshul Tuten (Questionable)"
    ]
   },
   {
@@ -59,7 +60,9 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
-    "Carnell Tate (Questionable)"
+    "Carnell Tate (Questionable)",
+    "Kyle Pitts Sr. (Questionable)",
+    "KC Concepcion Jr. (Questionable)"
    ]
   },
   {
@@ -125,8 +128,7 @@
    "points_against": 1740.7,
    "faab_spent": 63,
    "starters_hurt": [
-    "Chase Brown (Questionable)",
-    "Deebo Samuel Sr. (Questionable)"
+    "Chase Brown (Questionable)"
    ]
   },
   {
@@ -137,6 +139,8 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
+    "Rhamondre Stevenson (Questionable)",
+    "Brock Bowers (Questionable)",
     "Chris Boswell (Questionable)"
    ]
   }
@@ -260,5 +264,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 9
+ "free_agent_moves": 10
 }

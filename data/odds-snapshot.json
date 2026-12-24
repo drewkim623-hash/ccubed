@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-23T17:49:16.890Z",
- "at": 1798048156890,
+ "generated": "2026-12-24T07:49:16.279Z",
+ "at": 1798098556279,
  "season": "2026",
  "week": 16,
  "liveWeek": null,
@@ -190,15 +190,15 @@
    ]
   },
   {
-   "manager": "andychoe03",
-   "cost": 0.03183922040514675,
+   "manager": "tonypng",
+   "cost": 0.03979973605445608,
    "players": [
     {
-     "name": "Chase Brown",
+     "name": "Joe Burrow",
      "status": "Questionable"
     },
     {
-     "name": "Deebo Samuel Sr.",
+     "name": "Amon-Ra St. Brown",
      "status": "Questionable"
     }
    ]
@@ -213,20 +213,6 @@
     },
     {
      "name": "Stefon Diggs",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "tonypng",
-   "cost": 0.028606196624792357,
-   "players": [
-    {
-     "name": "Joe Burrow",
-     "status": "Questionable"
-    },
-    {
-     "name": "Samaje Perine",
      "status": "Questionable"
     }
    ]
@@ -247,6 +233,16 @@
    "players": [
     {
      "name": "Bijan Robinson",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "andychoe03",
+   "cost": 0.01745433096199911,
+   "players": [
+    {
+     "name": "Chase Brown",
      "status": "Questionable"
     }
    ]
