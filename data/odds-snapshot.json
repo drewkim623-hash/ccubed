@@ -1,10 +1,10 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-24T23:24:52.294Z",
- "at": 1798154692295,
+ "generated": "2026-12-25T07:14:28.112Z",
+ "at": 1798182868112,
  "season": "2026",
  "week": 16,
- "liveWeek": null,
+ "liveWeek": 16,
  "decided": 84,
  "remaining": 0,
  "teams": [
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.2436,
+   "titleNow": 0.3517,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 290,
+   "titleOdds": 170,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.2247,
+   "titleNow": 0.2083,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 320,
+   "titleOdds": 350,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.2838,
+   "titleNow": 0.30025,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 230,
+   "titleOdds": 210,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.2479,
+   "titleNow": 0.13975,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 280,
+   "titleOdds": 580,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -165,16 +165,39 @@
    "playoffOdds": null
   }
  ],
- "games": [],
+ "games": [
+  {
+   "a": "saiky7",
+   "b": "Lee284",
+   "aPts": 9,
+   "bPts": 0,
+   "pA": 0.43767502104434036,
+   "pB": 0.5623249789556597,
+   "settled": false,
+   "aLeft": 9,
+   "bLeft": 10,
+   "aFrac": 0.9384855990703694,
+   "bFrac": 1
+  },
+  {
+   "a": "asierbelay",
+   "b": "tonypng",
+   "aPts": 0,
+   "bPts": 11.4,
+   "pA": 0.7219918053372049,
+   "pB": 0.27800819466279514,
+   "settled": false,
+   "aLeft": 10,
+   "bLeft": 8,
+   "aFrac": 1,
+   "bFrac": 0.8100592238083529
+  }
+ ],
  "hurt": [
   {
    "manager": "tonypng",
-   "cost": 0.056280546329388836,
+   "cost": 0.03473756993294019,
    "players": [
-    {
-     "name": "Joe Burrow",
-     "status": "Questionable"
-    },
     {
      "name": "Amon-Ra St. Brown",
      "status": "Questionable"
@@ -190,37 +213,15 @@
    ]
   },
   {
-   "manager": "edyun1",
-   "cost": 0.03658715361830733,
+   "manager": "bigmoneyjos",
+   "cost": 0.03368645785476854,
    "players": [
     {
-     "name": "Rhamondre Stevenson",
-     "status": "Questionable"
+     "name": "Zach Charbonnet",
+     "status": "Out"
     },
     {
-     "name": "Brock Bowers",
-     "status": "Questionable"
-    },
-    {
-     "name": "Chris Boswell",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "saiky7",
-   "cost": 0.03340205212136471,
-   "players": [
-    {
-     "name": "Drake London",
-     "status": "Questionable"
-    },
-    {
-     "name": "Aaron Jones Sr.",
-     "status": "Questionable"
-    },
-    {
-     "name": "Josh Jacobs",
+     "name": "Mike Evans",
      "status": "Questionable"
     }
    ]
@@ -244,15 +245,15 @@
    ]
   },
   {
-   "manager": "drewkim",
-   "cost": 0.029849884128341664,
+   "manager": "edyun1",
+   "cost": 0.027949933748305233,
    "players": [
     {
-     "name": "Christian Watson",
+     "name": "Rhamondre Stevenson",
      "status": "Questionable"
     },
     {
-     "name": "Stefon Diggs",
+     "name": "Jalen Coker",
      "status": "Questionable"
     }
    ]
@@ -288,22 +289,23 @@
    ]
   },
   {
-   "manager": "bigmoneyjos",
-   "cost": 0.015832331162338176,
+   "manager": "saiky7",
+   "cost": 0.016106949515296454,
    "players": [
     {
-     "name": "Mike Evans",
-     "status": "Questionable"
-    },
-    {
-     "name": "Zach Charbonnet",
+     "name": "Drake London",
      "status": "Questionable"
     }
    ]
   }
  ],
- "settled": true,
- "nfl": null,
+ "settled": false,
+ "nfl": {
+  "pre": 15,
+  "live": 0,
+  "post": 1,
+  "at": 1798182866784
+ },
  "articles": [
   {
    "slug": "ab-x-b-paid-31-for-a-tight-end-before-its-first-playoff-game",

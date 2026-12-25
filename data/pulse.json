@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-24T11:07:36.784Z",
- "at": 1798110456784,
+ "generated": "2026-12-25T07:14:02.093Z",
+ "at": 1798182842093,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -24,8 +24,6 @@
    "points_against": 1784.34,
    "faab_spent": 66,
    "starters_hurt": [
-    "Aaron Jones Sr. (Questionable)",
-    "Josh Jacobs (Questionable)",
     "Drake London (Questionable)"
    ]
   },
@@ -46,7 +44,6 @@
    "points_against": 1717.66,
    "faab_spent": 25,
    "starters_hurt": [
-    "Joe Burrow (Questionable)",
     "Pat Freiermuth (Questionable)",
     "Amon-Ra St. Brown (Questionable)",
     "Bhayshul Tuten (Questionable)"
@@ -92,10 +89,7 @@
    "points_for": 1724.04,
    "points_against": 1813.94,
    "faab_spent": 20,
-   "starters_hurt": [
-    "Christian Watson (Questionable)",
-    "Stefon Diggs (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "bigmoneyjos",
@@ -105,7 +99,7 @@
    "points_against": 1772.46,
    "faab_spent": 83,
    "starters_hurt": [
-    "Zach Charbonnet (Questionable)",
+    "Zach Charbonnet (Out)",
     "Mike Evans (Questionable)"
    ]
   },
@@ -139,9 +133,8 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
-    "Rhamondre Stevenson (Questionable)",
-    "Brock Bowers (Questionable)",
-    "Chris Boswell (Questionable)"
+    "Jalen Coker (Questionable)",
+    "Rhamondre Stevenson (Questionable)"
    ]
   }
  ],
@@ -185,8 +178,8 @@
   {
    "a": {
     "manager": "saiky7",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 9,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "Lee284",
@@ -202,8 +195,8 @@
    },
    "b": {
     "manager": "tonypng",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 11.4,
+    "startersLeftToPlay": 8
    }
   }
  ],
@@ -264,5 +257,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 10
+ "free_agent_moves": 11
 }
