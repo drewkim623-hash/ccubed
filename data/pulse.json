@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-26T02:48:54.215Z",
- "at": 1798253334215,
+ "generated": "2026-12-26T04:14:17.455Z",
+ "at": 1798258457455,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -126,6 +126,7 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
+    "DJ Moore (Questionable)",
     "Jalen Coker (Questionable)",
     "Rhamondre Stevenson (Questionable)",
     "Chris Boswell (Questionable)"
@@ -136,12 +137,12 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 35.64,
+    "points": 44.88,
     "startersLeftToPlay": 7
    },
    "b": {
     "manager": "edyun1",
-    "points": 22,
+    "points": 27.9,
     "startersLeftToPlay": 9
    }
   },
@@ -153,7 +154,7 @@
    },
    "b": {
     "manager": "yojarshh",
-    "points": 46.54,
+    "points": 49.84,
     "startersLeftToPlay": 8
    }
   },
@@ -172,19 +173,19 @@
   {
    "a": {
     "manager": "saiky7",
-    "points": 49,
+    "points": 71.5,
     "startersLeftToPlay": 6
    },
    "b": {
     "manager": "Lee284",
-    "points": 6,
+    "points": 10,
     "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "asierbelay",
-    "points": 4,
+    "points": 2,
     "startersLeftToPlay": 10
    },
    "b": {
@@ -251,5 +252,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 13
+ "free_agent_moves": 14
 }
