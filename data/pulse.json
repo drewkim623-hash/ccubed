@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-25T11:07:25.979Z",
- "at": 1798196845979,
+ "generated": "2026-12-26T00:52:14.816Z",
+ "at": 1798246334816,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -23,9 +23,7 @@
    "points_for": 1878.14,
    "points_against": 1784.34,
    "faab_spent": 66,
-   "starters_hurt": [
-    "Drake London (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "Lee284",
@@ -45,8 +43,7 @@
    "faab_spent": 25,
    "starters_hurt": [
     "Pat Freiermuth (Questionable)",
-    "Amon-Ra St. Brown (Questionable)",
-    "Bhayshul Tuten (Questionable)"
+    "Amon-Ra St. Brown (Questionable)"
    ]
   },
   {
@@ -57,9 +54,7 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
-    "Carnell Tate (Questionable)",
-    "Kyle Pitts Sr. (Questionable)",
-    "KC Concepcion Jr. (Questionable)"
+    "Carnell Tate (Out)"
    ]
   },
   {
@@ -100,7 +95,7 @@
    "faab_spent": 83,
    "starters_hurt": [
     "Zach Charbonnet (Out)",
-    "Mike Evans (Questionable)"
+    "Mike Evans (Out)"
    ]
   },
   {
@@ -111,7 +106,7 @@
    "points_against": 1868.16,
    "faab_spent": 100,
    "starters_hurt": [
-    "Bijan Robinson (Questionable)"
+    "Bijan Robinson (Out)"
    ]
   },
   {
@@ -134,7 +129,8 @@
    "faab_spent": 12,
    "starters_hurt": [
     "Jalen Coker (Questionable)",
-    "Rhamondre Stevenson (Questionable)"
+    "Rhamondre Stevenson (Questionable)",
+    "Chris Boswell (Questionable)"
    ]
   }
  ],
@@ -142,44 +138,44 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 33.56,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "edyun1",
-    "points": 0,
+    "points": 14,
     "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "andychoe03",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 26.8,
+    "startersLeftToPlay": 8
    },
    "b": {
     "manager": "yojarshh",
-    "points": 0,
+    "points": 34.34,
     "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 11.2,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 38.2,
+    "startersLeftToPlay": 9
    }
   },
   {
    "a": {
     "manager": "saiky7",
-    "points": 9,
-    "startersLeftToPlay": 9
+    "points": 44.3,
+    "startersLeftToPlay": 7
    },
    "b": {
     "manager": "Lee284",
@@ -195,8 +191,8 @@
    },
    "b": {
     "manager": "tonypng",
-    "points": 11.4,
-    "startersLeftToPlay": 8
+    "points": 33.4,
+    "startersLeftToPlay": 7
    }
   }
  ],
@@ -249,7 +245,7 @@
      "name": "Jaylen Wright",
      "pos": "RB",
      "team": "MIA",
-     "status": "Questionable",
+     "status": null,
      "from": "nikhil1123"
     }
    ],
@@ -257,5 +253,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 11
+ "free_agent_moves": 12
 }
