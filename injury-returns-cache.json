@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-26T00:52:12.066Z",
+ "generated": "2026-12-26T02:48:51.435Z",
  "week": 16,
  "entries": {
   "1945": {
@@ -281,17 +281,6 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; uncertain (audit tiebreak wk 16).",
    "retChecked": "2026-11-14"
-  },
-  "13968": {
-   "n": "Drew Stevens",
-   "s": "IR",
-   "ret": "2027-02-15",
-   "retWeeks": null,
-   "retSource": "espn-return-date",
-   "retEstimated": false,
-   "retNote": "ESPN return date",
-   "retChecked": "2026-12-26",
-   "irSince": 15
   }
  }
 }

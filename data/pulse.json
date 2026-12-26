@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-26T00:52:14.816Z",
- "at": 1798246334816,
+ "generated": "2026-12-26T02:48:54.215Z",
+ "at": 1798253334215,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -73,9 +73,7 @@
    "points_for": 1632.2,
    "points_against": 1739.52,
    "faab_spent": 36,
-   "starters_hurt": [
-    "Drew Stevens (IR)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "drewkim",
@@ -138,13 +136,13 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 33.56,
-    "startersLeftToPlay": 9
+    "points": 35.64,
+    "startersLeftToPlay": 7
    },
    "b": {
     "manager": "edyun1",
-    "points": 14,
-    "startersLeftToPlay": 10
+    "points": 22,
+    "startersLeftToPlay": 9
    }
   },
   {
@@ -155,38 +153,38 @@
    },
    "b": {
     "manager": "yojarshh",
-    "points": 34.34,
-    "startersLeftToPlay": 10
+    "points": 46.54,
+    "startersLeftToPlay": 8
    }
   },
   {
    "a": {
     "manager": "nikhil1123",
     "points": 11.2,
-    "startersLeftToPlay": 9
+    "startersLeftToPlay": 8
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 38.2,
-    "startersLeftToPlay": 9
+    "points": 38.5,
+    "startersLeftToPlay": 7
    }
   },
   {
    "a": {
     "manager": "saiky7",
-    "points": 44.3,
-    "startersLeftToPlay": 7
+    "points": 49,
+    "startersLeftToPlay": 6
    },
    "b": {
     "manager": "Lee284",
-    "points": 0,
+    "points": 6,
     "startersLeftToPlay": 10
    }
   },
   {
    "a": {
     "manager": "asierbelay",
-    "points": 0,
+    "points": 4,
     "startersLeftToPlay": 10
    },
    "b": {
@@ -253,5 +251,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 12
+ "free_agent_moves": 13
 }
