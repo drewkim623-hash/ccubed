@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-26T11:07:00.555Z",
- "at": 1798283220555,
+ "generated": "2026-12-26T16:48:57.362Z",
+ "at": 1798303737362,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -252,5 +252,5 @@
    "picks": []
   }
  ],
- "free_agent_moves": 14
+ "free_agent_moves": 15
 }

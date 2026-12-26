@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-26T14:24:15.265Z",
- "at": 1798295055265,
+ "generated": "2026-12-26T16:49:36.388Z",
+ "at": 1798303776388,
  "season": "2026",
  "week": 16,
  "liveWeek": 16,
@@ -319,7 +319,7 @@
   "pre": 12,
   "live": 0,
   "post": 4,
-  "at": 1798295053885
+  "at": 1798303774989
  },
  "articles": [
   {
