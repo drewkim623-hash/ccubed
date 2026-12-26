@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-26T11:07:35.480Z",
- "at": 1798283255480,
+ "generated": "2026-12-26T14:24:15.265Z",
+ "at": 1798295055265,
  "season": "2026",
  "week": 16,
  "liveWeek": 16,
@@ -319,9 +319,17 @@
   "pre": 12,
   "live": 0,
   "post": 4,
-  "at": 1798283254143
+  "at": 1798295053885
  },
  "articles": [
+  {
+   "slug": "four-teams-are-left-for-the-title-and-3-855-points-of-chance-cover-all-of-them",
+   "kicker": "2026 · week 16",
+   "headline": "Four Teams Are Left for the Title, and 3.855 Points of Chance Cover All of Them",
+   "dek": "yerra x ecj (saiky7) has the highest title chance on the site's odds board, 26.795 percent, and the fewest points scored of the four semifinalists. Tshough (tonypng), the lowest of the four, is at 22.94.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-26"
+  },
   {
    "slug": "ab-x-b-paid-31-for-a-tight-end-before-its-first-playoff-game",
    "kicker": "2026 · week 16",
@@ -337,14 +345,6 @@
    "dek": "The site's odds board now has seven teams at 100 percent to make the playoffs, Uzzz uzz uzz (jjnhwg) among them at 4.93 percent for the title. Jug (Lee284) won in week 14 and lost 7.34 points of title chance, the largest drop since Dec 10.",
    "byline": "C Cubed desk",
    "date": "2026-12-19"
-  },
-  {
-   "slug": "a-team-at-0-percent-paid-50-for-sean-tucker-the-seasons-second-largest-claim",
-   "kicker": "2026 · week 15",
-   "headline": "A Team at 0 Percent Paid $50 for Sean Tucker, the Season's Second-Largest Claim",
-   "dek": "S2? #jtw #imwallin (yojarshh), 5-9 and at 0 percent to make the playoffs on the site's board, paid $50 for a running back who scored 0 in his one C Cubed start. Tshough (tonypng) spent its first FAAB dollars, $25 on the Buccaneers defense.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-17"
   }
  ]
 }
