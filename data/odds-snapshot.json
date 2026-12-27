@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-26T16:49:36.388Z",
- "at": 1798303776388,
+ "generated": "2026-12-27T11:07:35.181Z",
+ "at": 1798369655181,
  "season": "2026",
  "week": 16,
  "liveWeek": 16,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.2667,
+   "titleNow": 0.3033,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 250,
+   "titleOdds": 210,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.26795,
+   "titleNow": 0.2634,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 250,
+   "titleOdds": 260,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.23595,
+   "titleNow": 0.24105,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 300,
+   "titleOdds": 290,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.2294,
+   "titleNow": 0.19225,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 310,
+   "titleOdds": 390,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -167,69 +167,69 @@
  ],
  "games": [
   {
+   "a": "saiky7",
+   "b": "Lee284",
+   "aPts": 80.9,
+   "bPts": 24,
+   "pA": 0.5544931594872975,
+   "pB": 0.4455068405127025,
+   "settled": false,
+   "aLeft": 4,
+   "bLeft": 8,
+   "aFrac": 0.4443551131923265,
+   "bFrac": 0.8236269559131665
+  },
+  {
+   "a": "drewkim",
+   "b": "edyun1",
+   "aPts": 72.48,
+   "bPts": 49.24,
+   "pA": 0.41057564296721755,
+   "pB": 0.5894243570327824,
+   "settled": false,
+   "aLeft": 3,
+   "bLeft": 6,
+   "aFrac": 0.2670064262451957,
+   "bFrac": 0.5384628917234109
+  },
+  {
    "a": "asierbelay",
    "b": "tonypng",
    "aPts": 2,
-   "bPts": 33.4,
-   "pA": 0.5439781262034706,
-   "pB": 0.45602187379652936,
+   "bPts": 62.08,
+   "pA": 0.61964978938632,
+   "pB": 0.38035021061368,
    "settled": false,
    "aLeft": 9,
-   "bLeft": 7,
+   "bLeft": 5,
    "aFrac": 0.9384855990703694,
-   "bFrac": 0.7020355290044936
-  },
-  {
-   "a": "nikhil1123",
-   "b": "jjnhwg",
-   "aPts": 11.2,
-   "bPts": 38.5,
-   "pA": 0.4383893290258758,
-   "pB": 0.5616106709741242,
-   "settled": false,
-   "aLeft": 8,
-   "bLeft": 7,
-   "aFrac": 0.8236269559131665,
-   "bFrac": 0.6935688613749529
-  },
-  {
-   "a": "saiky7",
-   "b": "Lee284",
-   "aPts": 71.5,
-   "bPts": 10,
-   "pA": 0.5630730896457737,
-   "pB": 0.43692691035422626,
-   "settled": false,
-   "aLeft": 5,
-   "bLeft": 9,
-   "aFrac": 0.526131432970305,
-   "bFrac": 0.9304051196771833
+   "bFrac": 0.4454240489364417
   },
   {
    "a": "andychoe03",
    "b": "yojarshh",
    "aPts": 26.8,
-   "bPts": 49.84,
-   "pA": 0.3924011250705291,
-   "pB": 0.607598874929471,
+   "bPts": 60.44,
+   "pA": 0.3434302895342066,
+   "pB": 0.6565697104657934,
    "settled": false,
-   "aLeft": 8,
-   "bLeft": 7,
-   "aFrac": 0.7298207878271348,
-   "bFrac": 0.643116776858514
+   "aLeft": 7,
+   "bLeft": 5,
+   "aFrac": 0.6217970930232755,
+   "bFrac": 0.49174557675771857
   },
   {
-   "a": "drewkim",
-   "b": "edyun1",
-   "aPts": 44.78,
-   "bPts": 27.9,
-   "pA": 0.3888498969441949,
-   "pB": 0.6111501030558051,
+   "a": "nikhil1123",
+   "b": "jjnhwg",
+   "aPts": 55.82,
+   "bPts": 81.8,
+   "pA": 0.16138256875825208,
+   "pB": 0.8386174312417479,
    "settled": false,
-   "aLeft": 6,
-   "bLeft": 8,
-   "aFrac": 0.5048938712616602,
-   "bFrac": 0.7498106089570769
+   "aLeft": 4,
+   "bLeft": 4,
+   "aFrac": 0.41472693114731235,
+   "bFrac": 0.40474263475952327
   }
  ],
  "hurt": [
@@ -291,14 +291,10 @@
   },
   {
    "manager": "tonypng",
-   "cost": 0.02268242552062938,
+   "cost": 0.019004377662091843,
    "players": [
     {
      "name": "Amon-Ra St. Brown",
-     "status": "Questionable"
-    },
-    {
-     "name": "Pat Freiermuth",
      "status": "Questionable"
     }
    ]
@@ -316,10 +312,10 @@
  ],
  "settled": false,
  "nfl": {
-  "pre": 12,
+  "pre": 10,
   "live": 0,
-  "post": 4,
-  "at": 1798303774989
+  "post": 6,
+  "at": 1798369652964
  },
  "articles": [
   {
