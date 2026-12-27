@@ -21,7 +21,7 @@
       "weeks": 1,
       "checked": "2026-12-26",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "2449": {
       "kind": "report",
@@ -211,7 +211,7 @@
       ],
       "source": "https://www.espn.com/nfl/player/_/id/3126486/deebo-samuel-sr",
       "checked": "2026-12-26",
-      "note": "Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: changed from audit []; consensus.",
+      "note": "Hamstring strain. Shanahan: miss at least a couple weeks; SF bye Week 8, return Week 9 likely. Consensus: matches audit; consensus.",
       "flag": "consensus"
     },
     "5892": {
@@ -323,6 +323,17 @@
       "note": "Hamstring strain. IR Oct 1; earliest Week 9 (NO bye Week 8). Moore: 'take a little while' - could run longer. Consensus: matches audit; consensus.",
       "flag": "consensus"
     },
+    "7600": {
+      "kind": "report",
+      "source": "consensus.mjs",
+      "weeks_list": [
+        16
+      ],
+      "weeks": 1,
+      "checked": "2026-12-27",
+      "flag": "consensus",
+      "note": "Consensus: changed from audit []; consensus."
+    },
     "7611": {
       "kind": "report",
       "source": "consensus.mjs",
@@ -341,7 +352,7 @@
       "weeks": 1,
       "checked": "2026-12-26",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "8121": {
       "kind": "report",
@@ -507,7 +518,7 @@
       "weeks": 1,
       "checked": "2026-12-26",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "9484": {
       "kind": "report",
@@ -578,7 +589,7 @@
       "weeks": 1,
       "checked": "2026-12-26",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "9753": {
       "kind": "report",
@@ -964,7 +975,7 @@
       "weeks": 1,
       "checked": "2026-12-26",
       "flag": "consensus",
-      "note": "Consensus: changed from audit []; consensus."
+      "note": "Consensus: matches audit; consensus."
     },
     "13281": {
       "kind": "report",

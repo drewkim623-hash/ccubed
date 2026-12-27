@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-27T11:07:35.181Z",
- "at": 1798369655181,
+ "generated": "2026-12-27T14:24:00.222Z",
+ "at": 1798381440222,
  "season": "2026",
  "week": 16,
  "liveWeek": 16,
@@ -184,8 +184,8 @@
    "b": "edyun1",
    "aPts": 72.48,
    "bPts": 49.24,
-   "pA": 0.41057564296721755,
-   "pB": 0.5894243570327824,
+   "pA": 0.39258409545920464,
+   "pB": 0.6074159045407954,
    "settled": false,
    "aLeft": 3,
    "bLeft": 6,
@@ -244,6 +244,16 @@
    ]
   },
   {
+   "manager": "andychoe03",
+   "cost": 0.06981732384799622,
+   "players": [
+    {
+     "name": "Chase Brown",
+     "status": "Out"
+    }
+   ]
+  },
+  {
    "manager": "bigmoneyjos",
    "cost": 0.0633293246493527,
    "players": [
@@ -269,7 +279,7 @@
   },
   {
    "manager": "edyun1",
-   "cost": 0.04762322044866263,
+   "cost": 0.03947657309256747,
    "players": [
     {
      "name": "Rhamondre Stevenson",
@@ -281,10 +291,6 @@
     },
     {
      "name": "DJ Moore",
-     "status": "Questionable"
-    },
-    {
-     "name": "Chris Boswell",
      "status": "Questionable"
     }
    ]
@@ -298,16 +304,6 @@
      "status": "Questionable"
     }
    ]
-  },
-  {
-   "manager": "andychoe03",
-   "cost": 0.01745433096199911,
-   "players": [
-    {
-     "name": "Chase Brown",
-     "status": "Questionable"
-    }
-   ]
   }
  ],
  "settled": false,
@@ -315,7 +311,7 @@
   "pre": 10,
   "live": 0,
   "post": 6,
-  "at": 1798369652964
+  "at": 1798381437995
  },
  "articles": [
   {
