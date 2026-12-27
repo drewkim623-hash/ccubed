@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-27T11:07:01.508Z",
- "at": 1798369621508,
+ "generated": "2026-12-27T15:36:00.659Z",
+ "at": 1798385760659,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -126,7 +126,6 @@
    "faab_spent": 12,
    "starters_hurt": [
     "DJ Moore (Questionable)",
-    "Jalen Coker (Questionable)",
     "Rhamondre Stevenson (Questionable)"
    ]
   }

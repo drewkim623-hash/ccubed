@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-27T14:24:00.222Z",
- "at": 1798381440222,
+ "generated": "2026-12-27T15:36:28.319Z",
+ "at": 1798385788320,
  "season": "2026",
  "week": 16,
  "liveWeek": 16,
@@ -180,19 +180,6 @@
    "bFrac": 0.8236269559131665
   },
   {
-   "a": "drewkim",
-   "b": "edyun1",
-   "aPts": 72.48,
-   "bPts": 49.24,
-   "pA": 0.39258409545920464,
-   "pB": 0.6074159045407954,
-   "settled": false,
-   "aLeft": 3,
-   "bLeft": 6,
-   "aFrac": 0.2670064262451957,
-   "bFrac": 0.5384628917234109
-  },
-  {
    "a": "asierbelay",
    "b": "tonypng",
    "aPts": 2,
@@ -204,6 +191,19 @@
    "bLeft": 5,
    "aFrac": 0.9384855990703694,
    "bFrac": 0.4454240489364417
+  },
+  {
+   "a": "drewkim",
+   "b": "edyun1",
+   "aPts": 72.48,
+   "bPts": 49.24,
+   "pA": 0.36994676387067504,
+   "pB": 0.630053236129325,
+   "settled": false,
+   "aLeft": 3,
+   "bLeft": 6,
+   "aFrac": 0.2670064262451957,
+   "bFrac": 0.5384628917234109
   },
   {
    "a": "andychoe03",
@@ -279,14 +279,10 @@
   },
   {
    "manager": "edyun1",
-   "cost": 0.03947657309256747,
+   "cost": 0.030493001003564335,
    "players": [
     {
      "name": "Rhamondre Stevenson",
-     "status": "Questionable"
-    },
-    {
-     "name": "Jalen Coker",
      "status": "Questionable"
     },
     {
@@ -311,7 +307,7 @@
   "pre": 10,
   "live": 0,
   "post": 6,
-  "at": 1798381437995
+  "at": 1798385785468
  },
  "articles": [
   {
