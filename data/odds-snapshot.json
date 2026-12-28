@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-27T20:54:49.628Z",
- "at": 1798404889628,
+ "generated": "2026-12-28T11:08:33.455Z",
+ "at": 1798456113455,
  "season": "2026",
  "week": 16,
  "liveWeek": 16,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.4648,
+   "titleNow": 0.41095,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 105,
+   "titleOdds": 130,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.1387,
+   "titleNow": 0.501,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 580,
+   "titleOdds": -115,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -117,11 +117,11 @@
    "rid": 10,
    "manager": "Lee284",
    "titleWas": 0.159,
-   "titleNow": 0.3762,
+   "titleNow": 0,
    "playoffWas": 0.78225,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 150,
+   "titleOdds": null,
    "titleOddsOpen": 490,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.0203,
+   "titleNow": 0.08805,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 4550,
+   "titleOdds": 970,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -167,69 +167,69 @@
  ],
  "games": [
   {
-   "a": "andychoe03",
-   "b": "yojarshh",
-   "aPts": 74.3,
-   "bPts": 90.64,
-   "pA": 0.5129845152568218,
-   "pB": 0.48701548474317824,
-   "settled": false,
-   "aLeft": 7,
-   "bLeft": 5,
-   "aFrac": 0.4852299850824243,
-   "bFrac": 0.3300190707256831
-  },
-  {
-   "a": "saiky7",
-   "b": "Lee284",
-   "aPts": 106.12,
-   "bPts": 71.8,
-   "pA": 0.2862752862440036,
-   "pB": 0.7137247137559963,
-   "settled": false,
-   "aLeft": 4,
-   "bLeft": 8,
-   "aFrac": 0.3045167074532624,
-   "bFrac": 0.644266936929256
-  },
-  {
-   "a": "drewkim",
-   "b": "edyun1",
-   "aPts": 105.28,
-   "bPts": 64.64,
-   "pA": 0.7711328698655798,
-   "pB": 0.22886713013442017,
-   "settled": false,
-   "aLeft": 3,
-   "bLeft": 6,
-   "aFrac": 0.17439137301158705,
-   "bFrac": 0.40211189346438214
-  },
-  {
    "a": "nikhil1123",
    "b": "jjnhwg",
-   "aPts": 81.32,
-   "bPts": 109.6,
-   "pA": 0.1930741802823177,
-   "pB": 0.8069258197176823,
+   "aPts": 82.52,
+   "bPts": 112.1,
+   "pA": 0.24877163022465193,
+   "pB": 0.7512283697753481,
    "settled": false,
-   "aLeft": 4,
-   "bLeft": 4,
-   "aFrac": 0.2957933361583361,
-   "bFrac": 0.20237131737976163
+   "aLeft": 2,
+   "bLeft": 0,
+   "aFrac": 0.17697353483075812,
+   "bFrac": 0
   },
   {
    "a": "asierbelay",
    "b": "tonypng",
-   "aPts": 68.4,
-   "bPts": 69.98,
-   "pA": 0.960399986790459,
-   "pB": 0.039600013209540985,
+   "aPts": 117.7,
+   "bPts": 100.58,
+   "pA": 0.8291263390400444,
+   "pB": 0.1708736609599556,
    "settled": false,
-   "aLeft": 9,
-   "bLeft": 5,
-   "aFrac": 0.6859784101538906,
-   "bFrac": 0.3737786885826372
+   "aLeft": 0,
+   "bLeft": 1,
+   "aFrac": 0,
+   "bFrac": 0.0951445991958205
+  },
+  {
+   "a": "drewkim",
+   "b": "edyun1",
+   "aPts": 110.88,
+   "bPts": 90.64,
+   "pA": 0.9506962740355998,
+   "pB": 0.04930372596440025,
+   "settled": false,
+   "aLeft": 0,
+   "bLeft": 1,
+   "aFrac": 0,
+   "bFrac": 0.0772560871870725
+  },
+  {
+   "a": "andychoe03",
+   "b": "yojarshh",
+   "aPts": 127.3,
+   "bPts": 118.84,
+   "pA": 1,
+   "pB": 0,
+   "settled": true,
+   "aLeft": 0,
+   "bLeft": 0,
+   "aFrac": 0,
+   "bFrac": 0
+  },
+  {
+   "a": "saiky7",
+   "b": "Lee284",
+   "aPts": 131.62,
+   "bPts": 111.24,
+   "pA": 1,
+   "pB": 0,
+   "settled": true,
+   "aLeft": 0,
+   "bLeft": 0,
+   "aFrac": 0,
+   "bFrac": 0
   }
  ],
  "hurt": [
@@ -278,20 +278,6 @@
    ]
   },
   {
-   "manager": "edyun1",
-   "cost": 0.030493001003564335,
-   "players": [
-    {
-     "name": "Rhamondre Stevenson",
-     "status": "Questionable"
-    },
-    {
-     "name": "DJ Moore",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "tonypng",
    "cost": 0.019004377662091843,
    "players": [
@@ -300,14 +286,34 @@
      "status": "Questionable"
     }
    ]
+  },
+  {
+   "manager": "edyun1",
+   "cost": 0.012944682839049038,
+   "players": [
+    {
+     "name": "DJ Moore",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "asierbelay",
+   "cost": 0.012254188666694366,
+   "players": [
+    {
+     "name": "Garrett Wilson",
+     "status": "Questionable"
+    }
+   ]
   }
  ],
  "settled": false,
  "nfl": {
-  "pre": 4,
-  "live": 6,
-  "post": 6,
-  "at": 1798404887877
+  "pre": 1,
+  "live": 0,
+  "post": 15,
+  "at": 1798456111487
  },
  "articles": [
   {

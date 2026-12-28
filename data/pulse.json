@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-27T15:36:00.659Z",
- "at": 1798385760659,
+ "generated": "2026-12-28T11:08:07.769Z",
+ "at": 1798456087769,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
@@ -14,7 +14,10 @@
    "points_for": 1957.38,
    "points_against": 1718.44,
    "faab_spent": 56,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Garrett Wilson (Questionable)",
+    "CeeDee Lamb (Questionable)"
+   ]
   },
   {
    "manager": "saiky7",
@@ -125,8 +128,7 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
-    "DJ Moore (Questionable)",
-    "Rhamondre Stevenson (Questionable)"
+    "DJ Moore (Questionable)"
    ]
   }
  ],
@@ -134,61 +136,61 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 72.48,
-    "startersLeftToPlay": 3
+    "points": 110.88,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "edyun1",
-    "points": 49.24,
-    "startersLeftToPlay": 6
+    "points": 90.64,
+    "startersLeftToPlay": 1
    }
   },
   {
    "a": {
     "manager": "andychoe03",
-    "points": 26.8,
-    "startersLeftToPlay": 7
+    "points": 127.3,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "yojarshh",
-    "points": 60.44,
-    "startersLeftToPlay": 5
+    "points": 118.84,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 55.82,
-    "startersLeftToPlay": 4
+    "points": 82.52,
+    "startersLeftToPlay": 2
    },
    "b": {
     "manager": "jjnhwg",
-    "points": 81.8,
-    "startersLeftToPlay": 4
+    "points": 112.1,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "saiky7",
-    "points": 80.9,
-    "startersLeftToPlay": 4
+    "points": 131.62,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "Lee284",
-    "points": 24,
-    "startersLeftToPlay": 8
+    "points": 111.24,
+    "startersLeftToPlay": 0
    }
   },
   {
    "a": {
     "manager": "asierbelay",
-    "points": 2,
-    "startersLeftToPlay": 9
+    "points": 117.7,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "tonypng",
-    "points": 62.08,
-    "startersLeftToPlay": 5
+    "points": 100.58,
+    "startersLeftToPlay": 1
    }
   }
  ],
