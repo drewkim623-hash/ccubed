@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-28T11:08:33.455Z",
- "at": 1798456113455,
+ "generated": "2026-12-28T14:26:03.515Z",
+ "at": 1798467963515,
  "season": "2026",
  "week": 16,
  "liveWeek": 16,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.41095,
+   "titleNow": 0.3833,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 130,
+   "titleOdds": 145,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.501,
+   "titleNow": 0.52865,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": -115,
+   "titleOdds": -125,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -278,6 +278,20 @@
    ]
   },
   {
+   "manager": "asierbelay",
+   "cost": 0.035133351349104114,
+   "players": [
+    {
+     "name": "CeeDee Lamb",
+     "status": "Questionable"
+    },
+    {
+     "name": "Garrett Wilson",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "tonypng",
    "cost": 0.019004377662091843,
    "players": [
@@ -296,16 +310,6 @@
      "status": "Questionable"
     }
    ]
-  },
-  {
-   "manager": "asierbelay",
-   "cost": 0.012254188666694366,
-   "players": [
-    {
-     "name": "Garrett Wilson",
-     "status": "Questionable"
-    }
-   ]
   }
  ],
  "settled": false,
@@ -313,7 +317,7 @@
   "pre": 1,
   "live": 0,
   "post": 15,
-  "at": 1798456111487
+  "at": 1798467962025
  },
  "articles": [
   {
