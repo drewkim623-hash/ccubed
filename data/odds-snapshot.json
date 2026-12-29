@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-29T05:22:02.105Z",
- "at": 1798521722105,
+ "generated": "2026-12-29T05:42:13.509Z",
+ "at": 1798522933509,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -178,6 +178,20 @@
    ]
   },
   {
+   "manager": "jiddyyyyyy",
+   "cost": 0.0791765439585429,
+   "players": [
+    {
+     "name": "Carnell Tate",
+     "status": "Out"
+    },
+    {
+     "name": "Jahmyr Gibbs",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "andychoe03",
    "cost": 0.06981732384799622,
    "players": [
@@ -197,16 +211,6 @@
     },
     {
      "name": "Zach Charbonnet",
-     "status": "Out"
-    }
-   ]
-  },
-  {
-   "manager": "jiddyyyyyy",
-   "cost": 0.051817881114158526,
-   "players": [
-    {
-     "name": "Carnell Tate",
      "status": "Out"
     }
    ]
