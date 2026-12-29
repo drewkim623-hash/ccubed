@@ -1,11 +1,11 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-28T16:48:39.797Z",
- "at": 1798476519797,
+ "generated": "2026-12-29T04:43:51.127Z",
+ "at": 1798519431128,
  "season": "2026",
  "nfl_week": 16,
  "season_type": "regular",
- "week_in_progress": true,
+ "week_in_progress": false,
  "standings": [
   {
    "manager": "asierbelay",
@@ -44,9 +44,7 @@
    "points_for": 1959.06,
    "points_against": 1717.66,
    "faab_spent": 25,
-   "starters_hurt": [
-    "Amon-Ra St. Brown (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "jiddyyyyyy",
@@ -141,8 +139,8 @@
    },
    "b": {
     "manager": "edyun1",
-    "points": 90.64,
-    "startersLeftToPlay": 1
+    "points": 94.94,
+    "startersLeftToPlay": 0
    }
   },
   {
@@ -160,8 +158,8 @@
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 82.52,
-    "startersLeftToPlay": 2
+    "points": 121.12,
+    "startersLeftToPlay": 0
    },
    "b": {
     "manager": "jjnhwg",
@@ -189,8 +187,8 @@
    },
    "b": {
     "manager": "tonypng",
-    "points": 100.58,
-    "startersLeftToPlay": 1
+    "points": 115.98,
+    "startersLeftToPlay": 0
    }
   }
  ],

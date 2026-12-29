@@ -1,10 +1,10 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-28T23:25:01.807Z",
- "at": 1798500301807,
+ "generated": "2026-12-29T04:44:15.536Z",
+ "at": 1798519455536,
  "season": "2026",
- "week": 16,
- "liveWeek": 16,
+ "week": 17,
+ "liveWeek": null,
  "decided": 84,
  "remaining": 0,
  "teams": [
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.3833,
+   "titleNow": 0.52455,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": 145,
+   "titleOdds": -125,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.52865,
+   "titleNow": 0.47545,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": -125,
+   "titleOdds": -100,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -130,11 +130,11 @@
    "rid": 11,
    "manager": "tonypng",
    "titleWas": 0.10575,
-   "titleNow": 0.08805,
+   "titleNow": 0,
    "playoffWas": 0.6782,
    "playoffNow": 1,
    "wins": 8,
-   "titleOdds": 970,
+   "titleOdds": null,
    "titleOddsOpen": 790,
    "playoffOdds": -19900
   },
@@ -165,73 +165,7 @@
    "playoffOdds": null
   }
  ],
- "games": [
-  {
-   "a": "nikhil1123",
-   "b": "jjnhwg",
-   "aPts": 82.52,
-   "bPts": 112.1,
-   "pA": 0.24877163022465193,
-   "pB": 0.7512283697753481,
-   "settled": false,
-   "aLeft": 2,
-   "bLeft": 0,
-   "aFrac": 0.17697353483075812,
-   "bFrac": 0
-  },
-  {
-   "a": "asierbelay",
-   "b": "tonypng",
-   "aPts": 117.7,
-   "bPts": 100.58,
-   "pA": 0.8291263390400444,
-   "pB": 0.1708736609599556,
-   "settled": false,
-   "aLeft": 0,
-   "bLeft": 1,
-   "aFrac": 0,
-   "bFrac": 0.0951445991958205
-  },
-  {
-   "a": "drewkim",
-   "b": "edyun1",
-   "aPts": 110.88,
-   "bPts": 90.64,
-   "pA": 0.9506962740355998,
-   "pB": 0.04930372596440025,
-   "settled": false,
-   "aLeft": 0,
-   "bLeft": 1,
-   "aFrac": 0,
-   "bFrac": 0.0772560871870725
-  },
-  {
-   "a": "andychoe03",
-   "b": "yojarshh",
-   "aPts": 127.3,
-   "bPts": 118.84,
-   "pA": 1,
-   "pB": 0,
-   "settled": true,
-   "aLeft": 0,
-   "bLeft": 0,
-   "aFrac": 0,
-   "bFrac": 0
-  },
-  {
-   "a": "saiky7",
-   "b": "Lee284",
-   "aPts": 131.62,
-   "bPts": 111.24,
-   "pA": 1,
-   "pB": 0,
-   "settled": true,
-   "aLeft": 0,
-   "bLeft": 0,
-   "aFrac": 0,
-   "bFrac": 0
-  }
- ],
+ "games": [],
  "hurt": [
   {
    "manager": "yojarshh",
@@ -312,13 +246,8 @@
    ]
   }
  ],
- "settled": false,
- "nfl": {
-  "pre": 1,
-  "live": 0,
-  "post": 15,
-  "at": 1798500299899
- },
+ "settled": true,
+ "nfl": null,
  "articles": [
   {
    "slug": "four-teams-are-left-for-the-title-and-3-855-points-of-chance-cover-all-of-them",
