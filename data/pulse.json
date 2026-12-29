@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-29T11:07:52.579Z",
- "at": 1798542472579,
+ "generated": "2026-12-29T13:13:14.496Z",
+ "at": 1798549994496,
  "season": "2026",
  "nfl_week": 17,
  "season_type": "regular",
@@ -26,7 +26,9 @@
    "points_for": 1878.14,
    "points_against": 1784.34,
    "faab_spent": 66,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Drake London (Out)"
+   ]
   },
   {
    "manager": "Lee284",
@@ -134,5 +136,5 @@
  "this_week": [],
  "trades": [],
  "waivers": [],
- "free_agent_moves": 10
+ "free_agent_moves": 13
 }

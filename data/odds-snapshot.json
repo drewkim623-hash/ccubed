@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-29T11:08:15.133Z",
- "at": 1798542495134,
+ "generated": "2026-12-29T13:13:35.867Z",
+ "at": 1798550015867,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -216,6 +216,16 @@
    ]
   },
   {
+   "manager": "saiky7",
+   "cost": 0.061659102775211805,
+   "players": [
+    {
+     "name": "Drake London",
+     "status": "Out"
+    }
+   ]
+  },
+  {
    "manager": "asierbelay",
    "cost": 0.035133351349104114,
    "players": [
@@ -244,6 +254,14 @@
  "nfl": null,
  "articles": [
   {
+   "slug": "ab-x-b-reaches-the-final-by-1-72-and-a-31-6-sat-on-the-bench-it-beat",
+   "kicker": "2026 · week 16",
+   "headline": "AB x B Reaches the Final by 1.72, and a 31.6 Sat on the Bench It Beat",
+   "dek": "AB x B (asierbelay) beat Tshough (tonypng) 117.70 to 115.98 in a week 16 semifinal, while tonypng left 84.6 points on its bench, the most by any team this season. The final is against yerra x ecj (saiky7), which won their only meeting. Every game in full, below.",
+   "byline": "C Cubed desk",
+   "date": "2026-12-29"
+  },
+  {
    "slug": "four-teams-are-left-for-the-title-and-3-855-points-of-chance-cover-all-of-them",
    "kicker": "2026 · week 16",
    "headline": "Four Teams Are Left for the Title, and 3.855 Points of Chance Cover All of Them",
@@ -258,14 +276,6 @@
    "dek": "AB x B (asierbelay), 10-4 and in a semifinal against Tshough (tonypng), paid $31 for Gunnar Helm, the most any team has paid for a tight end this season. Sam LaPorta scored 76.6 points in his first five starts for it and 53.8 in the eight since.",
    "byline": "C Cubed desk",
    "date": "2026-12-23"
-  },
-  {
-   "slug": "uzzz-uzz-uzz-lost-in-week-14-and-still-gained-62-96-points-of-playoff-chance",
-   "kicker": "2026 · week 15",
-   "headline": "Uzzz Uzz Uzz Lost in Week 14 and Still Gained 62.96 Points of Playoff Chance",
-   "dek": "The site's odds board now has seven teams at 100 percent to make the playoffs, Uzzz uzz uzz (jjnhwg) among them at 4.93 percent for the title. Jug (Lee284) won in week 14 and lost 7.34 points of title chance, the largest drop since Dec 10.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-19"
   }
  ]
 }
