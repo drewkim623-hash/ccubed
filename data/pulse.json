@@ -1,9 +1,9 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-29T04:43:51.127Z",
- "at": 1798519431128,
+ "generated": "2026-12-29T05:21:21.355Z",
+ "at": 1798521681355,
  "season": "2026",
- "nfl_week": 16,
+ "nfl_week": 17,
  "season_type": "regular",
  "week_in_progress": false,
  "standings": [
@@ -54,6 +54,7 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
+    "Jahmyr Gibbs (Questionable)",
     "Carnell Tate (Out)"
    ]
   },
@@ -130,124 +131,8 @@
    ]
   }
  ],
- "this_week": [
-  {
-   "a": {
-    "manager": "drewkim",
-    "points": 110.88,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "edyun1",
-    "points": 94.94,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "andychoe03",
-    "points": 127.3,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "yojarshh",
-    "points": 118.84,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "nikhil1123",
-    "points": 121.12,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "jjnhwg",
-    "points": 112.1,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "saiky7",
-    "points": 131.62,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "Lee284",
-    "points": 111.24,
-    "startersLeftToPlay": 0
-   }
-  },
-  {
-   "a": {
-    "manager": "asierbelay",
-    "points": 117.7,
-    "startersLeftToPlay": 0
-   },
-   "b": {
-    "manager": "tonypng",
-    "points": 115.98,
-    "startersLeftToPlay": 0
-   }
-  }
- ],
+ "this_week": [],
  "trades": [],
- "waivers": [
-  {
-   "week": 15,
-   "type": "waiver",
-   "managers": [
-    "asierbelay"
-   ],
-   "adds": [
-    {
-     "name": "Gunnar Helm",
-     "pos": "TE",
-     "team": "TEN",
-     "status": null,
-     "to": "asierbelay"
-    }
-   ],
-   "drops": [
-    {
-     "name": "Jonathon Brooks",
-     "pos": "RB",
-     "team": "CAR",
-     "status": null,
-     "from": "asierbelay"
-    }
-   ],
-   "faab": 31,
-   "picks": []
-  },
-  {
-   "week": 15,
-   "type": "waiver",
-   "managers": [
-    "nikhil1123"
-   ],
-   "adds": [
-    {
-     "name": "Raheim Sanders",
-     "pos": "RB",
-     "team": "CLE",
-     "status": null,
-     "to": "nikhil1123"
-    }
-   ],
-   "drops": [
-    {
-     "name": "Jaylen Wright",
-     "pos": "RB",
-     "team": "MIA",
-     "status": null,
-     "from": "nikhil1123"
-    }
-   ],
-   "faab": 10,
-   "picks": []
-  }
- ],
- "free_agent_moves": 16
+ "waivers": [],
+ "free_agent_moves": 10
 }

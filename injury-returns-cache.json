@@ -1,6 +1,6 @@
 {
  "_comment": "Written by injury-returns.mjs: every rostered injured player's derived return, with its source and the day it was looked up. A record, not an input — hand entries go in injury-returns.json.",
- "generated": "2026-12-29T04:43:50.318Z",
+ "generated": "2026-12-29T05:21:18.953Z",
  "week": 17,
  "entries": {
   "2133": {
@@ -138,6 +138,16 @@
    "retEstimated": false,
    "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
    "retChecked": "2026-11-07"
+  },
+  "9221": {
+   "n": "Jahmyr Gibbs",
+   "s": "Questionable",
+   "ret": null,
+   "retWeeks": 0,
+   "retSource": "report",
+   "retEstimated": false,
+   "retNote": "consensus.mjs — Consensus: matches audit; consensus.",
+   "retChecked": "2026-12-13"
   },
   "9224": {
    "n": "Chase Brown",

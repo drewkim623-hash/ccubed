@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-29T04:44:15.536Z",
- "at": 1798519455536,
+ "generated": "2026-12-29T05:22:02.105Z",
+ "at": 1798521722105,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -221,16 +221,6 @@
     },
     {
      "name": "Garrett Wilson",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "tonypng",
-   "cost": 0.019004377662091843,
-   "players": [
-    {
-     "name": "Amon-Ra St. Brown",
      "status": "Questionable"
     }
    ]
