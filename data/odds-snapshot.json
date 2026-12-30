@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-30T08:17:28.735Z",
- "at": 1798618648735,
+ "generated": "2026-12-30T11:08:05.284Z",
+ "at": 1798628885284,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -168,73 +168,59 @@
  "games": [],
  "hurt": [
   {
-   "manager": "yojarshh",
-   "cost": 0.08268726361093803,
-   "players": [
-    {
-     "name": "Bijan Robinson",
-     "status": "Out"
-    }
-   ]
-  },
-  {
    "manager": "jiddyyyyyy",
-   "cost": 0.0791765439585429,
+   "cost": 0.04031313312292406,
    "players": [
-    {
-     "name": "Carnell Tate",
-     "status": "Out"
-    },
     {
      "name": "Jahmyr Gibbs",
+     "status": "Questionable"
+    },
+    {
+     "name": "Carnell Tate",
      "status": "Questionable"
     }
    ]
   },
   {
-   "manager": "andychoe03",
-   "cost": 0.06981732384799622,
+   "manager": "yojarshh",
+   "cost": 0.02067181590273448,
    "players": [
     {
-     "name": "Chase Brown",
-     "status": "Out"
-    }
-   ]
-  },
-  {
-   "manager": "bigmoneyjos",
-   "cost": 0.0633293246493527,
-   "players": [
-    {
-     "name": "Mike Evans",
-     "status": "Out"
-    },
-    {
-     "name": "Zach Charbonnet",
-     "status": "Out"
-    }
-   ]
-  },
-  {
-   "manager": "saiky7",
-   "cost": 0.061659102775211805,
-   "players": [
-    {
-     "name": "Drake London",
-     "status": "Out"
+     "name": "Bijan Robinson",
+     "status": "Questionable"
     }
    ]
   },
   {
    "manager": "asierbelay",
-   "cost": 0.03155416085830931,
+   "cost": 0.020548360798566145,
    "players": [
     {
      "name": "CeeDee Lamb",
      "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "saiky7",
+   "cost": 0.016195303599307986,
+   "players": [
+    {
+     "name": "Drake London",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "bigmoneyjos",
+   "cost": 0.015832331162338176,
+   "players": [
+    {
+     "name": "Mike Evans",
+     "status": "Questionable"
     },
     {
-     "name": "Garrett Wilson",
+     "name": "Zach Charbonnet",
      "status": "Questionable"
     }
    ]
@@ -245,6 +231,16 @@
    "players": [
     {
      "name": "DJ Moore",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "drewkim",
+   "cost": 0.011444912682428865,
+   "players": [
+    {
+     "name": "Stefon Diggs",
      "status": "Questionable"
     }
    ]
