@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-29T14:24:50.554Z",
- "at": 1798554290554,
+ "generated": "2026-12-30T08:17:28.735Z",
+ "at": 1798618648735,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -227,7 +227,7 @@
   },
   {
    "manager": "asierbelay",
-   "cost": 0.035133351349104114,
+   "cost": 0.03155416085830931,
    "players": [
     {
      "name": "CeeDee Lamb",
