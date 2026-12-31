@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-31T14:25:06.952Z",
- "at": 1798727106952,
+ "generated": "2026-12-31T21:11:33.872Z",
+ "at": 1798751493872,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -169,7 +169,7 @@
  "hurt": [
   {
    "manager": "edyun1",
-   "cost": 0.04778826521784263,
+   "cost": 0.03565634046129418,
    "players": [
     {
      "name": "Rhamondre Stevenson",
@@ -181,10 +181,6 @@
     },
     {
      "name": "Chris Boswell",
-     "status": "Questionable"
-    },
-    {
-     "name": "Emanuel Wilson",
      "status": "Questionable"
     }
    ]
@@ -238,6 +234,20 @@
    ]
   },
   {
+   "manager": "tonypng",
+   "cost": 0.01335061240522295,
+   "players": [
+    {
+     "name": "DeVonta Smith",
+     "status": "Questionable"
+    },
+    {
+     "name": "Pat Freiermuth",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "Lee284",
    "cost": 0.013106376622960991,
    "players": [
@@ -253,16 +263,6 @@
    "players": [
     {
      "name": "Stefon Diggs",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "tonypng",
-   "cost": 0.010138132986275417,
-   "players": [
-    {
-     "name": "DeVonta Smith",
      "status": "Questionable"
     }
    ]
