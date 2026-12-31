@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-31T01:28:57.135Z",
- "at": 1798680537135,
+ "generated": "2026-12-31T11:07:56.589Z",
+ "at": 1798715276589,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -168,25 +168,23 @@
  "games": [],
  "hurt": [
   {
-   "manager": "jiddyyyyyy",
-   "cost": 0.04031313312292406,
+   "manager": "edyun1",
+   "cost": 0.04778826521784263,
    "players": [
     {
-     "name": "Jahmyr Gibbs",
+     "name": "Rhamondre Stevenson",
      "status": "Questionable"
     },
     {
-     "name": "Carnell Tate",
+     "name": "DJ Moore",
      "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "yojarshh",
-   "cost": 0.02161789443375206,
-   "players": [
+    },
     {
-     "name": "Bijan Robinson",
+     "name": "Chris Boswell",
+     "status": "Questionable"
+    },
+    {
+     "name": "Emanuel Wilson",
      "status": "Questionable"
     }
    ]
@@ -197,6 +195,20 @@
    "players": [
     {
      "name": "CeeDee Lamb",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "jiddyyyyyy",
+   "cost": 0.018923914990972568,
+   "players": [
+    {
+     "name": "Carnell Tate",
+     "status": "Questionable"
+    },
+    {
+     "name": "Kyle Pitts Sr.",
      "status": "Questionable"
     }
    ]
@@ -226,11 +238,11 @@
    ]
   },
   {
-   "manager": "edyun1",
-   "cost": 0.012944682839049038,
+   "manager": "Lee284",
+   "cost": 0.013106376622960991,
    "players": [
     {
-     "name": "DJ Moore",
+     "name": "Trey McBride",
      "status": "Questionable"
     }
    ]
@@ -241,6 +253,26 @@
    "players": [
     {
      "name": "Stefon Diggs",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "tonypng",
+   "cost": 0.010138132986275417,
+   "players": [
+    {
+     "name": "DeVonta Smith",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "andychoe03",
+   "cost": 0.0002781045417348249,
+   "players": [
+    {
+     "name": "Audric Estime",
      "status": "Questionable"
     }
    ]
