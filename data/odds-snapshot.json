@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-31T23:24:31.002Z",
- "at": 1798759471002,
+ "generated": "2026-12-31T23:49:05.118Z",
+ "at": 1798760945118,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -168,6 +168,42 @@
  "games": [],
  "hurt": [
   {
+   "manager": "jiddyyyyyy",
+   "cost": 0.04628257783535705,
+   "players": [
+    {
+     "name": "Jahmyr Gibbs",
+     "status": "Questionable"
+    },
+    {
+     "name": "Carnell Tate",
+     "status": "Questionable"
+    },
+    {
+     "name": "Kyle Pitts Sr.",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "bigmoneyjos",
+   "cost": 0.03747162392238468,
+   "players": [
+    {
+     "name": "Christian McCaffrey",
+     "status": "Questionable"
+    },
+    {
+     "name": "Mike Evans",
+     "status": "Questionable"
+    },
+    {
+     "name": "Zach Charbonnet",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "edyun1",
    "cost": 0.03565634046129418,
    "players": [
@@ -186,49 +222,25 @@
    ]
   },
   {
+   "manager": "saiky7",
+   "cost": 0.021939216844592546,
+   "players": [
+    {
+     "name": "Drake London",
+     "status": "Questionable"
+    },
+    {
+     "name": "Josh Jacobs",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
    "manager": "asierbelay",
    "cost": 0.019198287089796984,
    "players": [
     {
      "name": "CeeDee Lamb",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "jiddyyyyyy",
-   "cost": 0.018923914990972568,
-   "players": [
-    {
-     "name": "Carnell Tate",
-     "status": "Questionable"
-    },
-    {
-     "name": "Kyle Pitts Sr.",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "saiky7",
-   "cost": 0.016195303599307986,
-   "players": [
-    {
-     "name": "Drake London",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "bigmoneyjos",
-   "cost": 0.015832331162338176,
-   "players": [
-    {
-     "name": "Mike Evans",
-     "status": "Questionable"
-    },
-    {
-     "name": "Zach Charbonnet",
      "status": "Questionable"
     }
    ]

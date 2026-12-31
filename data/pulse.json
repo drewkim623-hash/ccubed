@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-31T21:28:31.905Z",
- "at": 1798752511905,
+ "generated": "2026-12-31T23:48:39.380Z",
+ "at": 1798760919380,
  "season": "2026",
  "nfl_week": 17,
  "season_type": "regular",
@@ -26,6 +26,7 @@
    "points_against": 1784.34,
    "faab_spent": 66,
    "starters_hurt": [
+    "Josh Jacobs (Questionable)",
     "Drake London (Questionable)"
    ]
   },
@@ -60,6 +61,7 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
+    "Jahmyr Gibbs (Questionable)",
     "Carnell Tate (Questionable)",
     "Kyle Pitts Sr. (Questionable)"
    ]
@@ -101,6 +103,7 @@
    "points_against": 1772.46,
    "faab_spent": 83,
    "starters_hurt": [
+    "Christian McCaffrey (Doubtful)",
     "Zach Charbonnet (Questionable)",
     "Mike Evans (Questionable)"
    ]
@@ -203,5 +206,5 @@
  ],
  "trades": [],
  "waivers": [],
- "free_agent_moves": 20
+ "free_agent_moves": 21
 }
