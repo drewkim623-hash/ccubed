@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-30T14:26:13.425Z",
- "at": 1798640773426,
+ "generated": "2026-12-31T01:28:57.135Z",
+ "at": 1798680537135,
  "season": "2026",
  "week": 17,
  "liveWeek": null,
@@ -183,7 +183,7 @@
   },
   {
    "manager": "yojarshh",
-   "cost": 0.02067181590273448,
+   "cost": 0.02161789443375206,
    "players": [
     {
      "name": "Bijan Robinson",

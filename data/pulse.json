@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-30T11:07:38.508Z",
- "at": 1798628858508,
+ "generated": "2026-12-31T01:28:34.169Z",
+ "at": 1798680514169,
  "season": "2026",
  "nfl_week": 17,
  "season_type": "regular",
@@ -36,7 +36,9 @@
    "points_for": 1961.72,
    "points_against": 1767.12,
    "faab_spent": 31,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Trey McBride (Questionable)"
+   ]
   },
   {
    "manager": "tonypng",
@@ -45,7 +47,9 @@
    "points_for": 1959.06,
    "points_against": 1717.66,
    "faab_spent": 25,
-   "starters_hurt": []
+   "starters_hurt": [
+    "DeVonta Smith (Questionable)"
+   ]
   },
   {
    "manager": "jiddyyyyyy",
@@ -55,8 +59,8 @@
    "points_against": 1777.9,
    "faab_spent": 40,
    "starters_hurt": [
-    "Jahmyr Gibbs (Questionable)",
-    "Carnell Tate (Questionable)"
+    "Carnell Tate (Questionable)",
+    "Kyle Pitts Sr. (Questionable)"
    ]
   },
   {
@@ -107,9 +111,7 @@
    "points_for": 1704.14,
    "points_against": 1868.16,
    "faab_spent": 100,
-   "starters_hurt": [
-    "Bijan Robinson (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "andychoe03",
@@ -118,7 +120,9 @@
    "points_for": 1630.2,
    "points_against": 1740.7,
    "faab_spent": 63,
-   "starters_hurt": []
+   "starters_hurt": [
+    "Audric Estime (Questionable)"
+   ]
   },
   {
    "manager": "edyun1",
@@ -128,7 +132,10 @@
    "points_against": 1885.08,
    "faab_spent": 12,
    "starters_hurt": [
-    "DJ Moore (Questionable)"
+    "Emanuel Wilson (Questionable)",
+    "DJ Moore (Questionable)",
+    "Rhamondre Stevenson (Questionable)",
+    "Chris Boswell (Questionable)"
    ]
   }
  ],
@@ -178,7 +185,7 @@
    "b": {
     "manager": "asierbelay",
     "points": 0,
-    "startersLeftToPlay": 9
+    "startersLeftToPlay": 10
    }
   },
   {
@@ -196,5 +203,5 @@
  ],
  "trades": [],
  "waivers": [],
- "free_agent_moves": 15
+ "free_agent_moves": 17
 }
