@@ -1,10 +1,10 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2026-12-31T23:49:05.118Z",
- "at": 1798760945118,
+ "generated": "2027-01-01T11:08:04.990Z",
+ "at": 1798801684990,
  "season": "2026",
  "week": 17,
- "liveWeek": null,
+ "liveWeek": 17,
  "decided": 84,
  "remaining": 0,
  "teams": [
@@ -13,7 +13,7 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.52455,
+   "titleNow": 0.52465,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
@@ -65,7 +65,7 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.47545,
+   "titleNow": 0.47535,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
@@ -165,8 +165,79 @@
    "playoffOdds": null
   }
  ],
- "games": [],
+ "games": [
+  {
+   "a": "nikhil1123",
+   "b": "jiddyyyyyy",
+   "aPts": 17.6,
+   "bPts": 15,
+   "pA": 0.5780437187080185,
+   "pB": 0.4219562812919815,
+   "settled": false,
+   "aLeft": 9,
+   "bLeft": 9,
+   "aFrac": 0.8796541041311698,
+   "bFrac": 0.8919763051961407
+  },
+  {
+   "a": "drewkim",
+   "b": "andychoe03",
+   "aPts": 22,
+   "bPts": 9.2,
+   "pA": 0.6361976772446354,
+   "pB": 0.3638023227553646,
+   "settled": false,
+   "aLeft": 8,
+   "bLeft": 9,
+   "aFrac": 0.8688907187475525,
+   "bFrac": 0.8919763051961407
+  },
+  {
+   "a": "yojarshh",
+   "b": "edyun1",
+   "aPts": 22.9,
+   "bPts": 0,
+   "pA": 0.6940858932005309,
+   "pB": 0.30591410679946907,
+   "settled": false,
+   "aLeft": 9,
+   "bLeft": 10,
+   "aFrac": 0.8796541041311698,
+   "bFrac": 1
+  },
+  {
+   "a": "Lee284",
+   "b": "tonypng",
+   "aPts": 48.5,
+   "bPts": 32.6,
+   "pA": 0.7744683876750011,
+   "pB": 0.22553161232499885,
+   "settled": false,
+   "aLeft": 9,
+   "bLeft": 9,
+   "aFrac": 0.8932218362359834,
+   "bFrac": 0.8501666836959652
+  }
+ ],
  "hurt": [
+  {
+   "manager": "bigmoneyjos",
+   "cost": 0.08075020944247768,
+   "players": [
+    {
+     "name": "Christian McCaffrey",
+     "status": "Doubtful"
+    },
+    {
+     "name": "Mike Evans",
+     "status": "Questionable"
+    },
+    {
+     "name": "Zach Charbonnet",
+     "status": "Questionable"
+    }
+   ]
+  },
   {
    "manager": "jiddyyyyyy",
    "cost": 0.04628257783535705,
@@ -181,24 +252,6 @@
     },
     {
      "name": "Kyle Pitts Sr.",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "bigmoneyjos",
-   "cost": 0.03747162392238468,
-   "players": [
-    {
-     "name": "Christian McCaffrey",
-     "status": "Questionable"
-    },
-    {
-     "name": "Mike Evans",
-     "status": "Questionable"
-    },
-    {
-     "name": "Zach Charbonnet",
      "status": "Questionable"
     }
    ]
@@ -237,7 +290,7 @@
   },
   {
    "manager": "asierbelay",
-   "cost": 0.019198287089796984,
+   "cost": 0.02188121272365806,
    "players": [
     {
      "name": "CeeDee Lamb",
@@ -290,8 +343,13 @@
    ]
   }
  ],
- "settled": true,
- "nfl": null,
+ "settled": false,
+ "nfl": {
+  "pre": 15,
+  "live": 0,
+  "post": 1,
+  "at": 1798801682987
+ },
  "articles": [
   {
    "slug": "ab-x-b-reaches-the-final-by-1-72-and-a-31-6-sat-on-the-bench-it-beat",

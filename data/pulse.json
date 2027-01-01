@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2026-12-31T23:48:39.380Z",
- "at": 1798760919380,
+ "generated": "2027-01-01T11:07:29.783Z",
+ "at": 1798801649783,
  "season": "2026",
  "nfl_week": 17,
  "season_type": "regular",
@@ -146,20 +146,20 @@
   {
    "a": {
     "manager": "drewkim",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 22,
+    "startersLeftToPlay": 8
    },
    "b": {
     "manager": "andychoe03",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 9.2,
+    "startersLeftToPlay": 9
    }
   },
   {
    "a": {
     "manager": "yojarshh",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 22.9,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "edyun1",
@@ -170,13 +170,13 @@
   {
    "a": {
     "manager": "nikhil1123",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 17.6,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "jiddyyyyyy",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 15,
+    "startersLeftToPlay": 9
    }
   },
   {
@@ -194,13 +194,13 @@
   {
    "a": {
     "manager": "Lee284",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 48.5,
+    "startersLeftToPlay": 9
    },
    "b": {
     "manager": "tonypng",
-    "points": 0,
-    "startersLeftToPlay": 10
+    "points": 32.6,
+    "startersLeftToPlay": 9
    }
   }
  ],
