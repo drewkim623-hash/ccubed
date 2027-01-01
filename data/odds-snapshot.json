@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2027-01-01T11:08:04.990Z",
- "at": 1798801684990,
+ "generated": "2027-01-01T14:24:40.818Z",
+ "at": 1798813480818,
  "season": "2026",
  "week": 17,
  "liveWeek": 17,
@@ -348,9 +348,17 @@
   "pre": 15,
   "live": 0,
   "post": 1,
-  "at": 1798801682987
+  "at": 1798813479199
  },
  "articles": [
+  {
+   "slug": "ab-x-b-goes-into-the-final-at-52-465-percent-without-either-player-it-paid-for",
+   "kicker": "2026 · week 17",
+   "headline": "AB x B Goes Into the Final at 52.465 Percent, Without Either Player It Paid For",
+   "dek": "AB x B (asierbelay) spent $56 of FAAB all season, on two players who gave it 6.1 points, and has dropped both since Tuesday. yerra x ecj (saiky7) is at 47.535 percent for the title, and neither finalist has had a starter play. Every game, below.",
+   "byline": "C Cubed desk",
+   "date": "2027-01-01"
+  },
   {
    "slug": "ab-x-b-reaches-the-final-by-1-72-and-a-31-6-sat-on-the-bench-it-beat",
    "kicker": "2026 · week 16",
@@ -366,14 +374,6 @@
    "dek": "yerra x ecj (saiky7) has the highest title chance on the site's odds board, 26.795 percent, and the fewest points scored of the four semifinalists. Tshough (tonypng), the lowest of the four, is at 22.94.",
    "byline": "C Cubed desk",
    "date": "2026-12-26"
-  },
-  {
-   "slug": "ab-x-b-paid-31-for-a-tight-end-before-its-first-playoff-game",
-   "kicker": "2026 · week 16",
-   "headline": "AB x B Paid $31 for a Tight End Before Its First Playoff Game",
-   "dek": "AB x B (asierbelay), 10-4 and in a semifinal against Tshough (tonypng), paid $31 for Gunnar Helm, the most any team has paid for a tight end this season. Sam LaPorta scored 76.6 points in his first five starts for it and 53.8 in the eight since.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-23"
   }
  ]
 }
