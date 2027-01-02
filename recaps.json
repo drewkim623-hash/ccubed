@@ -7768,6 +7768,97 @@
      "text": "Lines, title chances, prices, points so far and starters left are from the site's odds board on Friday morning, Jan 1; the win chance counts points already scored. Regular-season records and points cover 14 weeks; averages and streaks include the playoff weeks. Scores, lineups and claims are from the week 1 to 16 files, roster moves from the daily roster file, and injury details from the site's injury report. Nobody is quoted."
     }
    ]
+  },
+  {
+   "season": "2026",
+   "slug": "ab-x-b-took-ceedee-lamb-out-of-its-lineup-and-gained-3-35-points-of-title-chance",
+   "aliases": [],
+   "date": "2027-01-02",
+   "kind": "opinion",
+   "source": "saturday",
+   "kicker": "2026 · week 17",
+   "headline": "AB x B Took CeeDee Lamb Out of Its Lineup and Gained 3.35 Points of Title Chance",
+   "dek": "AB x B (asierbelay) is 55.815 percent to win the title on the site's odds board, up from 52.465 on Friday, and neither finalist has had a starter play. yerra x ecj (saiky7) is at 44.185 and is still marked down for a receiver who is off the injury report.",
+   "byline": "C Cubed desk",
+   "standfirst": "55.815 to 44.185 percent · -145 and +115 · the final",
+   "blocks": [
+    {
+     "type": "p",
+     "lead": true,
+     "text": "The final has not started, and its price has moved. <b>AB x B (asierbelay)</b> is 55.815 percent to win the title on the site's odds board this morning, up from 52.465 on Friday. <b>yerra x ecj (saiky7)</b> is at 44.185. What changed is the lineup: CeeDee Lamb, asierbelay's second-highest scorer this season, is no longer in it."
+    },
+    {
+     "type": "stat",
+     "n": "3.35",
+     "text": "Points of title chance asierbelay gained from Friday morning to Saturday morning. The prices went from -125 and -100 to -145 for asierbelay and +115 for saiky7."
+    },
+    {
+     "type": "h",
+     "eyebrow": "who moved",
+     "text": "The gain is a markdown coming off"
+    },
+    {
+     "type": "p",
+     "text": "The board marks a team down for hurt players in its starting lineup. On Friday the two finalists carried almost the same cut, about 2.19 percent each: Lamb for asierbelay, Drake London and Josh Jacobs for saiky7. Lamb has a concussion, did not practice this week and is now doubtful. With him out of the lineup, asierbelay's cut is gone and saiky7's is still there."
+    },
+    {
+     "type": "p",
+     "text": "That does not make asierbelay a better team than it was on Friday. Lamb has scored 304.7 points in 14 starts. But it has managed without him: in week 14, the one game he did not start, it beat <b>8 and thick (bigmoneyjos)</b> 146.64 to 112.74, with 21.3 from Khalil Shakir. Shakir had 23.3 on the bench last week. And when saiky7 won their only meeting, 158.44 to 152.36 in week 5, Lamb scored 2.9."
+    },
+    {
+     "type": "bars",
+     "title": "Title chance since last Saturday",
+     "sub": "Points gained or lost since Dec 26; today's title chance beside each team.",
+     "rows": [
+      {
+       "label": "asierbelay",
+       "sub": "55.815%",
+       "value": 29.145,
+       "group": 1
+      },
+      {
+       "label": "saiky7",
+       "sub": "44.185%",
+       "value": 17.39,
+       "group": 1
+      },
+      {
+       "label": "tonypng",
+       "sub": "0%",
+       "value": -22.94,
+       "group": 3
+      },
+      {
+       "label": "Lee284",
+       "sub": "0%",
+       "value": -23.595,
+       "group": 3
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "eyebrow": "the lines",
+     "text": "The injury report is ahead of the board"
+    },
+    {
+     "type": "p",
+     "text": "saiky7's number may be low. The board still lists London as questionable, and the newer injury report no longer lists him at all. Jacobs remains questionable with a quadriceps injury. London has scored 204.7 points in 14 starts for saiky7, so his part of the markdown is the one to watch when the board next updates."
+    },
+    {
+     "type": "p",
+     "text": "The other four lines have not moved since Friday, and three of them have the same gap. Each of those underdogs has a starter the board calls questionable and the report now rules out. Carnell Tate is out for <b>Team Meta/Bloomberg (jiddyyyyyy)</b>, 42.2 percent against <b>n² (nikhil1123)</b>. DJ Moore is out for <b>Tshough (edyun1)</b>, 30.6 percent against <b>S2? #jtw #imwallin (yojarshh)</b>. DeVonta Smith is out for <b>Tshough (tonypng)</b>, 22.6 percent against <b>Jug (Lee284)</b>."
+    },
+    {
+     "type": "p",
+     "text": "There is good news for the same three: Kyle Pitts Sr., Chris Boswell and Pat Freiermuth have all come off the report. In the fourth game, <b>Lucky Strike (drewkim)</b> is 63.6 percent against <b>the if team (andychoe03)</b>."
+    },
+    {
+     "type": "note",
+     "text": "Title chances, prices and lines are from the site's odds board on Saturday morning, Jan 2, with one NFL game of week 17 final. Earlier title chances are the board's readings on Dec 26 and Jan 1. Injury statuses are from the injury report and the daily league file of Jan 2, which do not name Lamb's replacement. Nobody is quoted."
+    }
+   ],
+   "teaser": "🚨 C CUBED | WEEK 17\n\nAB X B TOOK CEEDEE LAMB OUT OF ITS LINEUP AND GAINED 3.35 POINTS OF TITLE CHANCE\n\n📈 AB x B (asierbelay) is 55.815 percent to win the title, up from 52.465 on Friday\n🏈 CeeDee Lamb, out of the lineup, has 304.7 points in 14 starts for it\n🏆 yerra x ecj (saiky7) is at 44.185 percent, +115, with the final still to start\n\nFull story 👇\nhttps://drewkim623-hash.github.io/ccubed/news/ab-x-b-took-ceedee-lamb-out-of-its-lineup-and-gained-3-35-points-of-title-chance.html"
   }
  ]
 }
