@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2027-01-02T11:07:13.529Z",
- "at": 1798888033529,
+ "generated": "2027-01-02T14:23:50.467Z",
+ "at": 1798899830467,
  "season": "2026",
  "week": 17,
  "liveWeek": 17,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.55815,
+   "titleNow": 0.5346,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": -145,
+   "titleOdds": -130,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.44185,
+   "titleNow": 0.4654,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": 115,
+   "titleOdds": 105,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -171,8 +171,8 @@
    "b": "jiddyyyyyy",
    "aPts": 17.6,
    "bPts": 15,
-   "pA": 0.5780437187080185,
-   "pB": 0.4219562812919815,
+   "pA": 0.6302012256599846,
+   "pB": 0.3697987743400154,
    "settled": false,
    "aLeft": 9,
    "bLeft": 9,
@@ -197,8 +197,8 @@
    "b": "edyun1",
    "aPts": 22.9,
    "bPts": 0,
-   "pA": 0.6940858932005309,
-   "pB": 0.30591410679946907,
+   "pA": 0.7281697630591694,
+   "pB": 0.27183023694083064,
    "settled": false,
    "aLeft": 9,
    "bLeft": 10,
@@ -210,8 +210,8 @@
    "b": "tonypng",
    "aPts": 48.5,
    "bPts": 32.6,
-   "pA": 0.7744683876750011,
-   "pB": 0.22553161232499885,
+   "pA": 0.8175104280299981,
+   "pB": 0.18248957197000193,
    "settled": false,
    "aLeft": 9,
    "bLeft": 9,
@@ -222,93 +222,53 @@
  "hurt": [
   {
    "manager": "bigmoneyjos",
-   "cost": 0.08075020944247768,
+   "cost": 0.12608099343296486,
    "players": [
     {
      "name": "Christian McCaffrey",
-     "status": "Doubtful"
+     "status": "Out"
     },
     {
      "name": "Mike Evans",
-     "status": "Questionable"
-    },
-    {
-     "name": "Zach Charbonnet",
-     "status": "Questionable"
+     "status": "Out"
     }
    ]
   },
   {
    "manager": "jiddyyyyyy",
-   "cost": 0.04628257783535705,
+   "cost": 0.0791765439585429,
    "players": [
     {
-     "name": "Jahmyr Gibbs",
-     "status": "Questionable"
-    },
-    {
      "name": "Carnell Tate",
-     "status": "Questionable"
+     "status": "Out"
     },
     {
-     "name": "Kyle Pitts Sr.",
+     "name": "Jahmyr Gibbs",
      "status": "Questionable"
     }
    ]
   },
   {
    "manager": "edyun1",
-   "cost": 0.03565634046129418,
+   "cost": 0.062357012792977895,
    "players": [
-    {
-     "name": "Rhamondre Stevenson",
-     "status": "Questionable"
-    },
     {
      "name": "DJ Moore",
-     "status": "Questionable"
+     "status": "Out"
     },
     {
-     "name": "Chris Boswell",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "saiky7",
-   "cost": 0.021939216844592546,
-   "players": [
-    {
-     "name": "Drake London",
-     "status": "Questionable"
-    },
-    {
-     "name": "Josh Jacobs",
+     "name": "Rhamondre Stevenson",
      "status": "Questionable"
     }
    ]
   },
   {
    "manager": "tonypng",
-   "cost": 0.01335061240522295,
+   "cost": 0.03671753181055315,
    "players": [
     {
      "name": "DeVonta Smith",
-     "status": "Questionable"
-    },
-    {
-     "name": "Pat Freiermuth",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
-   "manager": "Lee284",
-   "cost": 0.013106376622960991,
-   "players": [
-    {
-     "name": "Trey McBride",
-     "status": "Questionable"
+     "status": "Out"
     }
    ]
   },
@@ -318,6 +278,16 @@
    "players": [
     {
      "name": "Stefon Diggs",
+     "status": "Questionable"
+    }
+   ]
+  },
+  {
+   "manager": "saiky7",
+   "cost": 0.00574391324528456,
+   "players": [
+    {
+     "name": "Josh Jacobs",
      "status": "Questionable"
     }
    ]
@@ -338,9 +308,17 @@
   "pre": 15,
   "live": 0,
   "post": 1,
-  "at": 1798888031583
+  "at": 1798899828550
  },
  "articles": [
+  {
+   "slug": "ab-x-b-took-ceedee-lamb-out-of-its-lineup-and-gained-3-35-points-of-title-chance",
+   "kicker": "2026 · week 17",
+   "headline": "AB x B Took CeeDee Lamb Out of Its Lineup and Gained 3.35 Points of Title Chance",
+   "dek": "AB x B (asierbelay) is 55.815 percent to win the title on the site's odds board, up from 52.465 on Friday, and neither finalist has had a starter play. yerra x ecj (saiky7) is at 44.185 and is still marked down for a receiver who is off the injury report.",
+   "byline": "C Cubed desk",
+   "date": "2027-01-02"
+  },
   {
    "slug": "ab-x-b-goes-into-the-final-at-52-465-percent-without-either-player-it-paid-for",
    "kicker": "2026 · week 17",
@@ -356,14 +334,6 @@
    "dek": "AB x B (asierbelay) beat Tshough (tonypng) 117.70 to 115.98 in a week 16 semifinal, while tonypng left 84.6 points on its bench, the most by any team this season. The final is against yerra x ecj (saiky7), which won their only meeting. Every game in full, below.",
    "byline": "C Cubed desk",
    "date": "2026-12-29"
-  },
-  {
-   "slug": "four-teams-are-left-for-the-title-and-3-855-points-of-chance-cover-all-of-them",
-   "kicker": "2026 · week 16",
-   "headline": "Four Teams Are Left for the Title, and 3.855 Points of Chance Cover All of Them",
-   "dek": "yerra x ecj (saiky7) has the highest title chance on the site's odds board, 26.795 percent, and the fewest points scored of the four semifinalists. Tshough (tonypng), the lowest of the four, is at 22.94.",
-   "byline": "C Cubed desk",
-   "date": "2026-12-26"
   }
  ]
 }
