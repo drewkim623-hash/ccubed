@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-pulse.mjs. A current, factual picture of the league for the story watch to judge. It records what is true; it does not decide what is interesting.",
- "generated": "2027-01-01T11:07:29.783Z",
- "at": 1798801649783,
+ "generated": "2027-01-02T11:06:47.813Z",
+ "at": 1798888007813,
  "season": "2026",
  "nfl_week": 17,
  "season_type": "regular",
@@ -14,9 +14,7 @@
    "points_for": 1957.38,
    "points_against": 1718.44,
    "faab_spent": 56,
-   "starters_hurt": [
-    "CeeDee Lamb (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "saiky7",
@@ -26,8 +24,7 @@
    "points_against": 1784.34,
    "faab_spent": 66,
    "starters_hurt": [
-    "Josh Jacobs (Questionable)",
-    "Drake London (Questionable)"
+    "Josh Jacobs (Questionable)"
    ]
   },
   {
@@ -37,9 +34,7 @@
    "points_for": 1961.72,
    "points_against": 1767.12,
    "faab_spent": 31,
-   "starters_hurt": [
-    "Trey McBride (Questionable)"
-   ]
+   "starters_hurt": []
   },
   {
    "manager": "tonypng",
@@ -49,8 +44,7 @@
    "points_against": 1717.66,
    "faab_spent": 25,
    "starters_hurt": [
-    "DeVonta Smith (Questionable)",
-    "Pat Freiermuth (Questionable)"
+    "DeVonta Smith (Out)"
    ]
   },
   {
@@ -62,8 +56,7 @@
    "faab_spent": 40,
    "starters_hurt": [
     "Jahmyr Gibbs (Questionable)",
-    "Carnell Tate (Questionable)",
-    "Kyle Pitts Sr. (Questionable)"
+    "Carnell Tate (Out)"
    ]
   },
   {
@@ -103,9 +96,8 @@
    "points_against": 1772.46,
    "faab_spent": 83,
    "starters_hurt": [
-    "Christian McCaffrey (Doubtful)",
-    "Zach Charbonnet (Questionable)",
-    "Mike Evans (Questionable)"
+    "Christian McCaffrey (Out)",
+    "Mike Evans (Out)"
    ]
   },
   {
@@ -137,8 +129,7 @@
    "faab_spent": 12,
    "starters_hurt": [
     "Rhamondre Stevenson (Questionable)",
-    "DJ Moore (Questionable)",
-    "Chris Boswell (Questionable)"
+    "DJ Moore (Out)"
    ]
   }
  ],

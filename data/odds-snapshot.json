@@ -1,7 +1,7 @@
 {
  "_comment": "Written by build-odds-snapshot.mjs, which drives the published site in a headless browser and reads the numbers the page itself computed. The article routines quote from this file. Nothing downstream recomputes a probability, so an article and the site cannot disagree.",
- "generated": "2027-01-01T14:24:40.818Z",
- "at": 1798813480818,
+ "generated": "2027-01-02T11:07:13.529Z",
+ "at": 1798888033529,
  "season": "2026",
  "week": 17,
  "liveWeek": 17,
@@ -13,11 +13,11 @@
    "rid": 9,
    "manager": "asierbelay",
    "titleWas": 0.1201,
-   "titleNow": 0.52465,
+   "titleNow": 0.55815,
    "playoffWas": 0.71675,
    "playoffNow": 1,
    "wins": 10,
-   "titleOdds": -125,
+   "titleOdds": -145,
    "titleOddsOpen": 690,
    "playoffOdds": -19900
   },
@@ -65,11 +65,11 @@
    "rid": 6,
    "manager": "saiky7",
    "titleWas": 0.1157,
-   "titleNow": 0.47535,
+   "titleNow": 0.44185,
    "playoffWas": 0.70765,
    "playoffNow": 1,
    "wins": 9,
-   "titleOdds": -100,
+   "titleOdds": 115,
    "titleOddsOpen": 720,
    "playoffOdds": -19900
   },
@@ -289,16 +289,6 @@
    ]
   },
   {
-   "manager": "asierbelay",
-   "cost": 0.02188121272365806,
-   "players": [
-    {
-     "name": "CeeDee Lamb",
-     "status": "Questionable"
-    }
-   ]
-  },
-  {
    "manager": "tonypng",
    "cost": 0.01335061240522295,
    "players": [
@@ -348,7 +338,7 @@
   "pre": 15,
   "live": 0,
   "post": 1,
-  "at": 1798813479199
+  "at": 1798888031583
  },
  "articles": [
   {
